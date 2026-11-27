@@ -32,6 +32,11 @@ describe('Einzelfunktionen', () => {
     expect(isValidIsbn10('080442957X')).toBe(true);
   });
 
+  it('lehnt ISBN-10 mit X an falscher Stelle oder falscher Länge ab', () => {
+    expect(isValidIsbn10('08044X9575')).toBe(false);
+    expect(isValidIsbn10('080442957')).toBe(false);
+  });
+
   it('erkennt ISBN-13', () => {
     expect(isValidIsbn13('9783492706643')).toBe(true);
     expect(isValidIsbn13('9783492706644')).toBe(false);

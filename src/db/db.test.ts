@@ -62,6 +62,13 @@ describe('BookDatabase', () => {
     expect(updated!.updatedAt > '2000-01-01T00:00:00.000Z').toBe(true);
   });
 
+  it('übernimmt ein explizit gesetztes updatedAt (z. B. beim späteren Sync)', async () => {
+    const work = createEntity<Work>({ title: 'Alt', authors: [], year: null, notes: '' });
+    await db.works.add(work);
+    await db.works.update(work.id, { title: 'Neu', updatedAt: '2030-01-01T00:00:00.000Z' });
+    expect((await db.works.get(work.id))!.updatedAt).toBe('2030-01-01T00:00:00.000Z');
+  });
+
   it('findet Bücher über einen Autor (Multi-Entry-Index)', async () => {
     await db.works.bulkAdd([
       createEntity<Work>({ title: 'Der Marsianer', authors: ['Andy Weir'], year: 2015, notes: '' }),

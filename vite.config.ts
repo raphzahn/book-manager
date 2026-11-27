@@ -40,8 +40,17 @@ export default defineConfig({
     }),
   ],
   test: {
+    // Standard: Node. Komponententests wählen jsdom per Kommentar «// @vitest-environment jsdom».
     environment: 'node',
-    setupFiles: ['fake-indexeddb/auto'],
-    include: ['src/**/*.test.ts'],
+    setupFiles: ['src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+    // Jeden Test einzeln ausgeben (Name + ✓/✗), nicht nur die Zusammenfassung
+    reporters: ['verbose'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx', 'src/vite-env.d.ts', 'src/db/types.ts'],
+      reporter: ['text', 'html'],
+    },
   },
 });

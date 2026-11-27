@@ -1,0 +1,38 @@
+// @vitest-environment jsdom
+import { beforeEach, describe, expect, it } from 'vitest';
+import { screen } from '@testing-library/react';
+import { renderApp, resetDb } from '../test/render';
+
+beforeEach(resetDb);
+
+describe('Navigation', () => {
+  it('zeigt alle vier Bereiche in der Hauptnavigation', () => {
+    renderApp();
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' });
+    const links = Array.from(nav.querySelectorAll('a')).map((a) => a.textContent);
+    expect(links).toEqual(['Flohmarkt', 'Bücher', 'Serien', 'Einstellungen']);
+  });
+
+  it('startet auf der Flohmarkt-Seite und markiert sie als aktiv', () => {
+    renderApp();
+    expect(screen.getByRole('heading', { level: 1, name: 'Flohmarkt' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Flohmarkt' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it.each([
+    ['Bücher', 'Bücher'],
+    ['Serien', 'Serien'],
+    ['Einstellungen', 'Einstellungen'],
+  ])('wechselt per Klick auf «%s» zur passenden Seite', async (linkName, heading) => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('link', { name: linkName }));
+    expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: linkName })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Flohmarkt' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('leitet unbekannte Adressen zur Flohmarkt-Seite um', () => {
+    renderApp('/gibt-es-nicht');
+    expect(screen.getByRole('heading', { level: 1, name: 'Flohmarkt' })).toBeInTheDocument();
+  });
+});

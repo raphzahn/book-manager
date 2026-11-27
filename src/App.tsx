@@ -5,19 +5,26 @@ import { BooksPage } from './pages/BooksPage';
 import { SeriesPage } from './pages/SeriesPage';
 import { SettingsPage } from './pages/SettingsPage';
 
+/** Alle Routen der App, ohne Router (Tests nutzen einen MemoryRouter) */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<FleaMarketPage />} />
+        <Route path="buecher" element={<BooksPage />} />
+        <Route path="serien" element={<SeriesPage />} />
+        <Route path="einstellungen" element={<SettingsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  );
+}
+
 // HashRouter: funktioniert auf GitHub Pages ohne Server-Rewrites und offline
 export function App() {
   return (
     <HashRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<FleaMarketPage />} />
-          <Route path="buecher" element={<BooksPage />} />
-          <Route path="serien" element={<SeriesPage />} />
-          <Route path="einstellungen" element={<SettingsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
+      <AppRoutes />
     </HashRouter>
   );
 }

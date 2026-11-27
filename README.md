@@ -52,7 +52,8 @@ npm run dev
 | Befehl | Zweck |
 |---|---|
 | `npm run dev` | Entwicklungsserver mit Hot Reload |
-| `npm test` | Tests einmal ausführen |
+| `npm test` | Alle Tests einmal ausführen, jeder Test wird einzeln mit ✓/✗ aufgelistet |
+| `npm run test:coverage` | Tests mit Abdeckungsbericht (Konsole und `coverage/index.html`) |
 | `npm run test:watch` | Tests im Watch-Modus |
 | `npm run typecheck` | TypeScript prüfen |
 | `npm run build` | Produktions-Build nach `dist/`, prüft danach den Service Worker (`scripts/check-sw.mjs`) |
@@ -67,6 +68,21 @@ Der Service Worker und die Kamera funktionieren nur über HTTPS oder `localhost`
 2. Android-Handy per USB verbinden, USB-Debugging aktivieren.
 3. In Chrome am Rechner `chrome://inspect/#devices` öffnen, **Port forwarding** `4173 → localhost:4173` einrichten.
 4. Auf dem Handy `http://localhost:4173` öffnen.
+
+## Tests
+
+Jede Logik und jede Seite hat Unit- bzw. Komponententests (Vitest, Testing Library, jsdom). Ziel ist eine vollständige Abdeckung. Aktuell sind es **61 Tests mit 100 % Abdeckung** (Anweisungen, Zweige, Funktionen, Zeilen).
+
+| Datei | Prüft |
+|---|---|
+| `src/domain/isbn.test.ts` | ISBN-Bereinigung, Prüfziffern, Umwandlung ISBN-10 → 13 |
+| `src/db/db.test.ts` | Datenbank: UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
+| `src/lib/storage.test.ts` | Speicheranzeige und dauerhafter Speicher, auch ohne Browser-Unterstützung |
+| `src/components/Layout.test.tsx` | Navigation, aktive Seite, Umleitung unbekannter Adressen |
+| `src/pages/pages.test.tsx` | Alle Seiten: leere Zustände, Listen, Soft-Delete, Live-Aktualisierung, Einstellungen |
+| `src/App.test.tsx` | Start der App mit Hash-Routing |
+
+Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node. Gemeinsame Helfer stehen in `src/test/`.
 
 ## Deployment (GitHub Pages)
 
@@ -97,6 +113,7 @@ src/
   db/                   Dexie-Datenbank, Datentypen (+ Tests)
   domain/               Reine Logik, z. B. ISBN-Prüfung (+ Tests)
   lib/                  Browser-Hilfsfunktionen (Speicher)
+  test/                 Test-Setup und Helfer (renderApp, resetDb)
   pages/                Flohmarkt, Bücher, Serien, Einstellungen
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
 docs/
