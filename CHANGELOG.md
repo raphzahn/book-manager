@@ -1,0 +1,59 @@
+# Changelog
+
+Alle wichtigen Änderungen an der App. Jede Etappe der [Roadmap](README.md#roadmap) ist eine eigene Version; mit der letzten Etappe erreicht die App **1.0.0**. Versionsschema: [Semantic Versioning](https://semver.org/lang/de/).
+
+> Die Versionen 0.1.0 bis 0.3.0 wurden rückwirkend vergeben (Git-Tags auf den jeweiligen Etappen-Commits).
+
+## [0.4.0] – 2026-11-28 · Etappe 4: ISBN nachschlagen
+
+### Neu
+- **Buchdaten per ISBN nachschlagen**: Knopf «Nachschlagen» beim Erfassen. Fragt die Deutsche Nationalbibliothek und Open Library gleichzeitig ab und füllt Titel, Autoren, Jahr, Format und Verlag aus. Bereits Eingetipptes wird nicht überschrieben.
+- **Automatisches Nachschlagen**, wenn eine ISBN aus der Flohmarkt-Suche übernommen wird
+- **Serienvorschläge** aus den Datenquellen zum Ankreuzen; beim Speichern wird das Buch zugeordnet, fehlende Serien werden angelegt. Verlagsreihen (z. B. «Goldmann 45739», «Hobbit-Presse») werden aussortiert.
+- **E-Books und Hörbücher** werden beim Nachschlagen erkannt
+- Verständliche Meldungen bei «nicht gefunden», ohne Internet, bei Zeitüberschreitung und Serverfehlern
+- **Einstellungen: Datenbank leeren** mit Sicherheitsabfrage (Bestätigung durch Eintippen von LÖSCHEN)
+- Die Herkunft der Buchdaten (von Hand, DNB, Open Library) wird gespeichert
+
+### Behoben
+- «Buch erfassen» behielt den alten Formularinhalt, wenn direkt von einer Erfassen-Adresse zur nächsten gewechselt wurde
+
+## [0.3.0] – 2026-11-27 · Etappe 3: Serien
+
+### Neu
+- Serien anlegen, bearbeiten und löschen (Bücher bleiben erhalten)
+- Seriendetail mit allen Bänden: ✓ vorhanden, ✗ fehlt, ? unbekannt, «Es fehlen: …» und Fortschrittsbalken
+- Bücher Serien zuordnen, in der Serie und in der Buch-Detailansicht; ein Buch kann zu mehreren Serien gehören
+- Fehlenden Band direkt aus der Serie erfassen (Band und Autoren vorbelegt)
+
+### Dokumentation
+- README gekürzt, ausführliche Dokumentation in `docs/dokumentation.md`, MIT-Lizenz
+
+## [0.2.0] – 2026-11-27 · Etappe 2: Bücher erfassen und suchen
+
+### Neu
+- Bücher erfassen, bearbeiten, löschen; Detailansicht mit «vorhanden / nicht vorhanden»
+- Duplikat-Warnung bei bereits erfasster ISBN
+- Suche nach Titel, Autor und ISBN (tolerant bei Umlauten); Flohmarkt-Seite mit ✓ / ✗ pro Treffer
+
+## [0.1.1] – 2026-11-27
+
+### Behoben
+- Die App war nicht offline-fähig: ein doppelter Eintrag im Service Worker verhinderte das Vorspeichern. Neue Prüfung nach jedem Build.
+
+### Geändert
+- GitHub Actions auf aktuelle Versionen aktualisiert
+- Komponententests, Einzelausgabe aller Tests, Abdeckungsbericht
+
+## [0.1.0] – 2026-11-27 · Etappen 0 und 1: Grundlagen
+
+### Neu
+- Prüfung der Buchdatenquellen (DNB, Open Library, Google Books) und Entscheidung für die DNB
+- Installierbare Offline-App (PWA) mit lokaler Datenbank, Navigation und Einstellungen
+- Automatische Veröffentlichung auf GitHub Pages
+
+[0.4.0]: https://github.com/raphzahn/book-manager/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/raphzahn/book-manager/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/raphzahn/book-manager/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/raphzahn/book-manager/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/raphzahn/book-manager/releases/tag/v0.1.0

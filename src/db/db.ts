@@ -43,3 +43,13 @@ export function createEntity<T extends BaseEntity>(data: NewEntity<T>): T {
 
 /** Nur nicht gelöschte Einträge */
 export const isActive = (e: BaseEntity) => e.deletedAt === null;
+
+/**
+ * Löscht ALLE Daten endgültig (alle Tabellen leeren, kein Soft-Delete).
+ * Nur nach ausdrücklicher Bestätigung durch den Benutzer aufrufen.
+ */
+export async function clearAllData(database: BookDatabase = db): Promise<void> {
+  await database.transaction('rw', database.tables, async () => {
+    await Promise.all(database.tables.map((table) => table.clear()));
+  });
+}

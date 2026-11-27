@@ -51,6 +51,12 @@ describe('createBook', () => {
     expect(copy!.acquiredAt).toBe(new Date().toISOString().slice(0, 10));
   });
 
+  it('merkt sich die Herkunft der Daten (Standard: von Hand)', async () => {
+    await createBook(input({ isbn: '9783492704793' }), 'dnb');
+    await createBook(input({ isbn: '9783453316911' }));
+    expect((await db.editions.toArray()).map((e) => e.source).sort()).toEqual(['dnb', 'manual']);
+  });
+
   it('erlaubt Bücher ohne ISBN', async () => {
     const id = await createBook(input({ isbn: null }));
     expect((await getBook(id))!.isbns).toEqual([]);

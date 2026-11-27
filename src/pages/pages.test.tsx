@@ -107,3 +107,77 @@ describe('Einstellungen-Seite', () => {
     expect(screen.getByText('Version')).toBeInTheDocument();
   });
 });
+
+describe('Einstellungen – Datenbank leeren', () => {
+  const addData = async (books: number, seriesCount: number) => {
+    for (let i = 0; i < books; i++) await db.works.add(work(`Buch ${i}`));
+    for (let i = 0; i < seriesCount; i++) await db.series.add(series(`Serie ${i}`));
+  };
+  const clearButton = () => within(screen.getByRole('main')).findByRole('button', { name: 'Datenbank leeren …' });
+
+  it('ist bei leerer Datenbank nicht möglich', async () => {
+    renderApp('/einstellungen');
+    expect(await screen.findByRole('button', { name: 'Die Datenbank ist leer' })).toBeDisabled();
+  });
+
+  it('fragt nach, nennt die Mengen und löscht erst nach Eintippen von LÖSCHEN', async () => {
+    await addData(2, 1);
+    const { user } = renderApp('/einstellungen');
+    await user.click(await clearButton());
+
+    const dialog = screen.getByRole('alertdialog', { name: 'Wirklich alle Daten löschen?' });
+    expect(dialog).toHaveAccessibleDescription(
+      '2 Bücher und 1 Serie werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden, und es gibt noch kein Backup.',
+    );
+    const confirmButton = within(dialog).getByRole('button', { name: 'Endgültig löschen' });
+    expect(confirmButton).toBeDisabled();
+
+    const input = within(dialog).getByLabelText(/Zur Bestätigung/);
+    await user.type(input, 'LOESCHEN');
+    expect(confirmButton).toBeDisabled();
+    await user.clear(input);
+    await user.type(input, ' löschen ');
+    expect(confirmButton).toBeEnabled();
+
+    await user.click(confirmButton);
+    expect(await screen.findByRole('status')).toHaveTextContent('✓ Die Datenbank wurde geleert.');
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    for (const table of db.tables) expect(await table.count()).toBe(0);
+    expect(await screen.findByRole('button', { name: 'Die Datenbank ist leer' })).toBeDisabled();
+  });
+
+  it('löscht nichts beim Abbrechen und setzt die Eingabe zurück', async () => {
+    await addData(1, 0);
+    const { user } = renderApp('/einstellungen');
+    await user.click(await clearButton());
+    expect(screen.getByRole('alertdialog')).toHaveAccessibleDescription(/^1 Buch und 0 Serien werden/);
+    await user.type(screen.getByLabelText(/Zur Bestätigung/), 'LÖSCHEN');
+    await user.click(screen.getByRole('button', { name: 'Abbrechen' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(await db.works.count()).toBe(1);
+    await user.click(await clearButton());
+    expect(screen.getByLabelText(/Zur Bestätigung/)).toHaveValue('');
+  });
+
+  it('zählt gelöschte Bücher nicht mit', async () => {
+    const gone = work('Weg');
+    gone.deletedAt = new Date().toISOString();
+    await db.works.add(gone);
+    await addData(1, 1);
+    const { user } = renderApp('/einstellungen');
+    await user.click(await clearButton());
+    expect(screen.getByRole('alertdialog')).toHaveAccessibleDescription(/^1 Buch und 1 Serie werden/);
+  });
+
+  it('blendet die Erfolgsmeldung aus, wenn erneut geleert werden soll', async () => {
+    await addData(1, 0);
+    const { user } = renderApp('/einstellungen');
+    await user.click(await clearButton());
+    await user.type(screen.getByLabelText(/Zur Bestätigung/), 'LÖSCHEN');
+    await user.click(screen.getByRole('button', { name: 'Endgültig löschen' }));
+    await screen.findByRole('status');
+    await db.works.add(work('Neu'));
+    await user.click(await clearButton());
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+});

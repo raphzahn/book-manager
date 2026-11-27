@@ -1,30 +1,117 @@
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { FORMATS, parseBookForm, type BookFormErrors, type BookFormValues, type BookInput } from '../domain/bookForm';
 import { normalizeIsbn } from '../domain/isbn';
+import { formatVolume, parseVolumeNumber } from '../domain/seriesStatus';
 import { findBooksByIsbn } from '../db/books';
+import type { EditionSource } from '../db/types';
+import { lookupIsbn, type LookupResult } from '../lookup/lookup';
+import type { SeriesSuggestion } from '../lookup/types';
+import { useOnline } from '../lib/useOnline';
 import { buttonClass, inputClass } from './ui';
+
+/** Zusätzliche Angaben beim Speichern: Herkunft der Daten und gewählte Serienvorschläge */
+export interface BookFormExtras {
+  source: EditionSource;
+  series: SeriesSuggestion[];
+}
 
 interface BookFormProps {
   initialValues: BookFormValues;
   submitLabel: string;
-  onSubmit: (input: BookInput) => Promise<void>;
+  onSubmit: (input: BookInput, extras: BookFormExtras) => Promise<void>;
   /** ID des bearbeiteten Buchs, damit es nicht als eigenes Duplikat gemeldet wird */
   bookId?: string;
+  /** Knopf «Nachschlagen» neben der ISBN anzeigen */
+  enableLookup?: boolean;
+  /** Beim Öffnen sofort nachschlagen, wenn eine gültige ISBN vorbelegt ist */
+  autoLookup?: boolean;
+  /** Serienvorschläge aus dem Nachschlagen anbieten (aus, wenn die Serie schon feststeht) */
+  showSeriesSuggestions?: boolean;
 }
+
+type LookupState = { state: 'idle' } | { state: 'loading' } | { state: 'done'; result: LookupResult; filled: string[] };
+
+/** Quellennamen im Dativ («gefunden bei der …») */
+const SOURCE_NAMES: Record<EditionSource, string> = {
+  dnb: 'der Deutschen Nationalbibliothek',
+  openlibrary: 'Open Library',
+  google: 'Google Books',
+  manual: 'von Hand',
+};
+
+/** «1» → «Bd. 1», «Staffel 8» bleibt, leer → «ohne Band» */
+const volumeText = (label: string) => {
+  if (!label) return 'ohne Band';
+  const n = parseVolumeNumber(label);
+  return n === null ? label : formatVolume(n);
+};
 
 const FIELD_ORDER: (keyof BookFormErrors)[] = ['title', 'year', 'isbn'];
 
-export function BookForm({ initialValues, submitLabel, onSubmit, bookId }: BookFormProps) {
+export function BookForm({
+  initialValues,
+  submitLabel,
+  onSubmit,
+  bookId,
+  enableLookup = false,
+  autoLookup = false,
+  showSeriesSuggestions = true,
+}: BookFormProps) {
   const [values, setValues] = useState<BookFormValues>(initialValues);
   const [errors, setErrors] = useState<BookFormErrors>({});
   const [saving, setSaving] = useState(false);
+  const [lookup, setLookup] = useState<LookupState>({ state: 'idle' });
+  const [source, setSource] = useState<EditionSource>('manual');
+  const [suggestions, setSuggestions] = useState<{ series: SeriesSuggestion; selected: boolean }[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
+  const valuesRef = useRef(values);
+  valuesRef.current = values;
+  const autoLookupDone = useRef(false);
+  const online = useOnline();
   const id = useId();
 
   const isbn = normalizeIsbn(values.isbn);
   const duplicates = useLiveQuery(() => (isbn ? findBooksByIsbn(isbn, bookId) : []), [isbn, bookId]);
+
+  /** Schlägt die ISBN nach und füllt nur leere Felder; bereits Getipptes bleibt stehen */
+  const runLookup = async (isbn13: string) => {
+    setLookup({ state: 'loading' });
+    const result = await lookupIsbn(isbn13);
+    const filled: string[] = [];
+    if (result.status === 'found') {
+      const { data } = result;
+      const current = valuesRef.current;
+      const next = { ...current };
+      const fill = (key: 'title' | 'authors' | 'year' | 'publisher' | 'format', value: string, label: string) => {
+        if (!current[key].trim() && value) {
+          next[key] = value;
+          filled.push(label);
+        }
+      };
+      fill('title', data.title, 'Titel');
+      fill('authors', data.authors.join(', '), 'Autor(en)');
+      fill('year', data.year === null ? '' : String(data.year), 'Jahr');
+      fill('format', data.format, 'Format');
+      fill('publisher', data.publisher, 'Verlag');
+      setValues(next);
+      if (filled.includes('Titel')) setErrors(({ title: _, ...rest }) => rest);
+      if (filled.includes('Jahr')) setErrors(({ year: _, ...rest }) => rest);
+      setSource(result.sources[0]!);
+      setSuggestions(data.series.map((series) => ({ series, selected: true })));
+    }
+    setLookup({ state: 'done', result, filled });
+  };
+
+  useEffect(() => {
+    if (autoLookup && enableLookup && !autoLookupDone.current) {
+      autoLookupDone.current = true;
+      const initialIsbn = normalizeIsbn(initialValues.isbn);
+      if (initialIsbn) void runLookup(initialIsbn);
+    }
+    // Nur einmal beim Öffnen
+  }, []);
 
   const set = <K extends keyof BookFormValues>(key: K, value: BookFormValues[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -42,7 +129,10 @@ export function BookForm({ initialValues, submitLabel, onSubmit, bookId }: BookF
     }
     setSaving(true);
     try {
-      await onSubmit(result.value);
+      await onSubmit(result.value, {
+        source,
+        series: showSeriesSuggestions ? suggestions.filter((s) => s.selected).map((s) => s.series) : [],
+      });
     } finally {
       setSaving(false);
     }
@@ -111,19 +201,63 @@ export function BookForm({ initialValues, submitLabel, onSubmit, bookId }: BookF
       </div>
 
       <Field label="ISBN" htmlFor={`${id}-isbn`} error={errors.isbn} errorId={errorId('isbn')} hint="10 oder 13 Stellen, Bindestriche egal">
-        <input
-          id={`${id}-isbn`}
-          {...fieldProps('isbn')}
-          value={values.isbn}
-          onChange={(e) => set('isbn', e.target.value)}
-          inputMode="numeric"
-          className={inputClass}
-          autoComplete="off"
-        />
+        <div className="flex gap-2">
+          <input
+            id={`${id}-isbn`}
+            {...fieldProps('isbn')}
+            value={values.isbn}
+            onChange={(e) => set('isbn', e.target.value)}
+            inputMode="numeric"
+            className={inputClass}
+            autoComplete="off"
+          />
+          {enableLookup && (
+            <button
+              type="button"
+              onClick={() => isbn && runLookup(isbn)}
+              disabled={!isbn || !online || lookup.state === 'loading'}
+              className={`${buttonClass.secondary} shrink-0`}
+            >
+              Nachschlagen
+            </button>
+          )}
+        </div>
       </Field>
 
+      {enableLookup && !online && (
+        <p className="-mt-2 text-xs text-stone-500 dark:text-stone-400">Offline: Nachschlagen braucht eine Internetverbindung.</p>
+      )}
+
+      {enableLookup && lookup.state !== 'idle' && (
+        <div role="status" aria-label="Nachschlagen" className="rounded-xl border border-stone-200 bg-white p-3 text-sm dark:border-stone-800 dark:bg-stone-900">
+          <LookupMessage lookup={lookup} />
+        </div>
+      )}
+
+      {showSeriesSuggestions && suggestions.length > 0 && (
+        <fieldset className="rounded-xl border border-stone-200 bg-white p-3 dark:border-stone-800 dark:bg-stone-900">
+          <legend className="px-1 text-sm font-semibold">Serienvorschläge</legend>
+          {suggestions.map((s, index) => (
+            <label key={`${s.series.name}-${index}`} className="flex min-h-10 items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={s.selected}
+                onChange={(e) =>
+                  setSuggestions((all) => all.map((x, i) => (i === index ? { ...x, selected: e.target.checked } : x)))
+                }
+                className="size-5 accent-accent-strong"
+              />
+              <span>
+                Zur Serie <strong>«{s.series.name}»</strong> hinzufügen · {volumeText(s.series.volumeLabel)}
+              </span>
+            </label>
+          ))}
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Fehlt die Serie noch, wird sie beim Speichern angelegt.</p>
+        </fieldset>
+      )}
+
       {duplicates && duplicates.length > 0 && (
-        <div role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <div role="status" aria-label="Duplikat-Warnung" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
           <p className="font-semibold">Diese ISBN ist bereits in deiner Sammlung:</p>
           <ul className="mt-1 list-disc pl-5">
             {duplicates.map((b) => (
@@ -176,6 +310,27 @@ export function BookForm({ initialValues, submitLabel, onSubmit, bookId }: BookF
       </button>
     </form>
   );
+}
+
+function LookupMessage({ lookup }: { lookup: Exclude<LookupState, { state: 'idle' }> }) {
+  if (lookup.state === 'loading') return <p>Suche bei der Deutschen Nationalbibliothek und Open Library …</p>;
+  const { result, filled } = lookup;
+  switch (result.status) {
+    case 'found':
+      return (
+        <p>
+          <span className="font-semibold text-green-700 dark:text-green-400">✓ Gefunden</span> bei{' '}
+          {result.sources.map((s) => SOURCE_NAMES[s]).join(' und ')}.{' '}
+          {filled.length > 0 ? `Übernommen: ${filled.join(', ')}.` : 'Alle Felder waren schon ausgefüllt.'}
+        </p>
+      );
+    case 'not-found':
+      return <p>Zu dieser ISBN wurde nichts gefunden. Bitte die Angaben von Hand eintragen.</p>;
+    case 'offline':
+      return <p>Keine Internetverbindung. Bitte die Angaben von Hand eintragen.</p>;
+    case 'error':
+      return <p>{result.message} Bitte später erneut versuchen oder von Hand eintragen.</p>;
+  }
 }
 
 function Field({

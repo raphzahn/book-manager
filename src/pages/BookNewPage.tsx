@@ -5,7 +5,7 @@ import { BookForm } from '../components/BookForm';
 import { PageHeader } from '../components/PageHeader';
 import { BackLink, inputClass } from '../components/ui';
 import { createBook } from '../db/books';
-import { addToSeries, getSeries } from '../db/series';
+import { addToSeries, findOrCreateSeries, getSeries } from '../db/series';
 import { EMPTY_FORM } from '../domain/bookForm';
 import { normalizeIsbn } from '../domain/isbn';
 
@@ -13,6 +13,7 @@ import { normalizeIsbn } from '../domain/isbn';
  * Neues Buch erfassen. Über die Adresse vorbelegbar:
  * - ?q=…            aus der Flohmarkt-Suche (ISBN → ISBN-Feld, sonst Titel)
  * - ?serie=ID&band=N direkt einer Serie zuordnen (Autoren der Serie werden übernommen)
+ * Ist eine gültige ISBN vorbelegt, wird sie sofort nachgeschlagen.
  */
 export function BookNewPage() {
   const navigate = useNavigate();
@@ -27,9 +28,10 @@ export function BookNewPage() {
   if (seriesId && loaded === null) return null;
   const series = loaded ?? undefined;
 
+  const queryIsIsbn = normalizeIsbn(query) !== null;
   const initial = {
     ...EMPTY_FORM,
-    ...(normalizeIsbn(query) ? { isbn: query } : { title: query }),
+    ...(queryIsIsbn ? { isbn: query } : { title: query }),
     authors: series?.authors.join(', ') ?? '',
   };
 
@@ -51,8 +53,15 @@ export function BookNewPage() {
       <BookForm
         initialValues={initial}
         submitLabel="Buch speichern"
-        onSubmit={async (input) => {
-          const id = await createBook(input);
+        enableLookup
+        autoLookup={queryIsIsbn}
+        showSeriesSuggestions={!series}
+        onSubmit={async (input, extras) => {
+          const id = await createBook(input, extras.source);
+          for (const suggestion of extras.series) {
+            const suggestedId = await findOrCreateSeries(suggestion.name, input.authors);
+            await addToSeries(suggestedId, id, suggestion.volumeLabel);
+          }
           if (series) {
             await addToSeries(series.id, id, band);
             navigate(`/serien/${series.id}`, { replace: true });

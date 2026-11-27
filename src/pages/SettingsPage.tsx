@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '../db/db';
+import { db, isActive } from '../db/db';
+import { ClearDatabase } from '../components/ClearDatabase';
 import { PageHeader } from '../components/PageHeader';
 import { formatBytes, getStorageInfo, requestPersistentStorage, type StorageInfo } from '../lib/storage';
 
@@ -37,6 +38,12 @@ export function SettingsPage() {
       db.copies.count(),
     ]);
     return { works, series, editions, copies };
+  }, []);
+
+  // Anzahl sichtbarer (nicht gelöschter) Bücher und Serien für die Sicherheitsabfrage
+  const active = useLiveQuery(async () => {
+    const [works, series] = await Promise.all([db.works.filter(isActive).count(), db.series.filter(isActive).count()]);
+    return { works, series };
   }, []);
 
   const handlePersist = async () => {
@@ -84,6 +91,10 @@ export function SettingsPage() {
             )}
           </>
         )}
+      </Card>
+
+      <Card title="Daten löschen">
+        {active && <ClearDatabase books={active.works} series={active.series} />}
       </Card>
 
       <Card title="Über">

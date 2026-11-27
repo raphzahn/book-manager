@@ -9,12 +9,13 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 3. [Architektur und Projektstruktur](#3-architektur-und-projektstruktur)
 4. [Datenmodell](#4-datenmodell)
 5. [Suche](#5-suche)
-6. [Offline und PWA](#6-offline-und-pwa)
-7. [Entwicklung](#7-entwicklung)
-8. [Tests](#8-tests)
-9. [Deployment](#9-deployment)
-10. [Auf dem Handy testen](#10-auf-dem-handy-testen)
-11. [Buchdatenquellen und Spike-Skripte](#11-buchdatenquellen-und-spike-skripte)
+6. [ISBN nachschlagen](#6-isbn-nachschlagen)
+7. [Offline und PWA](#7-offline-und-pwa)
+8. [Entwicklung](#8-entwicklung)
+9. [Tests](#9-tests)
+10. [Versionen und Deployment](#10-versionen-und-deployment)
+11. [Auf dem Handy testen](#11-auf-dem-handy-testen)
+12. [Buchdatenquellen und Spike-Skripte](#12-buchdatenquellen-und-spike-skripte)
 
 ---
 
@@ -43,6 +44,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 | Ich besitze dieses Buch | – | vorausgewählt |
 
 - Fehler erscheinen direkt am Feld, der Cursor springt ins erste fehlerhafte Feld.
+- **Nachschlagen**: Knopf neben der ISBN, füllt leere Felder aus der Deutschen Nationalbibliothek und Open Library und schlägt Serien vor (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Kommt die ISBN aus der Flohmarkt-Suche, wird automatisch nachgeschlagen.
 - **Duplikat-Warnung**: Ist die ISBN schon erfasst, erscheint ein Hinweis mit Link zum vorhandenen Buch. Speichern bleibt möglich (z. B. Zweitexemplar). Beim Bearbeiten wird das Buch selbst nicht als Duplikat gemeldet.
 
 ### Detailansicht
@@ -54,6 +56,8 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 ### Einstellungen
 - Anzahl Bücher, Serien, Ausgaben und Exemplare
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
+- **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Zweistufige Sicherheitsabfrage: Erst nach Klick erscheint die Rückfrage mit der Anzahl betroffener Bücher und Serien, und der Knopf «Endgültig löschen» wird erst aktiv, wenn **LÖSCHEN** eingetippt wurde (Gross-/Kleinschreibung egal). Bei leerer Datenbank ist der Knopf gesperrt.
+- **Version** der App, z. B. 0.4.0
 
 ### Serien
 - **Übersicht**: alle Serien alphabetisch mit Autoren und Fortschrittsbalken («4/6»). Ist eine Serie vollständig, wird der Balken grün.
@@ -113,6 +117,8 @@ db/books.ts           Datenzugriff: verbindet Buch, Ausgabe und Exemplar
         │
 db/db.ts              Dexie-Datenbank (IndexedDB), Schema
         │
+lookup/               Buchdaten aus dem Internet (DNB, Open Library)
+        │
 domain/               Reine Funktionen ohne Datenbank und ohne React:
                       ISBN-Prüfung, Suche, Formularprüfung
 ```
@@ -126,6 +132,7 @@ src/
     BookList.tsx        Bücherliste mit Besitz-Badge
     BookSeriesSection.tsx  Serien eines Buchs (Detailansicht)
     SeriesForm.tsx      Formular für Serien
+    ClearDatabase.tsx   «Datenbank leeren» mit Sicherheitsabfrage
     ProgressBar.tsx     Fortschrittsbalken
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
     PageHeader.tsx      Seitentitel, Hinweis bei leeren Listen
@@ -133,17 +140,26 @@ src/
   pages/                Flohmarkt, Bücher, Buch (neu/Detail/bearbeiten), Serien, Einstellungen
   db/
     types.ts            Datentypen
-    db.ts               Dexie-Schema, createEntity(), isActive()
+    db.ts               Dexie-Schema, createEntity(), isActive(), clearAllData()
     books.ts            listBooks, getBook, createBook, updateBook, setOwned, deleteBook, findBooksByIsbn
     series.ts           listSeries, getSeries, createSeries, updateSeries, deleteSeries,
-                        addToSeries, removeFromSeries, getSeriesOfBook
+                        addToSeries, removeFromSeries, getSeriesOfBook, findOrCreateSeries
   domain/
     isbn.ts             normalizeIsbn, Prüfziffern, ISBN-10 → 13
     search.ts           matchesQuery, filterBooks
     bookForm.ts         parseBookForm, toFormValues, Formate
     seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
     seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
-  lib/storage.ts        Speicherstatus des Browsers
+  lookup/
+    lookup.ts           lookupIsbn: beide Quellen abfragen und zusammenführen
+    dnb.ts              DNB-Abfrage, Auswertung der MARC-Datensätze
+    openLibrary.ts      Open-Library-Abfrage
+    marc.ts             Leser für MARC21-XML
+    seriesSuggestions.ts  Serienvorschläge bereinigen, Verlagsreihen aussortieren
+    fixtures/           Echte Antworten von DNB und Open Library für die Tests
+  lib/
+    storage.ts          Speicherstatus des Browsers
+    useOnline.ts        Online/Offline-Status als React-Hook
   test/                 Test-Setup und Helfer (renderApp, resetDb)
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
 scripts/
@@ -187,7 +203,7 @@ Series ──< SeriesEntry >── Work ──< Edition ──< Copy
 | `series` | Serie, z. B. «Die Nebelgeborenen» | `name`, `authors`, `totalVolumes`, `status` |
 | `works` | Buch, unabhängig von der Ausgabe | `title`, `authors`, `year`, `notes` |
 | `seriesEntries` | Zuordnung Buch ↔ Serie (n:m) | `seriesId`, `workId`, `volumeNumber` (auch 2.5), `volumeLabel` |
-| `editions` | Konkrete Ausgabe | `workId`, `isbn13`, `publisher`, `format`, `year`, `source` |
+| `editions` | Konkrete Ausgabe | `workId`, `isbn13`, `publisher`, `format`, `year`, `source` (manual, dnb, openlibrary) |
 | `copies` | Eigenes Exemplar | `editionId`, `acquiredAt`, `price`, `condition` |
 
 Regeln:
@@ -216,17 +232,54 @@ Umgesetzt in [`src/domain/search.ts`](../src/domain/search.ts), genutzt auf der 
 
 ---
 
-## 6. Offline und PWA
+## 6. ISBN nachschlagen
+
+Umgesetzt in [`src/lookup/`](../src/lookup/). Beim Klick auf **Nachschlagen** fragt die App **gleichzeitig** zwei Quellen ab (schneller bei schlechtem Empfang) und führt die Antworten zusammen:
+
+| Quelle | Rolle | Liefert |
+|---|---|---|
+| Deutsche Nationalbibliothek (SRU, MARC21) | Vorrang | Titel, Autoren, Jahr, Verlag, Format, Serien |
+| Open Library | füllt Lücken | z. B. Serie bei Harry Potter, Format «Taschenbuch» |
+
+**Was übernommen wird**: Titel, Autor(en), Jahr, Format und Verlag – aber nur in **leere** Felder. Was schon eingetippt ist, bleibt. Die Meldung nennt die Quelle(n) und die übernommenen Felder.
+
+**Auswertung der DNB-Daten** (MARC21):
+- Autoren aus Feld 100/700 mit Rolle «aut» (Übersetzer und Originaltitel werden nicht übernommen), «Sanderson, Brandon» → «Brandon Sanderson»
+- Jahr aus Steuerfeld 008 (zuverlässiger als die Angabe «10/15» im Impressum)
+- Format: **E-Book** (Text als Online-Ressource), **Hörbuch** (Tonaufnahme), sonst aus der Einband-Angabe («Pp.» → Hardcover, «Broschur», «kart.» → Broschur, «Taschenbuchausgabe» → Taschenbuch)
+- Zerlegte Umlaute der DNB («u» + Trema) werden in die übliche Form «ü» umgewandelt, damit Suche und Serienabgleich funktionieren
+
+**Serienvorschläge**:
+- Echte Buchreihen werden vorgeschlagen und sind vorausgewählt; beim Speichern wird das Buch zugeordnet. Gibt es die Serie noch nicht (Name ohne Rücksicht auf Gross-/Kleinschreibung), wird sie angelegt.
+- **Verlagsreihen werden aussortiert**: Die DNB kennzeichnet fortlaufende Verlagsreihen («Goldmann 45739», «Oetinger-Taschenbuch 134») im Feld 800/830 $7 mit «as»; nicht verfolgte Reihenangaben (Feld 490, Indikator 0, z. B. «Hobbit-Presse») zählen nicht. Zusätzlich gelten Regeln: bekannte Verlagsreihen, Name ≈ Verlag, Bandnummer mit 3 oder mehr Stellen.
+- Serie und Band im Titel werden erkannt («Die Tribute von Panem», «[Bd. 1]. Tödliche Spiele» → Titel «Tödliche Spiele», Serie mit Band 1).
+- Wird ein Buch aus einer Serie heraus erfasst, gibt es keine Vorschläge (die Serie steht schon fest).
+
+**Fehlerfälle**:
+
+| Fall | Meldung |
+|---|---|
+| Keine Quelle kennt die ISBN | «Zu dieser ISBN wurde nichts gefunden …» |
+| Gerät offline | Knopf gesperrt mit Hinweis; wird automatisch wieder aktiv, sobald das Netz zurück ist |
+| Netzwerkfehler bei beiden Quellen | «Keine Internetverbindung …» |
+| Keine Antwort nach 10 Sekunden | «Zeitüberschreitung …» |
+| Serverfehler | «Die Buchdatenbanken sind gerade nicht erreichbar …» |
+
+Fällt nur eine Quelle aus, werden die Daten der anderen verwendet.
+
+---
+
+## 7. Offline und PWA
 
 - Der Service Worker (Workbox, erzeugt von vite-plugin-pwa) speichert beim ersten Aufruf alle Dateien der App vor: HTML, JS, CSS, Icons, Manifest. Danach startet die App ohne Netz.
-- Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen Server und keine Übertragung.
+- Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen eigenen Server. Nur das ISBN-Nachschlagen braucht eine Internetverbindung (Anfragen direkt an DNB und Open Library); alles andere funktioniert offline.
 - **Updates**: Neue Versionen werden automatisch geladen (`registerType: 'autoUpdate'`).
 - **Prüfung nach jedem Build**: [`scripts/check-sw.mjs`](../scripts/check-sw.mjs) bricht den Build ab, wenn im Service Worker eine Datei doppelt vorkommt, eine Pflichtdatei fehlt oder eine Datei aus der Liste nicht existiert. Hintergrund: Ein doppelter Manifest-Eintrag hatte die Offline-Fähigkeit schon einmal unbemerkt zerstört (siehe Commit-Historie).
 - **Hash-Routing** (`#/…`), damit jede Seite offline und auf GitHub Pages ohne Server-Regeln funktioniert.
 
 ---
 
-## 7. Entwicklung
+## 8. Entwicklung
 
 Voraussetzung: **Node.js ≥ 22.22**, empfohlen Node 26 LTS. Mit nvm: `nvm use` (liest `.nvmrc`).
 
@@ -248,7 +301,7 @@ npm run dev
 | `npm run build` | Produktions-Build nach `dist/`, danach Service-Worker-Prüfung |
 | `npm run check:sw` | Service-Worker-Prüfung für einen bestehenden Build |
 | `npm run preview` | Build lokal ansehen |
-| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 11) |
+| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 12) |
 
 Hinweise:
 - `BASE_PATH` setzt den Unterpfad für GitHub Pages, z. B. `BASE_PATH=/book-manager/ npm run build`. Ohne Angabe gilt `/`.
@@ -256,11 +309,11 @@ Hinweise:
 
 ---
 
-## 8. Tests
+## 9. Tests
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 265 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 400 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -273,23 +326,44 @@ Hinweise:
 | `src/domain/seriesForm.test.ts` | Pflichtfeld Name, Anzahl Bände 1–999 |
 | `src/db/series.test.ts` | Serien anlegen, ändern, löschen, Zuordnungen, Buch in zwei Serien |
 | `src/components/SeriesComponents.test.tsx` | Fortschrittsbalken, Serienformular |
+| `src/lookup/dnb.test.ts` | DNB-Auswertung mit echten Datensätzen: Serien, Verlagsreihen, E-Book, Hörbuch, Umlaute |
+| `src/lookup/openLibrary.test.ts` | Open-Library-Auswertung mit echten Antworten, Formate |
+| `src/lookup/seriesSuggestions.test.ts` | Bereinigung und Verlagsreihen-Filter |
+| `src/lookup/lookup.test.ts` | Zusammenführen der Quellen, offline, Zeitüberschreitung, Fehler |
+| `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |
+| `src/components/ClearDatabase.test.tsx` | Ladezustand beim Leeren der Datenbank |
 | `src/pages/series.pages.test.tsx` | Ganze Abläufe: Serie anlegen, Bände zuordnen und erfassen, Serien im Buch |
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
 | `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt-Suche |
-| `src/pages/pages.test.tsx` | Serienliste (Grundfälle) und Einstellungen-Seite |
+| `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Sicherheitsabfrage |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 
 Aufbau:
 - Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node.
 - IndexedDB wird mit fake-indexeddb nachgebildet; `resetDb()` leert die Datenbank vor jedem Test.
+- Das Nachschlagen wird mit **echten, gespeicherten Antworten** von DNB und Open Library getestet (`src/lookup/fixtures/`); im Test geht keine Anfrage ins Internet.
 - `renderApp('/pfad')` rendert die ganze App mit einem Test-Router auf einer bestimmten Seite.
 - Der Reporter `verbose` listet jeden Test einzeln auf.
 
 ---
 
-## 9. Deployment
+## 10. Versionen und Deployment
+
+### Versionen
+
+Jede Etappe der Roadmap ist eine Version nach [Semantic Versioning](https://semver.org/lang/de/):
+
+| Version | Bedeutung |
+|---|---|
+| `0.N.0` | Etappe N ist abgeschlossen |
+| `0.N.1`, `0.N.2` … | Korrekturen zwischen zwei Etappen |
+| `1.0.0` | Letzte Etappe der Roadmap abgeschlossen: erste vollständige Version |
+
+Danach wird die Roadmap für die nächste Version geplant. Pro Version: Eintrag im [CHANGELOG](../CHANGELOG.md), Versionsnummer in `package.json` (wird in den Einstellungen angezeigt) und ein Git-Tag `vX.Y.Z`. Tags veröffentlichen: `git push --follow-tags`.
+
+### Deployment
 
 Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main`:
 
@@ -304,7 +378,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 10. Auf dem Handy testen
+## 11. Auf dem Handy testen
 
 **Über GitHub Pages** (einfachster Weg):
 1. Seite in Chrome auf Android öffnen und kurz warten, bis sie geladen ist.
@@ -320,7 +394,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 11. Buchdatenquellen und Spike-Skripte
+## 12. Buchdatenquellen und Spike-Skripte
 
 Ergebnis des Vergleichs (Details und Begründung in [entscheidungen.md](entscheidungen.md)):
 - **Deutsche Nationalbibliothek (SRU)**: Hauptquelle. Beste Abdeckung deutscher Ausgaben, Daten unter CC0, kein Schlüssel nötig, direkt aus dem Browser abrufbar.

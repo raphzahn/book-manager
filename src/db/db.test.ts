@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { BookDatabase, createEntity, isActive } from './db';
+import { BookDatabase, clearAllData, createEntity, isActive } from './db';
 import type { Series, SeriesEntry, Work } from './types';
 
 let db: BookDatabase;
@@ -76,5 +76,16 @@ describe('BookDatabase', () => {
     ]);
     const result = await db.works.where('authors').equals('Andy Weir').toArray();
     expect(result.map((w) => w.title)).toEqual(['Der Marsianer']);
+  });
+});
+
+describe('clearAllData', () => {
+  it('leert alle Tabellen endgültig, auch gelöschte Einträge', async () => {
+    const work = createEntity<Work>({ title: 'A', authors: [], year: null, notes: '' });
+    work.deletedAt = new Date().toISOString();
+    await db.works.add(work);
+    await db.series.add(createEntity<Series>({ name: 'S', authors: [], totalVolumes: null, status: 'unknown', notes: '' }));
+    await clearAllData(db);
+    for (const table of db.tables) expect(await table.count()).toBe(0);
   });
 });

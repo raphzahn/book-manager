@@ -5,6 +5,7 @@ import {
   addToSeries,
   createSeries,
   deleteSeries,
+  findOrCreateSeries,
   getSeries,
   getSeriesOfBook,
   listSeries,
@@ -199,5 +200,30 @@ describe('getSeriesOfBook / removeFromSeries', () => {
     await addToSeries(id, workId, '1');
     await db.series.update(id, { deletedAt: new Date().toISOString() });
     expect(await getSeriesOfBook(workId)).toEqual([]);
+  });
+});
+
+describe('findOrCreateSeries', () => {
+  it('findet eine bestehende Serie unabhängig von Gross-/Kleinschreibung und Umlaut-Form', async () => {
+    const id = await createSeries(seriesInput({ name: 'Die Nebelgeborenen' }));
+    expect(await findOrCreateSeries('die nebelgeborenen')).toBe(id);
+    expect(await findOrCreateSeries('  Die Nebelgeborenen ')).toBe(id);
+    const hueter = await createSeries(seriesInput({ name: 'Hüter' }));
+    expect(await findOrCreateSeries('Hu\u0308ter')).toBe(hueter);
+    expect(await listSeries()).toHaveLength(2);
+  });
+
+  it('legt eine neue Serie mit Autoren an, wenn keine passt', async () => {
+    const id = await findOrCreateSeries('Wax und Wayne', ['Brandon Sanderson']);
+    expect(await getSeries(id)).toMatchObject({ name: 'Wax und Wayne', authors: ['Brandon Sanderson'], status: 'unknown', totalVolumes: null });
+  });
+
+  it('ignoriert gelöschte Serien und legt eine neue an', async () => {
+    const old = await createSeries(seriesInput({ name: 'Alt' }));
+    await deleteSeries(old);
+    const id = await findOrCreateSeries('Alt');
+    expect(id).not.toBe(old);
+    expect(await findOrCreateSeries('Alt', [])).toBe(id);
+    expect((await getSeries(id))!.authors).toEqual([]);
   });
 });

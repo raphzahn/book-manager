@@ -116,6 +116,17 @@ export async function addToSeries(seriesId: string, workId: string, volumeLabel:
   });
 }
 
+/**
+ * Sucht eine Serie per Name (Gross-/Kleinschreibung und Umlaut-Schreibweise egal) oder legt sie an.
+ * Für Serienvorschläge aus dem Nachschlagen. Gibt die ID zurück.
+ */
+export async function findOrCreateSeries(name: string, authors: string[] = []): Promise<string> {
+  const key = (text: string) => text.normalize('NFC').trim().toLocaleLowerCase('de');
+  const existing = await db.series.filter((s) => isActive(s) && key(s.name) === key(name)).first();
+  if (existing) return existing.id;
+  return createSeries({ name: name.normalize('NFC').trim(), authors, totalVolumes: null, status: 'unknown', notes: '' });
+}
+
 /** Entfernt eine Zuordnung (Soft-Delete); Buch und Serie bleiben erhalten */
 export async function removeFromSeries(entryId: string): Promise<void> {
   await db.seriesEntries.update(entryId, { deletedAt: now() });

@@ -1,4 +1,4 @@
-import { HashRouter, Navigate, Route, Routes } from 'react-router';
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { Layout } from './components/Layout';
 import { FleaMarketPage } from './pages/FleaMarketPage';
 import { BooksPage } from './pages/BooksPage';
@@ -11,6 +11,15 @@ import { SeriesNewPage } from './pages/SeriesNewPage';
 import { SeriesDetailPage } from './pages/SeriesDetailPage';
 import { SeriesEditPage } from './pages/SeriesEditPage';
 
+/**
+ * «Buch erfassen» beginnt bei jeder neuen Adresse frisch (z. B. ?q=… nach ?serie=…).
+ * Sonst behielte React den alten Formularinhalt, weil die Route gleich bleibt.
+ */
+function BookNewRoute() {
+  const { search } = useLocation();
+  return <BookNewPage key={search} />;
+}
+
 /** Alle Routen der App, ohne Router (Tests nutzen einen MemoryRouter) */
 export function AppRoutes() {
   return (
@@ -18,7 +27,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<FleaMarketPage />} />
         <Route path="buecher" element={<BooksPage />} />
-        <Route path="buecher/neu" element={<BookNewPage />} />
+        <Route path="buecher/neu" element={<BookNewRoute />} />
         <Route path="buecher/:id" element={<BookDetailPage />} />
         <Route path="buecher/:id/bearbeiten" element={<BookEditPage />} />
         <Route path="serien" element={<SeriesPage />} />

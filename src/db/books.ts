@@ -2,7 +2,7 @@
 // Im MVP hat jedes Buch genau eine Ausgabe (die «Hauptausgabe»); das Modell erlaubt später mehrere.
 
 import { createEntity, db, isActive } from './db';
-import type { Copy, Edition, Work } from './types';
+import type { Copy, Edition, EditionSource, Work } from './types';
 import type { BookInput } from '../domain/bookForm';
 
 /** Ein Buch, wie es die Oberfläche anzeigt */
@@ -79,8 +79,11 @@ export async function findBooksByIsbn(isbn13: string, excludeId?: string): Promi
   return books.filter((b): b is BookSummary => b !== undefined).sort(byTitle);
 }
 
-/** Legt ein Buch mit Hauptausgabe und – falls «besitze ich» – einem Exemplar an. Gibt die ID zurück. */
-export async function createBook(input: BookInput): Promise<string> {
+/**
+ * Legt ein Buch mit Hauptausgabe und – falls «besitze ich» – einem Exemplar an. Gibt die ID zurück.
+ * source hält fest, woher die Daten stammen (von Hand oder nachgeschlagen).
+ */
+export async function createBook(input: BookInput, source: EditionSource = 'manual'): Promise<string> {
   const work = createEntity<Work>({ title: input.title, authors: input.authors, year: input.year, notes: input.notes });
   const edition = createEntity<Edition>({
     workId: work.id,
@@ -89,7 +92,7 @@ export async function createBook(input: BookInput): Promise<string> {
     year: input.year,
     format: input.format,
     coverUrl: null,
-    source: 'manual',
+    source,
   });
   await db.transaction('rw', db.works, db.editions, db.copies, async () => {
     await db.works.add(work);

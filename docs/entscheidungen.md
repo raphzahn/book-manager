@@ -132,7 +132,19 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - **Serie löschen lässt die Bücher stehen**: Nur die Serie und ihre Zuordnungen werden entfernt.
 - **Automatische Seriendaten** (Vorschläge aus der DNB) folgen in Etappe 4 beim ISBN-Nachschlagen.
 
-## 6. Noch offen
+## 6. Etappe 4: ISBN nachschlagen (28.11.2026)
+
+- **Beide Quellen gleichzeitig** statt nacheinander: schneller bei schlechtem Empfang auf dem Flohmarkt; DNB hat Vorrang, Open Library füllt Lücken.
+- **Verlagsreihen über das DNB-Kennzeichen erkennen** ✔: In echten Datensätzen markiert Feld 800/830 $7 Buchreihen mit «am» und fortlaufende Verlagsreihen mit «as»; Feld 490 mit Indikator 0 ist keine verfolgte Reihe. Das ist zuverlässiger als die ursprünglich geplante Namensliste, die als zweite Absicherung bleibt (vor allem für Open Library).
+- **Nur leere Felder füllen**: Nachgeschlagene Daten überschreiben nie, was der Benutzer schon eingetippt hat.
+- **Serienvorschläge vorausgewählt**: Die DNB-Seriendaten waren in allen Tests mit eigenen Büchern korrekt; abwählen ist ein Klick.
+- **Unicode-Normalisierung** ✔: Die DNB liefert Umlaute zerlegt («u» + Trema). Ohne Umwandlung in die übliche Form hätten nachgeschlagene und getippte Texte nicht übereingestimmt (Suche, Serienabgleich).
+- **E-Books und Hörbücher** ✔ werden am MARC-Datensatzkopf erkannt (Position 6: «a» Text, «i» Tonaufnahme; Steuerfeld 007 «cr» = Online-Ressource).
+- **Kein Cover**: Die Nutzungsbedingungen der Cover-Dienste sind ungeprüft; Cover kommen frühestens nach 1.0.0.
+- **Datenbank leeren** (Wunsch während Etappe 4): löscht endgültig (kein Soft-Delete), daher zweistufige Sicherheitsabfrage mit Eintippen von «LÖSCHEN».
+- **Versionierung** (Wunsch während Etappe 4): Etappe N = Version 0.N.0, letzte Etappe = 1.0.0; frühere Etappen rückwirkend getaggt.
+
+## 7. Noch offen
 
 - [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
 - [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000

@@ -32,7 +32,10 @@ describe('BookForm', () => {
     const { user, onSubmit } = renderForm();
     await user.type(screen.getByLabelText('Autor(en)'), 'A, B');
     await user.click(screen.getByRole('button', { name: 'Speichern' }));
-    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ title: 'Test', authors: ['A', 'B'], owned: true }));
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ title: 'Test', authors: ['A', 'B'], owned: true }), {
+      source: 'manual',
+      series: [],
+    });
   });
 
   it('sperrt den Knopf während des Speicherns und gibt ihn danach wieder frei', async () => {
@@ -44,6 +47,19 @@ describe('BookForm', () => {
     expect(busy).toBeDisabled();
     finish();
     expect(await screen.findByRole('button', { name: 'Speichern' })).toBeEnabled();
+  });
+
+  it('schlägt trotz autoLookup nicht nach, wenn die vorbelegte ISBN ungültig ist', () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    render(
+      <MemoryRouter>
+        <BookForm initialValues={{ ...EMPTY_FORM, isbn: '123' }} submitLabel="Speichern" onSubmit={vi.fn()} enableLookup autoLookup />
+      </MemoryRouter>,
+    );
+    expect(fetch).not.toHaveBeenCalled();
+    expect(screen.queryByRole('status', { name: 'Nachschlagen' })).not.toBeInTheDocument();
+    vi.unstubAllGlobals();
   });
 
   it('zeigt Hinweise unter Feldern ohne Fehler', () => {
