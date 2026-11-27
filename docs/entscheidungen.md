@@ -113,7 +113,16 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - ? Android Chrome unterstützt `BarcodeDetector` mit EAN-13 nativ. **Noch auf dem Gerät zu prüfen** mit `scripts/spike/barcode-test.html` (siehe README).
 - Fallback steht fest: Paket `barcode-detector` (zxing-wasm-Polyfill).
 
-## 4. Noch offen (vor Etappe 1)
+## 4. Etappe 2: Erfassen und Suche (27.11.2026)
+
+- **Suche vorgezogen**: Eine einfache Suche (Titel, Autor, ISBN) kommt bereits in Etappe 2 statt erst mit dem Flohmarkt-Modus (Etappe 6). So ist die App ab dem ersten erfassten Buch nützlich. Etappe 6 ergänzt Scan und fehlende Serienbände.
+- **Wortteil-Suche bewusst**: «geborenen» findet «Nebelgeborenen». Dafür findet «der» auch «Sanderson». Auf dem Flohmarkt ist ein Treffer zu viel harmloser als ein übersehenes Buch.
+- **Umlaute tolerant**: «hüter», «huter» und «hueter» finden dasselbe Buch.
+- **Eine Ausgabe pro Buch im MVP**: Die Oberfläche bearbeitet die älteste Ausgabe («Hauptausgabe»). Das Datenmodell erlaubt weiterhin mehrere.
+- **Duplikat-Warnung statt Sperre**: Eine bereits erfasste ISBN löst eine Warnung mit Link aus. Speichern bleibt möglich, z. B. für ein Zweitexemplar.
+- **«Nicht vorhanden» = kein aktives Exemplar**: Beim Abwählen werden Exemplare als gelöscht markiert (bleiben für einen späteren Sync erhalten).
+
+## 5. Noch offen
 
 - [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
 - [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000

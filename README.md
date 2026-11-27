@@ -9,17 +9,17 @@ Bd. 1 ✓  Bd. 2 ✓  Bd. 3 ✗  Bd. 4 ✓  Bd. 5 ✓  Bd. 6 ✗
 
 ## Status
 
-🚧 **Etappe 1 abgeschlossen:** Die App startet, ist als PWA installierbar und hat eine lokale Datenbank. Bücher erfassen kommt in Etappe 2.
+🚧 **Etappe 2 abgeschlossen:** Bücher erfassen, bearbeiten, löschen und durchsuchen – auf dem Flohmarkt mit ✓ vorhanden / ✗ nicht in Sammlung. Als PWA installierbar und offline nutzbar.
 
 | Etappe | Inhalt | Status |
 |---|---|---|
 | 0 | Datenquellen und Barcode-Scan prüfen → [Entscheidungen](docs/entscheidungen.md) | ✅ (Barcode-Test auf dem Gerät offen) |
-| 1 | Gerüst: Vite, React, TS, PWA, Dexie, Deploy | ✅ (Test auf dem Handy offen) |
-| 2 | Bücher manuell erfassen | ⏳ |
+| 1 | Gerüst: Vite, React, TS, PWA, Dexie, Deploy | ✅ |
+| 2 | Bücher erfassen, bearbeiten, löschen + Suche (Titel, Autor, ISBN) | ✅ |
 | 3 | Serien mit Fortschritt und fehlenden Bänden | ⏳ |
 | 4 | ISBN-Nachschlagen (DNB, Open Library) | ⏳ |
 | 5 | Barcode-Scan | ⏳ |
-| 6 | Flohmarkt-Modus (offline) | ⏳ |
+| 6 | Flohmarkt-Modus ausbauen (Scan, fehlende Bände der Serie) | ⏳ |
 | 7 | Backup/Export und Feinschliff → MVP | ⏳ |
 
 Später: Konto und Cloud-Sync, Einkaufsliste fehlender Bände, Lieblingsautoren und Neuerscheinungen.
@@ -71,15 +71,20 @@ Der Service Worker und die Kamera funktionieren nur über HTTPS oder `localhost`
 
 ## Tests
 
-Jede Logik und jede Seite hat Unit- bzw. Komponententests (Vitest, Testing Library, jsdom). Ziel ist eine vollständige Abdeckung. Aktuell sind es **61 Tests mit 100 % Abdeckung** (Anweisungen, Zweige, Funktionen, Zeilen).
+Jede Logik und jede Seite hat Unit- bzw. Komponententests (Vitest, Testing Library, jsdom). Ziel ist eine vollständige Abdeckung. Aktuell sind es **172 Tests mit 100 % Abdeckung** (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
 | `src/domain/isbn.test.ts` | ISBN-Bereinigung, Prüfziffern, Umwandlung ISBN-10 → 13 |
+| `src/domain/search.test.ts` | Suche: Umlaute (hüter/huter/hueter), Wortteile, ISBN ganz oder teilweise |
+| `src/domain/bookForm.test.ts` | Formularprüfung: Pflichtfeld Titel, Jahr, ISBN, Autoren-Liste |
+| `src/db/books.test.ts` | Bücher anlegen, ändern, löschen, Besitz umschalten, Duplikate per ISBN |
+| `src/components/BookForm.test.tsx` | Formular: Formate, Speichern-Zustand, Hinweise und Fehler |
+| `src/pages/books.pages.test.tsx` | Bücherliste, Erfassen, Detailansicht, Bearbeiten, Flohmarkt-Suche |
 | `src/db/db.test.ts` | Datenbank: UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
 | `src/lib/storage.test.ts` | Speicheranzeige und dauerhafter Speicher, auch ohne Browser-Unterstützung |
-| `src/components/Layout.test.tsx` | Navigation, aktive Seite, Umleitung unbekannter Adressen |
-| `src/pages/pages.test.tsx` | Alle Seiten: leere Zustände, Listen, Soft-Delete, Live-Aktualisierung, Einstellungen |
+| `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen nach oben, Umleitung unbekannter Adressen |
+| `src/pages/pages.test.tsx` | Serien- und Einstellungen-Seite |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 
 Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node. Gemeinsame Helfer stehen in `src/test/`.

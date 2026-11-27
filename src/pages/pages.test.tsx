@@ -14,58 +14,6 @@ const series = (name: string) =>
 beforeEach(resetDb);
 afterEach(() => setNavigatorStorage(undefined));
 
-describe('Flohmarkt-Seite', () => {
-  it('zeigt ein beschriftetes Suchfeld, das noch deaktiviert ist', () => {
-    renderApp('/');
-    const search = screen.getByRole('searchbox', { name: 'Titel, Autor oder ISBN suchen' });
-    expect(search).toBeDisabled();
-  });
-
-  it('erklärt, wann Suche und Scan kommen', () => {
-    renderApp('/');
-    expect(screen.getByText(/Suche und Barcode-Scan folgen/)).toBeInTheDocument();
-  });
-});
-
-describe('Bücher-Seite', () => {
-  it('zeigt einen Hinweis, solange keine Bücher erfasst sind', async () => {
-    renderApp('/buecher');
-    expect(await screen.findByText(/Noch keine Bücher/)).toBeInTheDocument();
-    expect(screen.getByText('0 Bücher in der Sammlung')).toBeInTheDocument();
-  });
-
-  it('listet Bücher alphabetisch nach Titel mit Autoren', async () => {
-    await db.works.bulkAdd([
-      work('Krieger des Feuers', ['Brandon Sanderson']),
-      work('Der Hobbit', ['J. R. R. Tolkien']),
-      work('Kinder des Nebels', ['Brandon Sanderson']),
-    ]);
-    renderApp('/buecher');
-    expect(await screen.findByText('3 Bücher in der Sammlung')).toBeInTheDocument();
-    const titles = within(within(screen.getByRole('main')).getByRole('list')).getAllByRole('listitem').map((li) => li.querySelector('p')?.textContent);
-    expect(titles).toEqual(['Der Hobbit', 'Kinder des Nebels', 'Krieger des Feuers']);
-    expect(screen.getAllByText('Brandon Sanderson')).toHaveLength(2);
-  });
-
-  it('blendet gelöschte Bücher aus (Soft-Delete)', async () => {
-    const deleted = work('Gelöschtes Buch');
-    deleted.deletedAt = new Date().toISOString();
-    await db.works.bulkAdd([work('Der Marsianer', ['Andy Weir']), deleted]);
-    renderApp('/buecher');
-    expect(await screen.findByText('1 Bücher in der Sammlung')).toBeInTheDocument();
-    expect(screen.getByText('Der Marsianer')).toBeInTheDocument();
-    expect(screen.queryByText('Gelöschtes Buch')).not.toBeInTheDocument();
-  });
-
-  it('aktualisiert die Liste automatisch, wenn ein Buch hinzukommt', async () => {
-    renderApp('/buecher');
-    expect(await screen.findByText(/Noch keine Bücher/)).toBeInTheDocument();
-    await db.works.add(work('Held aller Zeiten', ['Brandon Sanderson']));
-    expect(await screen.findByText('Held aller Zeiten')).toBeInTheDocument();
-    expect(screen.queryByText(/Noch keine Bücher/)).not.toBeInTheDocument();
-  });
-});
-
 describe('Serien-Seite', () => {
   it('zeigt einen Hinweis, solange keine Serien angelegt sind', async () => {
     renderApp('/serien');

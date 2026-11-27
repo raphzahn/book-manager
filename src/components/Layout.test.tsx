@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderApp, resetDb } from '../test/render';
 
@@ -29,6 +29,18 @@ describe('Navigation', () => {
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: linkName })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Flohmarkt' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('scrollt beim Seitenwechsel nach oben, aber nicht beim Tippen in die Suche', async () => {
+    const scrollTo = vi.mocked(window.scrollTo);
+    const { user } = renderApp();
+    scrollTo.mockClear();
+    await user.click(screen.getByRole('link', { name: 'Bücher' }));
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    await user.click(screen.getByRole('link', { name: 'Flohmarkt' }));
+    scrollTo.mockClear();
+    await user.type(screen.getByRole('searchbox'), 'abc');
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it('leitet unbekannte Adressen zur Flohmarkt-Seite um', () => {

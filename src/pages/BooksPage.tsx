@@ -1,22 +1,38 @@
+import { Link, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, isActive } from '../db/db';
+import { listBooks } from '../db/books';
+import { filterBooks } from '../domain/search';
+import { BookList } from '../components/BookList';
 import { EmptyState, PageHeader } from '../components/PageHeader';
+import { SearchField, buttonClass } from '../components/ui';
 
 export function BooksPage() {
-  const works = useLiveQuery(() => db.works.orderBy('title').filter(isActive).toArray(), []);
+  const books = useLiveQuery(listBooks, []);
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const filtered = books ? filterBooks(books, query) : undefined;
+
+  const setQuery = (q: string) => setParams(q ? { q } : {}, { replace: true });
 
   return (
     <>
-      <PageHeader title="Bücher">{works ? `${works.length} Bücher in der Sammlung` : 'Lade …'}</PageHeader>
-      {works?.length === 0 && <EmptyState>Noch keine Bücher. Erfassen folgt in Etappe 2.</EmptyState>}
-      <ul className="divide-y divide-stone-200 dark:divide-stone-800">
-        {works?.map((w) => (
-          <li key={w.id} className="py-3">
-            <p className="font-medium">{w.title}</p>
-            <p className="text-sm text-stone-500 dark:text-stone-400">{w.authors.join(', ')}</p>
-          </li>
-        ))}
-      </ul>
+      <PageHeader title="Bücher">
+        {books ? `${books.length} ${books.length === 1 ? 'Buch' : 'Bücher'} erfasst, ${books.filter((b) => b.owned).length} vorhanden` : 'Lade …'}
+      </PageHeader>
+
+      <Link to="/buecher/neu" className={`${buttonClass.primary} mb-4 w-full`}>
+        + Buch erfassen
+      </Link>
+
+      {books && books.length > 0 && (
+        <div className="mb-2">
+          <SearchField value={query} onChange={setQuery} label="Bücher durchsuchen" placeholder="Titel, Autor oder ISBN" />
+        </div>
+      )}
+
+      {books?.length === 0 && <EmptyState>Noch keine Bücher. Erfasse dein erstes Buch mit dem Knopf oben.</EmptyState>}
+      {books && books.length > 0 && filtered?.length === 0 && <EmptyState>Kein Buch passt zu «{query}».</EmptyState>}
+      {filtered && filtered.length > 0 && <BookList books={filtered} />}
     </>
   );
 }

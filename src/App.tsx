@@ -4,6 +4,9 @@ import { FleaMarketPage } from './pages/FleaMarketPage';
 import { BooksPage } from './pages/BooksPage';
 import { SeriesPage } from './pages/SeriesPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { BookNewPage } from './pages/BookNewPage';
+import { BookDetailPage } from './pages/BookDetailPage';
+import { BookEditPage } from './pages/BookEditPage';
 
 /** Alle Routen der App, ohne Router (Tests nutzen einen MemoryRouter) */
 export function AppRoutes() {
@@ -12,6 +15,9 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<FleaMarketPage />} />
         <Route path="buecher" element={<BooksPage />} />
+        <Route path="buecher/neu" element={<BookNewPage />} />
+        <Route path="buecher/:id" element={<BookDetailPage />} />
+        <Route path="buecher/:id/bearbeiten" element={<BookEditPage />} />
         <Route path="serien" element={<SeriesPage />} />
         <Route path="einstellungen" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

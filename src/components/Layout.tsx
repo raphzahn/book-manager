@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { NavLink, Outlet } from 'react-router';
+import { useEffect, type ReactNode } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router';
 import { BookIcon, SearchIcon, SeriesIcon, SettingsIcon } from './Icons';
 
 const tabs: { to: string; label: string; icon: ReactNode }[] = [
@@ -10,6 +10,13 @@ const tabs: { to: string; label: string; icon: ReactNode }[] = [
 ];
 
 export function Layout() {
+  const { pathname } = useLocation();
+
+  // Jede neue Seite beginnt oben (sonst bleibt die Scroll-Position der vorherigen Liste stehen)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <main className="flex-1 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-24">
