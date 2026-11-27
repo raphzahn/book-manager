@@ -13,7 +13,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 7. [Offline und PWA](#7-offline-und-pwa)
 8. [Entwicklung](#8-entwicklung)
 9. [Tests](#9-tests)
-10. [Versionen und Deployment](#10-versionen-und-deployment)
+10. [Deployment](#10-deployment)
 11. [Auf dem Handy testen](#11-auf-dem-handy-testen)
 12. [Buchdatenquellen und Spike-Skripte](#12-buchdatenquellen-und-spike-skripte)
 
@@ -51,13 +51,13 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Alle ausgefüllten Angaben (leere werden ausgeblendet), ISBN lesbar als `978-3492704793`
 - «Als vorhanden / nicht vorhanden markieren»
 - Bearbeiten
-- Löschen mit Rückfrage
+- Löschen mit Bestätigung im Popup
 
 ### Einstellungen
 - Anzahl Bücher, Serien, Ausgaben und Exemplare
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
-- **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Zweistufige Sicherheitsabfrage: Erst nach Klick erscheint die Rückfrage mit der Anzahl betroffener Bücher und Serien, und der Knopf «Endgültig löschen» wird erst aktiv, wenn **LÖSCHEN** eingetippt wurde (Gross-/Kleinschreibung egal). Bei leerer Datenbank ist der Knopf gesperrt.
-- **Version** der App, z. B. 0.4.0
+- **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Vorher erscheint ein **Popup** mit der Anzahl betroffener Bücher und Serien, das mit «Alles löschen» bestätigt werden muss; «Abbrechen», Esc oder ein Tipp neben das Popup brechen ab. Bei leerer Datenbank ist der Knopf gesperrt.
+- **Version** der App
 
 ### Serien
 - **Übersicht**: alle Serien alphabetisch mit Autoren und Fortschrittsbalken («4/6»). Ist eine Serie vollständig, wird der Balken grün.
@@ -72,7 +72,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 
   Darüber steht «Es fehlen: 2, 3». Bei unbekannten Bänden führt **Erfassen** direkt zum Formular, mit Bandnummer und Autoren der Serie vorbelegt. Nach dem Speichern geht es zurück zur Serie.
 - **Buch zuordnen**: ein bereits erfasstes Buch mit Bandnummer der Serie hinzufügen oder ein neues Buch für die Serie erfassen.
-- **Löschen** mit Rückfrage. Die Bücher bleiben erhalten, nur die Zuordnungen werden entfernt.
+- **Löschen** mit Bestätigung im Popup. Die Bücher bleiben erhalten, nur die Zuordnungen werden entfernt.
 
 ### Serien in der Buch-Detailansicht
 - Abschnitt **Serien** mit allen Serien des Buchs und Bandnummer, z. B. «Die Nebelgeborenen · Bd. 4». Ein Buch kann zu mehreren Serien gehören.
@@ -133,6 +133,7 @@ src/
     BookSeriesSection.tsx  Serien eines Buchs (Detailansicht)
     SeriesForm.tsx      Formular für Serien
     ClearDatabase.tsx   «Datenbank leeren» mit Sicherheitsabfrage
+    ConfirmDialog.tsx   Bestätigungs-Popup
     ProgressBar.tsx     Fortschrittsbalken
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
     PageHeader.tsx      Seitentitel, Hinweis bei leeren Listen
@@ -313,7 +314,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 400 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 407 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -331,13 +332,14 @@ Hinweise:
 | `src/lookup/seriesSuggestions.test.ts` | Bereinigung und Verlagsreihen-Filter |
 | `src/lookup/lookup.test.ts` | Zusammenführen der Quellen, offline, Zeitüberschreitung, Fehler |
 | `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |
+| `src/components/ConfirmDialog.test.tsx` | Bestätigungs-Popup: Fokus, Esc, Tippen daneben, Tab bleibt im Popup |
 | `src/components/ClearDatabase.test.tsx` | Ladezustand beim Leeren der Datenbank |
 | `src/pages/series.pages.test.tsx` | Ganze Abläufe: Serie anlegen, Bände zuordnen und erfassen, Serien im Buch |
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
 | `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt-Suche |
-| `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Sicherheitsabfrage |
+| `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Bestätigungs-Popup |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 
 Aufbau:
@@ -349,21 +351,8 @@ Aufbau:
 
 ---
 
-## 10. Versionen und Deployment
+## 10. Deployment
 
-### Versionen
-
-Jede Etappe der Roadmap ist eine Version nach [Semantic Versioning](https://semver.org/lang/de/):
-
-| Version | Bedeutung |
-|---|---|
-| `0.N.0` | Etappe N ist abgeschlossen |
-| `0.N.1`, `0.N.2` … | Korrekturen zwischen zwei Etappen |
-| `1.0.0` | Letzte Etappe der Roadmap abgeschlossen: erste vollständige Version |
-
-Danach wird die Roadmap für die nächste Version geplant. Pro Version: Eintrag im [CHANGELOG](../CHANGELOG.md), Versionsnummer in `package.json` (wird in den Einstellungen angezeigt) und ein Git-Tag `vX.Y.Z`. Tags veröffentlichen: `git push --follow-tags`.
-
-### Deployment
 
 Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main`:
 

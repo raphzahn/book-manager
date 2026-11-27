@@ -275,8 +275,8 @@ describe('Serie bearbeiten und löschen', () => {
     await addToSeries(id, workId, '1');
     const { user } = renderApp(`/serien/${id}`);
     await user.click(await main().findByRole('button', { name: 'Serie löschen' }));
-    expect(main().getByRole('alertdialog', { name: 'Serie «Die Nebelgeborenen» wirklich löschen?' })).toHaveTextContent('Die Bücher bleiben erhalten.');
-    await user.click(main().getByRole('button', { name: 'Ja, löschen' }));
+    expect(screen.getByRole('alertdialog', { name: 'Serie «Die Nebelgeborenen» wirklich löschen?' })).toHaveTextContent('Die Bücher bleiben erhalten.');
+    await user.click(screen.getByRole('button', { name: 'Ja, löschen' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Serien' })).toBeInTheDocument();
     expect(await getSeries(id)).toBeUndefined();
     expect(await getBook(workId)).toBeDefined();
@@ -286,8 +286,8 @@ describe('Serie bearbeiten und löschen', () => {
     const id = await createSeries(seriesInput());
     const { user } = renderApp(`/serien/${id}`);
     await user.click(await main().findByRole('button', { name: 'Serie löschen' }));
-    await user.click(main().getByRole('button', { name: 'Abbrechen' }));
-    expect(main().queryByRole('alertdialog')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Abbrechen' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     expect(await getSeries(id)).toBeDefined();
   });
 });

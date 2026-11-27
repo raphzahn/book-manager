@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/PageHeader';
 import { BackLink, OwnedBadge, buttonClass } from '../components/ui';
 import { deleteBook, getBook, setOwned } from '../db/books';
@@ -13,6 +14,7 @@ export function BookDetailPage() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const closeDialog = useCallback(() => setConfirmDelete(false), []);
   // null = noch am Laden, undefined = nicht gefunden
   const book = useLiveQuery(async () => (await getBook(id)) ?? undefined, [id], null);
 
@@ -66,33 +68,24 @@ export function BookDetailPage() {
           Bearbeiten
         </Link>
 
-        {!confirmDelete ? (
-          <button type="button" onClick={() => setConfirmDelete(true)} className={`${buttonClass.secondary} text-missing`}>
-            Buch löschen
-          </button>
-        ) : (
-          <div role="alertdialog" aria-labelledby="delete-question" className="rounded-2xl border border-red-300 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950">
-            <p id="delete-question" className="mb-3 font-medium">
-              «{book.title}» wirklich löschen?
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => setConfirmDelete(false)} className={buttonClass.secondary}>
-                Abbrechen
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  await deleteBook(book.id);
-                  navigate('/buecher', { replace: true });
-                }}
-                className={buttonClass.danger}
-              >
-                Ja, löschen
-              </button>
-            </div>
-          </div>
-        )}
+        <button type="button" onClick={() => setConfirmDelete(true)} className={`${buttonClass.secondary} text-missing`}>
+          Buch löschen
+        </button>
       </div>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title={`«${book.title}» wirklich löschen?`}
+        confirmLabel="Ja, löschen"
+        danger
+        onConfirm={async () => {
+          await deleteBook(book.id);
+          navigate('/buecher', { replace: true });
+        }}
+        onCancel={closeDialog}
+      >
+        Das Buch wird aus deiner Sammlung entfernt, ebenso seine Zuordnungen zu Serien.
+      </ConfirmDialog>
     </>
   );
 }

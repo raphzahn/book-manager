@@ -1,8 +1,6 @@
 # Changelog
 
-Alle wichtigen Änderungen an der App. Jede Etappe der [Roadmap](README.md#roadmap) ist eine eigene Version; mit der letzten Etappe erreicht die App **1.0.0**. Versionsschema: [Semantic Versioning](https://semver.org/lang/de/).
-
-> Die Versionen 0.1.0 bis 0.3.0 wurden rückwirkend vergeben (Git-Tags auf den jeweiligen Etappen-Commits).
+Alle wichtigen Änderungen an der App, neueste zuerst.
 
 ## [0.4.0] – 2026-11-28 · Etappe 4: ISBN nachschlagen
 
@@ -12,8 +10,11 @@ Alle wichtigen Änderungen an der App. Jede Etappe der [Roadmap](README.md#roadm
 - **Serienvorschläge** aus den Datenquellen zum Ankreuzen; beim Speichern wird das Buch zugeordnet, fehlende Serien werden angelegt. Verlagsreihen (z. B. «Goldmann 45739», «Hobbit-Presse») werden aussortiert.
 - **E-Books und Hörbücher** werden beim Nachschlagen erkannt
 - Verständliche Meldungen bei «nicht gefunden», ohne Internet, bei Zeitüberschreitung und Serverfehlern
-- **Einstellungen: Datenbank leeren** mit Sicherheitsabfrage (Bestätigung durch Eintippen von LÖSCHEN)
+- **Einstellungen: Datenbank leeren** mit Bestätigung in einem Popup
 - Die Herkunft der Buchdaten (von Hand, DNB, Open Library) wird gespeichert
+
+### Geändert
+- Lösch-Bestätigungen für Bücher und Serien erscheinen jetzt als Popup
 
 ### Behoben
 - «Buch erfassen» behielt den alten Formularinhalt, wenn direkt von einer Erfassen-Adresse zur nächsten gewechselt wurde

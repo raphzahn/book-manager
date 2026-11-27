@@ -1,6 +1,7 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useCallback, useId, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/PageHeader';
 import { ProgressBar } from '../components/ProgressBar';
 import { BackLink, buttonClass, inputClass } from '../components/ui';
@@ -19,6 +20,7 @@ export function SeriesDetailPage() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const closeDialog = useCallback(() => setConfirmDelete(false), []);
   // null = noch am Laden, undefined = nicht gefunden
   const series = useLiveQuery(async () => (await getSeries(id)) ?? undefined, [id], null);
 
@@ -68,34 +70,24 @@ export function SeriesDetailPage() {
         <Link to={`/serien/${series.id}/bearbeiten`} className={buttonClass.secondary}>
           Serie bearbeiten
         </Link>
-        {!confirmDelete ? (
-          <button type="button" onClick={() => setConfirmDelete(true)} className={`${buttonClass.secondary} text-missing`}>
-            Serie löschen
-          </button>
-        ) : (
-          <div role="alertdialog" aria-labelledby="delete-series-question" className="rounded-2xl border border-red-300 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950">
-            <p id="delete-series-question" className="mb-1 font-medium">
-              Serie «{series.name}» wirklich löschen?
-            </p>
-            <p className="mb-3 text-sm text-stone-600 dark:text-stone-400">Die Bücher bleiben erhalten.</p>
-            <div className="grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => setConfirmDelete(false)} className={buttonClass.secondary}>
-                Abbrechen
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  await deleteSeries(series.id);
-                  navigate('/serien', { replace: true });
-                }}
-                className={buttonClass.danger}
-              >
-                Ja, löschen
-              </button>
-            </div>
-          </div>
-        )}
+        <button type="button" onClick={() => setConfirmDelete(true)} className={`${buttonClass.secondary} text-missing`}>
+          Serie löschen
+        </button>
       </div>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title={`Serie «${series.name}» wirklich löschen?`}
+        confirmLabel="Ja, löschen"
+        danger
+        onConfirm={async () => {
+          await deleteSeries(series.id);
+          navigate('/serien', { replace: true });
+        }}
+        onCancel={closeDialog}
+      >
+        Die Bücher bleiben erhalten.
+      </ConfirmDialog>
     </>
   );
 }

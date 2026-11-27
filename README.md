@@ -14,8 +14,6 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 
 ## Roadmap
 
-Jede Etappe ist eine Version; mit der letzten Etappe ist **1.0.0** erreicht. Danach wird die Roadmap für die nächste Version geplant.
-
 | | Version | Etappe | Inhalt |
 |---|---|---|---|
 | ✅ | 0.1.0 | 0 + 1 | Buchdatenquellen geprüft, installierbare Offline-App mit lokaler Datenbank |

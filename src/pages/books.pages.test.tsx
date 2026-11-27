@@ -259,8 +259,10 @@ describe('Detailansicht', () => {
     const id = await createBook(book());
     const { user } = renderApp(`/buecher/${id}`);
     await user.click(await main().findByRole('button', { name: 'Buch löschen' }));
-    expect(main().getByRole('alertdialog', { name: '«Kinder des Nebels» wirklich löschen?' })).toBeInTheDocument();
-    await user.click(main().getByRole('button', { name: 'Ja, löschen' }));
+    expect(screen.getByRole('alertdialog', { name: '«Kinder des Nebels» wirklich löschen?' })).toHaveAccessibleDescription(
+      'Das Buch wird aus deiner Sammlung entfernt, ebenso seine Zuordnungen zu Serien.',
+    );
+    await user.click(screen.getByRole('button', { name: 'Ja, löschen' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Bücher' })).toBeInTheDocument();
     expect(await getBook(id)).toBeUndefined();
   });
@@ -269,8 +271,8 @@ describe('Detailansicht', () => {
     const id = await createBook(book());
     const { user } = renderApp(`/buecher/${id}`);
     await user.click(await main().findByRole('button', { name: 'Buch löschen' }));
-    await user.click(main().getByRole('button', { name: 'Abbrechen' }));
-    expect(main().queryByRole('alertdialog')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Abbrechen' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     expect(main().getByRole('button', { name: 'Buch löschen' })).toBeInTheDocument();
     expect(await getBook(id)).toBeDefined();
   });
