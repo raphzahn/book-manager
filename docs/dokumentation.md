@@ -1,0 +1,305 @@
+# Dokumentation
+
+Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfassung steht in der [README](../README.md), die Begründungen für wichtige Entscheidungen in [entscheidungen.md](entscheidungen.md).
+
+## Inhalt
+
+1. [Funktionen](#1-funktionen)
+2. [Tech-Stack](#2-tech-stack)
+3. [Architektur und Projektstruktur](#3-architektur-und-projektstruktur)
+4. [Datenmodell](#4-datenmodell)
+5. [Suche](#5-suche)
+6. [Offline und PWA](#6-offline-und-pwa)
+7. [Entwicklung](#7-entwicklung)
+8. [Tests](#8-tests)
+9. [Deployment](#9-deployment)
+10. [Auf dem Handy testen](#10-auf-dem-handy-testen)
+11. [Buchdatenquellen und Spike-Skripte](#11-buchdatenquellen-und-spike-skripte)
+
+---
+
+## 1. Funktionen
+
+### Flohmarkt (Startseite)
+- Grosses Suchfeld für Titel, Autor oder ISBN, beim Öffnen direkt aktiv
+- Jeder Treffer zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**
+- Kein Treffer: «✗ Nicht in deiner Sammlung» mit Knopf **Als neues Buch erfassen**. Der Suchbegriff wird übernommen: eine ISBN ins ISBN-Feld, sonst in den Titel.
+- Die Suche steht in der Adresse (`#/?q=…`) und bleibt erhalten, wenn man ein Buch öffnet und zurückgeht.
+
+### Bücher
+- Liste aller erfassten Bücher, alphabetisch, mit Autor, Jahr und Besitz-Status
+- Zähler «X Bücher erfasst, Y vorhanden»
+- Suchfeld als Filter (gleiche Suche wie auf dem Flohmarkt)
+
+### Buch erfassen und bearbeiten
+| Feld | Pflicht | Prüfung |
+|---|---|---|
+| Titel | ja | darf nicht leer sein |
+| Autor(en) | – | mehrere mit Komma, Semikolon oder Zeilenumbruch; Duplikate werden entfernt |
+| Jahr | – | vier Ziffern, zwischen 1450 und nächstem Jahr |
+| Format | – | Auswahl: Hardcover, Taschenbuch, Paperback, Broschur, Hörbuch, E-Book, Comic |
+| ISBN | – | 10 oder 13 Stellen, Bindestriche und Leerzeichen egal, Prüfziffer wird geprüft; ISBN-10 wird in ISBN-13 umgewandelt |
+| Verlag, Notizen | – | – |
+| Ich besitze dieses Buch | – | vorausgewählt |
+
+- Fehler erscheinen direkt am Feld, der Cursor springt ins erste fehlerhafte Feld.
+- **Duplikat-Warnung**: Ist die ISBN schon erfasst, erscheint ein Hinweis mit Link zum vorhandenen Buch. Speichern bleibt möglich (z. B. Zweitexemplar). Beim Bearbeiten wird das Buch selbst nicht als Duplikat gemeldet.
+
+### Detailansicht
+- Alle ausgefüllten Angaben (leere werden ausgeblendet), ISBN lesbar als `978-3492704793`
+- «Als vorhanden / nicht vorhanden markieren»
+- Bearbeiten
+- Löschen mit Rückfrage
+
+### Einstellungen
+- Anzahl Bücher, Serien, Ausgaben und Exemplare
+- Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
+
+### Serien
+Bisher nur die Liste vorhandener Serien. Verwaltung mit Fortschritt und fehlenden Bänden folgt in Etappe 3.
+
+---
+
+## 2. Tech-Stack
+
+| Bereich | Technologie |
+|---|---|
+| UI | [React](https://react.dev) 19, [TypeScript](https://www.typescriptlang.org) 7, [Tailwind CSS](https://tailwindcss.com) 4 |
+| Build | [Vite](https://vite.dev) 8 |
+| Lokale Datenbank | [Dexie.js](https://dexie.org) 4 (IndexedDB) mit `dexie-react-hooks` (`useLiveQuery`) |
+| PWA | [vite-plugin-pwa](https://vite-pwa-org.netlify.app) (Workbox), Icons generiert aus `public/icon.svg` |
+| Routing | [React Router](https://reactrouter.com) mit Hash-Routing (`#/buecher`), funktioniert ohne Server-Konfiguration und offline |
+| Tests | [Vitest](https://vitest.dev) 5, [Testing Library](https://testing-library.com), jsdom, fake-indexeddb, Coverage mit v8 |
+| Hosting | GitHub Pages via GitHub Actions |
+| Node.js | 26 LTS (`.nvmrc`), mindestens 22.22 |
+
+Warum diese Wahl: Rein statische App ohne eigenes Backend, also keine Betriebskosten und nichts zu warten. Passt zu einem Nebenprojekt mit 5–10 Stunden pro Woche. Details in [entscheidungen.md](entscheidungen.md).
+
+---
+
+## 3. Architektur und Projektstruktur
+
+Die Logik ist in Schichten getrennt. Nur die oberste Schicht kennt React.
+
+```
+pages/, components/   Oberfläche (React)
+        │
+db/books.ts           Datenzugriff: verbindet Buch, Ausgabe und Exemplar
+        │
+db/db.ts              Dexie-Datenbank (IndexedDB), Schema
+        │
+domain/               Reine Funktionen ohne Datenbank und ohne React:
+                      ISBN-Prüfung, Suche, Formularprüfung
+```
+
+```
+src/
+  App.tsx               Routen (AppRoutes) und HashRouter
+  components/
+    Layout.tsx          Rahmen mit Navigation unten, scrollt bei Seitenwechsel nach oben
+    BookForm.tsx        Formular zum Erfassen und Bearbeiten
+    BookList.tsx        Bücherliste mit Besitz-Badge
+    ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
+    PageHeader.tsx      Seitentitel, Hinweis bei leeren Listen
+    Icons.tsx           SVG-Icons
+  pages/                Flohmarkt, Bücher, Buch (neu/Detail/bearbeiten), Serien, Einstellungen
+  db/
+    types.ts            Datentypen
+    db.ts               Dexie-Schema, createEntity(), isActive()
+    books.ts            listBooks, getBook, createBook, updateBook, setOwned, deleteBook, findBooksByIsbn
+  domain/
+    isbn.ts             normalizeIsbn, Prüfziffern, ISBN-10 → 13
+    search.ts           matchesQuery, filterBooks
+    bookForm.ts         parseBookForm, toFormValues, Formate
+  lib/storage.ts        Speicherstatus des Browsers
+  test/                 Test-Setup und Helfer (renderApp, resetDb)
+public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
+scripts/
+  check-sw.mjs          Prüft den gebauten Service Worker
+  spike/                Etappe-0-Skripte (Quellen-Vergleich, Barcode-Test)
+docs/                   Dokumentation, Entscheidungen, Spike-Ergebnisse
+start.md                Ursprüngliche Projektbeschreibung
+```
+
+### Seiten und Adressen
+
+| Adresse | Seite |
+|---|---|
+| `#/` (optional `?q=…`) | Flohmarkt |
+| `#/buecher` (optional `?q=…`) | Bücherliste |
+| `#/buecher/neu` (optional `?q=…` zum Vorbelegen) | Buch erfassen |
+| `#/buecher/:id` | Detailansicht |
+| `#/buecher/:id/bearbeiten` | Buch bearbeiten |
+| `#/serien` | Serien |
+| `#/einstellungen` | Einstellungen |
+| alles andere | Umleitung auf `#/` |
+
+---
+
+## 4. Datenmodell
+
+Definition: [`src/db/types.ts`](../src/db/types.ts), Schema: [`src/db/db.ts`](../src/db/db.ts).
+
+```
+Series ──< SeriesEntry >── Work ──< Edition ──< Copy
+(Serie)    (Band-Nr.)      (Buch)   (Ausgabe,   (eigenes
+                                     ISBN)       Exemplar)
+```
+
+| Tabelle | Bedeutung | Wichtige Felder |
+|---|---|---|
+| `series` | Serie, z. B. «Die Nebelgeborenen» | `name`, `authors`, `totalVolumes`, `status` |
+| `works` | Buch, unabhängig von der Ausgabe | `title`, `authors`, `year`, `notes` |
+| `seriesEntries` | Zuordnung Buch ↔ Serie (n:m) | `seriesId`, `workId`, `volumeNumber` (auch 2.5), `volumeLabel` |
+| `editions` | Konkrete Ausgabe | `workId`, `isbn13`, `publisher`, `format`, `year`, `source` |
+| `copies` | Eigenes Exemplar | `editionId`, `acquiredAt`, `price`, `condition` |
+
+Regeln:
+- Ein Buch gilt als **vorhanden**, sobald mindestens ein aktives Exemplar existiert. Ein erfasstes Buch ohne Exemplar ist **nicht vorhanden** (z. B. ein gesuchter Band).
+- Ein Buch kann zu **mehreren Serien** gehören: «Hüter des Gesetzes» ist Die Nebelgeborenen Bd. 4 und Wax & Wayne Bd. 1.
+- Im MVP bearbeitet die Oberfläche pro Buch genau eine Ausgabe, die älteste («Hauptausgabe»). Das Modell erlaubt mehrere.
+- **Sync-fähig**: Jeder Datensatz hat `id` (UUID), `createdAt`, `updatedAt` und `deletedAt`. `updatedAt` wird bei jeder Änderung automatisch gesetzt. Gelöscht wird nur weich (`deletedAt`), damit ein späterer Cloud-Sync Löschungen übertragen kann.
+- Löschen eines Buchs markiert auch seine Ausgaben, Exemplare und Serienzuordnungen als gelöscht. Die Serie selbst bleibt bestehen.
+- Schema-Änderungen immer als neue Version (`this.version(2)…`), nie Version 1 ändern.
+
+---
+
+## 5. Suche
+
+Umgesetzt in [`src/domain/search.ts`](../src/domain/search.ts), genutzt auf der Flohmarkt- und der Bücher-Seite.
+
+| Eingabe | Verhalten | Beispiel |
+|---|---|---|
+| Gültige ISBN (10 oder 13 Stellen) | nur exakter ISBN-Treffer; ISBN-10 wird umgewandelt | `978-3-492-70664-3`, `3-551-55167-7` |
+| Nur Ziffern, mindestens 4 | Teil einer ISBN **oder** Text im Titel | `31691` findet «Der Marsianer» |
+| Text | jedes Wort muss in Titel oder Autor vorkommen, Reihenfolge egal | `brandon hüter` |
+
+- **Umlaute**: «hüter», «huter» und «hueter» finden dasselbe. ß wird wie «ss» behandelt, Akzente werden ignoriert (é → e).
+- **Gross-/Kleinschreibung und Satzzeichen** spielen keine Rolle.
+- **Wortteile** werden gefunden: «geborenen» findet «Nebelgeborenen». Dafür findet «der» auch «Sanderson». Das ist gewollt: Auf dem Flohmarkt ist ein Treffer zu viel harmloser als ein übersehenes Buch.
+
+---
+
+## 6. Offline und PWA
+
+- Der Service Worker (Workbox, erzeugt von vite-plugin-pwa) speichert beim ersten Aufruf alle Dateien der App vor: HTML, JS, CSS, Icons, Manifest. Danach startet die App ohne Netz.
+- Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen Server und keine Übertragung.
+- **Updates**: Neue Versionen werden automatisch geladen (`registerType: 'autoUpdate'`).
+- **Prüfung nach jedem Build**: [`scripts/check-sw.mjs`](../scripts/check-sw.mjs) bricht den Build ab, wenn im Service Worker eine Datei doppelt vorkommt, eine Pflichtdatei fehlt oder eine Datei aus der Liste nicht existiert. Hintergrund: Ein doppelter Manifest-Eintrag hatte die Offline-Fähigkeit schon einmal unbemerkt zerstört (siehe Commit-Historie).
+- **Hash-Routing** (`#/…`), damit jede Seite offline und auf GitHub Pages ohne Server-Regeln funktioniert.
+
+---
+
+## 7. Entwicklung
+
+Voraussetzung: **Node.js ≥ 22.22**, empfohlen Node 26 LTS. Mit nvm: `nvm use` (liest `.nvmrc`).
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+| Befehl | Zweck |
+|---|---|
+| `npm run dev` | Entwicklungsserver mit Hot Reload |
+| `npm test` | Alle Tests einmal; jeder Test wird einzeln mit ✓/✗ aufgelistet |
+| `npm run test:coverage` | Tests mit Abdeckungsbericht (Konsole und `coverage/index.html`) |
+| `npm run test:watch` | Tests im Watch-Modus |
+| `npm run typecheck` | TypeScript prüfen |
+| `npm run build` | Produktions-Build nach `dist/`, danach Service-Worker-Prüfung |
+| `npm run check:sw` | Service-Worker-Prüfung für einen bestehenden Build |
+| `npm run preview` | Build lokal ansehen |
+| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 11) |
+
+Hinweise:
+- `BASE_PATH` setzt den Unterpfad für GitHub Pages, z. B. `BASE_PATH=/book-manager/ npm run build`. Ohne Angabe gilt `/`.
+- ESLint ist vorerst nicht eingerichtet, weil typescript-eslint TypeScript 7 noch nicht offiziell unterstützt.
+
+---
+
+## 8. Tests
+
+**Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
+
+**Aktueller Stand**: 172 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+
+| Datei | Prüft |
+|---|---|
+| `src/domain/isbn.test.ts` | ISBN-Bereinigung, Prüfziffern, Umwandlung ISBN-10 → 13 |
+| `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
+| `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
+| `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
+| `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz umschalten, Duplikate per ISBN |
+| `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
+| `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
+| `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
+| `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt-Suche |
+| `src/pages/pages.test.tsx` | Serien- und Einstellungen-Seite |
+| `src/App.test.tsx` | Start der App mit Hash-Routing |
+
+Aufbau:
+- Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node.
+- IndexedDB wird mit fake-indexeddb nachgebildet; `resetDb()` leert die Datenbank vor jedem Test.
+- `renderApp('/pfad')` rendert die ganze App mit einem Test-Router auf einer bestimmten Seite.
+- Der Reporter `verbose` listet jeden Test einzeln auf.
+
+---
+
+## 9. Deployment
+
+Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main`:
+
+1. Abhängigkeiten installieren (`npm ci`)
+2. Alle Tests (`npm test`)
+3. Build mit Service-Worker-Prüfung (`npm run build`, `BASE_PATH` = Repository-Name)
+4. Veröffentlichen auf GitHub Pages: `https://<benutzer>.github.io/<repo>/`
+
+Schlägt ein Test oder die Service-Worker-Prüfung fehl, wird nichts veröffentlicht.
+
+Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub Actions» wählen.
+
+---
+
+## 10. Auf dem Handy testen
+
+**Über GitHub Pages** (einfachster Weg):
+1. Seite in Chrome auf Android öffnen und kurz warten, bis sie geladen ist.
+2. **⋮ → App installieren** bzw. **Zum Startbildschirm hinzufügen**.
+3. App über das Icon öffnen, dann Flugmodus einschalten und neu starten: Sie sollte normal laufen.
+4. Unter Einstellungen «Dauerhaften Speicher anfordern».
+
+**Lokal per USB** (Service Worker und Kamera brauchen HTTPS oder `localhost`):
+1. `npm run build && npm run preview` startet auf Port 4173.
+2. Android-Handy per USB verbinden, USB-Debugging aktivieren.
+3. In Chrome am Rechner `chrome://inspect/#devices` öffnen, **Port forwarding** `4173 → localhost:4173` einrichten.
+4. Auf dem Handy `http://localhost:4173` öffnen.
+
+---
+
+## 11. Buchdatenquellen und Spike-Skripte
+
+Ergebnis des Vergleichs (Details und Begründung in [entscheidungen.md](entscheidungen.md)):
+- **Deutsche Nationalbibliothek (SRU)**: Hauptquelle. Beste Abdeckung deutscher Ausgaben, Daten unter CC0, kein Schlüssel nötig, direkt aus dem Browser abrufbar.
+- **Open Library**: Ergänzung bei fehlenden Angaben.
+- **Google Books**: vorerst nicht. Braucht einen API-Schlüssel, hat kein Serienfeld, und die Nutzungsbedingungen erschweren ein späteres kostenpflichtiges Produkt.
+
+### Quellen vergleichen
+Die Skripte brauchen keine Abhängigkeiten. ISBNs in [`scripts/spike/isbns.txt`](../scripts/spike/isbns.txt) eintragen (eine pro Zeile, Kommentar nach `#`), dann:
+
+```bash
+npm run spike:lookup
+```
+
+Das Ergebnis landet in [`spike-ergebnisse.md`](spike-ergebnisse.md). Eine andere Liste lässt sich als Argument übergeben; aus `isbns-xyz.txt` wird `spike-ergebnisse-xyz.md`:
+
+```bash
+node scripts/spike/lookup.mjs scripts/spike/isbns-vorlaeufig.txt
+```
+
+Google Books nur mit eigenem Schlüssel: `GOOGLE_BOOKS_API_KEY=… npm run spike:lookup`.
+
+### Barcode-Scan testen
+[`scripts/spike/barcode-test.html`](../scripts/spike/barcode-test.html) zeigt, ob der Browser ISBN-Barcodes nativ erkennt. Aufruf wie unter «Lokal per USB», z. B. mit `npx serve scripts/spike -l 3000` und Port forwarding auf 3000.
