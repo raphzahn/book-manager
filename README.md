@@ -8,7 +8,7 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 0.4.0** · Die App verwaltet Bücher und Serien. Bücher lassen sich per ISBN automatisch nachschlagen (Deutsche Nationalbibliothek, Open Library), inklusive Serienvorschlag. Jede Serie zeigt alle Bände mit **✓ vorhanden**, **✗ fehlt** oder **? unbekannt**. Die App ist installierbar und offline nutzbar. Als Nächstes kommt der Barcode-Scan mit der Handykamera.
+**Version 0.4.1** · Die App verwaltet Bücher und Serien. Bücher lassen sich per ISBN automatisch nachschlagen (Deutsche Nationalbibliothek, Open Library), inklusive Serienvorschlag. Jede Serie zeigt alle Bände mit **✓ vorhanden**, **✗ fehlt** oder **? unbekannt**. Die App ist installierbar und offline nutzbar. Als Nächstes kommt der Barcode-Scan mit der Handykamera.
 
 Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 

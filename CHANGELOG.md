@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [0.4.1] – 2026-11-28
+
+### Neu
+- **App installieren** direkt in der App: Hinweis mit Knopf auf der Startseite (lässt sich ausblenden) und ein eigener Bereich in den Einstellungen. Bietet der Browser keinen Knopf an, steht dort eine Anleitung für Chrome, Samsung Internet, Firefox und Safari.
+
 ## [0.4.0] – 2026-11-28 · Etappe 4: ISBN nachschlagen
 
 ### Neu
@@ -53,6 +58,7 @@ Alle wichtigen Änderungen an der App, neueste zuerst.
 - Installierbare Offline-App (PWA) mit lokaler Datenbank, Navigation und Einstellungen
 - Automatische Veröffentlichung auf GitHub Pages
 
+[0.4.1]: https://github.com/raphzahn/book-manager/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/raphzahn/book-manager/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/raphzahn/book-manager/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/raphzahn/book-manager/compare/v0.1.1...v0.2.0

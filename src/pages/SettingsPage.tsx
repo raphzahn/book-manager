@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, isActive } from '../db/db';
 import { ClearDatabase } from '../components/ClearDatabase';
+import { InstallSection } from '../components/InstallApp';
 import { PageHeader } from '../components/PageHeader';
 import { formatBytes, getStorageInfo, requestPersistentStorage, type StorageInfo } from '../lib/storage';
 
@@ -55,6 +56,10 @@ export function SettingsPage() {
     <>
       <PageHeader title="Einstellungen" />
 
+      <Card title="App installieren">
+        <InstallSection />
+      </Card>
+
       <Card title="Datenbank">
         <dl className="divide-y divide-stone-100 dark:divide-stone-800">
           <Row label="Bücher" value={String(counts?.works ?? '–')} />
@@ -78,7 +83,8 @@ export function SettingsPage() {
             {!storage.persisted && (
               <>
                 <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
-                  Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
+                  Deine Bücher liegen nur auf diesem Gerät. Ohne Freigabe darf der Browser sie von selbst löschen, z. B. wenn
+                  der Speicher knapp wird. Mit dauerhaftem Speicher passiert das nicht.
                 </p>
                 <button
                   type="button"

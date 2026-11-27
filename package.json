@@ -1,7 +1,7 @@
 {
   "name": "book-manager",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Persönliche Buchdatenbank & Serienverwaltung – PWA für den Flohmarkt",
   "license": "MIT",
   "type": "module",

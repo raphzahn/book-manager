@@ -5,6 +5,7 @@ import { filterBooks, queryTokens } from '../domain/search';
 import { BookList } from '../components/BookList';
 import { PageHeader } from '../components/PageHeader';
 import { SearchField, buttonClass } from '../components/ui';
+import { InstallHint } from '../components/InstallApp';
 
 export function FleaMarketPage() {
   const books = useLiveQuery(listBooks, []);
@@ -18,6 +19,8 @@ export function FleaMarketPage() {
   return (
     <>
       <PageHeader title="Flohmarkt">Schnell prüfen: Habe ich das schon?</PageHeader>
+
+      <InstallHint />
 
       <SearchField value={query} onChange={setQuery} label="Titel, Autor oder ISBN suchen" placeholder="Titel, Autor oder ISBN" large autoFocus />
 

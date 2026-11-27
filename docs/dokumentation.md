@@ -26,6 +26,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Jeder Treffer zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**
 - Kein Treffer: «✗ Nicht in deiner Sammlung» mit Knopf **Als neues Buch erfassen**. Der Suchbegriff wird übernommen: eine ISBN ins ISBN-Feld, sonst in den Titel.
 - Die Suche steht in der Adresse (`#/?q=…`) und bleibt erhalten, wenn man ein Buch öffnet und zurückgeht.
+- Hinweis **«Als App installieren»** mit Knopf, solange die App noch nicht installiert ist und der Browser die Installation anbietet; lässt sich mit ✕ dauerhaft ausblenden.
 
 ### Bücher
 - Liste aller erfassten Bücher, alphabetisch, mit Autor, Jahr und Besitz-Status
@@ -54,8 +55,9 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Löschen mit Bestätigung im Popup
 
 ### Einstellungen
+- **App installieren**: Knopf, der den Installationsdialog des Browsers öffnet. Ist die App schon installiert, steht dort «✓ Die App ist installiert». Bietet der Browser keinen Knopf an (z. B. Samsung Internet, Firefox, Safari), erscheint eine Anleitung für die Installation über das Browsermenü.
 - Anzahl Bücher, Serien, Ausgaben und Exemplare
-- Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
+- Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Die Daten liegen nur im Speicher des Browsers auf dem Gerät. Ohne diese Freigabe darf der Browser sie von selbst löschen, etwa wenn der Gerätespeicher knapp wird oder die Seite lange nicht genutzt wurde; mit der Freigabe löscht er sie nie automatisch. Empfohlen: nach der Installation einmal antippen (bei installierten Apps erteilt Chrome die Freigabe meist ohne Rückfrage). Gegen Deinstallation oder das Löschen der Browserdaten schützt nur ein Backup.
 - **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Vorher erscheint ein **Popup** mit der Anzahl betroffener Bücher und Serien, das mit «Alles löschen» bestätigt werden muss; «Abbrechen», Esc oder ein Tipp neben das Popup brechen ab. Bei leerer Datenbank ist der Knopf gesperrt.
 - **Version** der App
 
@@ -134,6 +136,7 @@ src/
     SeriesForm.tsx      Formular für Serien
     ClearDatabase.tsx   «Datenbank leeren» mit Sicherheitsabfrage
     ConfirmDialog.tsx   Bestätigungs-Popup
+    InstallApp.tsx      Installations-Hinweis (Startseite) und -Bereich (Einstellungen)
     ProgressBar.tsx     Fortschrittsbalken
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
     PageHeader.tsx      Seitentitel, Hinweis bei leeren Listen
@@ -159,6 +162,7 @@ src/
     seriesSuggestions.ts  Serienvorschläge bereinigen, Verlagsreihen aussortieren
     fixtures/           Echte Antworten von DNB und Open Library für die Tests
   lib/
+    install.ts          App-Installation: Angebot des Browsers abfangen, Installationsdialog
     storage.ts          Speicherstatus des Browsers
     useOnline.ts        Online/Offline-Status als React-Hook
   test/                 Test-Setup und Helfer (renderApp, resetDb)
@@ -314,7 +318,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 407 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 424 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -335,6 +339,7 @@ Hinweise:
 | `src/components/ConfirmDialog.test.tsx` | Bestätigungs-Popup: Fokus, Esc, Tippen daneben, Tab bleibt im Popup |
 | `src/components/ClearDatabase.test.tsx` | Ladezustand beim Leeren der Datenbank |
 | `src/pages/series.pages.test.tsx` | Ganze Abläufe: Serie anlegen, Bände zuordnen und erfassen, Serien im Buch |
+| `src/lib/install.test.tsx` | App installieren: Angebot des Browsers, Dialog, Hinweis ausblenden, Anleitung |
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
@@ -371,7 +376,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 **Über GitHub Pages** (einfachster Weg):
 1. Seite in Chrome auf Android öffnen und kurz warten, bis sie geladen ist.
-2. **⋮ → App installieren** bzw. **Zum Startbildschirm hinzufügen**.
+2. Auf der Startseite **Installieren** tippen. Fehlt der Hinweis, über **⋮ → App installieren** bzw. **Zum Startbildschirm hinzufügen → Installieren** (Chrome zeigt nicht immer ein automatisches Angebot).
 3. App über das Icon öffnen, dann Flugmodus einschalten und neu starten: Sie sollte normal laufen.
 4. Unter Einstellungen «Dauerhaften Speicher anfordern».
 
