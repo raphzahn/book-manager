@@ -31,7 +31,10 @@ export default defineConfig({
         theme_color: '#1c1917',
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        // Kein «webmanifest» hier: Das Plugin fügt das Manifest selbst hinzu. Ein doppelter Eintrag
+        // lässt Workbox beim Start abbrechen, und die App wäre dann nicht offline-fähig.
+        // scripts/check-sw.mjs prüft das nach jedem Build.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
         navigateFallback: 'index.html',
       },
     }),

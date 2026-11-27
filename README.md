@@ -55,7 +55,8 @@ npm run dev
 | `npm test` | Tests einmal ausführen |
 | `npm run test:watch` | Tests im Watch-Modus |
 | `npm run typecheck` | TypeScript prüfen |
-| `npm run build` | Produktions-Build nach `dist/` |
+| `npm run build` | Produktions-Build nach `dist/`, prüft danach den Service Worker (`scripts/check-sw.mjs`) |
+| `npm run check:sw` | Service Worker im bestehenden Build prüfen (Duplikate, fehlende Dateien) |
 | `npm run preview` | Build lokal ansehen (inkl. Service Worker) |
 
 ### Auf dem Handy testen

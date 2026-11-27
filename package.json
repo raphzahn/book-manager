@@ -9,12 +9,13 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/check-sw.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "spike:lookup": "node scripts/spike/lookup.mjs"
+    "spike:lookup": "node scripts/spike/lookup.mjs",
+    "check:sw": "node scripts/check-sw.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
