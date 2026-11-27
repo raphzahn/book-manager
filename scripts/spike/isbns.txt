@@ -1,0 +1,10 @@
+# Test-ISBNs aus der eigenen Sammlung (Etappe 0)
+# Format: ISBN  # Kommentar (Titel / erwartete Serie)
+9783492704793  # Kinder des Nebels
+9783492705042  # Krieger des Feuers
+9783492704687  # Held aller Zeiten
+9783492706643  # Hüter des Gesetzes
+9783492704359  # Schatten über Elantel
+9783492704441  # Bänder der Trauer
+9783453316911  # Der Marsianer (Einzelroman, keine Serie erwartet)
+9783608939774  # Der Hobbit (Einzelroman / Vorgeschichte zu Herr der Ringe)

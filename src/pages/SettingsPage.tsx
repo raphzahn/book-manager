@@ -1,0 +1,96 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import { PageHeader } from '../components/PageHeader';
+import { formatBytes, getStorageInfo, requestPersistentStorage, type StorageInfo } from '../lib/storage';
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between gap-4 py-2 text-sm">
+      <dt className="text-stone-500 dark:text-stone-400">{label}</dt>
+      <dd className="text-right font-medium tabular-nums">{value}</dd>
+    </div>
+  );
+}
+
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mb-4 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
+      <h2 className="mb-2 font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export function SettingsPage() {
+  const [storage, setStorage] = useState<StorageInfo | null>(null);
+
+  useEffect(() => {
+    void getStorageInfo().then(setStorage);
+  }, []);
+
+  const counts = useLiveQuery(async () => {
+    const [works, series, editions, copies] = await Promise.all([
+      db.works.count(),
+      db.series.count(),
+      db.editions.count(),
+      db.copies.count(),
+    ]);
+    return { works, series, editions, copies };
+  }, []);
+
+  const handlePersist = async () => {
+    await requestPersistentStorage();
+    setStorage(await getStorageInfo());
+  };
+
+  return (
+    <>
+      <PageHeader title="Einstellungen" />
+
+      <Card title="Datenbank">
+        <dl className="divide-y divide-stone-100 dark:divide-stone-800">
+          <Row label="Bücher" value={String(counts?.works ?? '–')} />
+          <Row label="Serien" value={String(counts?.series ?? '–')} />
+          <Row label="Ausgaben" value={String(counts?.editions ?? '–')} />
+          <Row label="Exemplare" value={String(counts?.copies ?? '–')} />
+        </dl>
+      </Card>
+
+      <Card title="Speicher">
+        {storage && !storage.supported && (
+          <p className="text-sm text-stone-500">Dieser Browser meldet keine Speicherinformationen.</p>
+        )}
+        {storage?.supported && (
+          <>
+            <dl className="divide-y divide-stone-100 dark:divide-stone-800">
+              <Row label="Dauerhaft gespeichert" value={storage.persisted ? 'Ja' : 'Nein'} />
+              <Row label="Belegt" value={formatBytes(storage.usageBytes)} />
+              <Row label="Verfügbar" value={formatBytes(storage.quotaBytes)} />
+            </dl>
+            {!storage.persisted && (
+              <>
+                <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
+                  Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
+                </p>
+                <button
+                  type="button"
+                  onClick={handlePersist}
+                  className="mt-3 h-11 w-full rounded-xl bg-accent font-semibold text-stone-950 active:bg-accent-strong"
+                >
+                  Dauerhaften Speicher anfordern
+                </button>
+              </>
+            )}
+          </>
+        )}
+      </Card>
+
+      <Card title="Über">
+        <dl>
+          <Row label="Version" value={__APP_VERSION__} />
+        </dl>
+      </Card>
+    </>
+  );
+}

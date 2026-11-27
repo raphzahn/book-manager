@@ -1,0 +1,121 @@
+# Entscheidungen
+
+Stand: 27.11.2026 · Etappe 0 (Quellen-Spike, inkl. Test mit eigenen Büchern)
+
+Legende: **✔ geprüft**, d. h. selbst getestet oder in der offiziellen Doku gelesen (Quelle angegeben). **? Annahme**, d. h. noch nicht geprüft.
+
+## 1. Projektentscheidungen
+
+| Thema | Entscheidung |
+|---|---|
+| Zielgruppe | Zuerst nur für mich, Produkt offenhalten. Konto und Sync kommen **nach** dem MVP, das Datenmodell ist aber sync-fähig (UUIDs, Zeitstempel, Soft-Delete). |
+| Plattform | PWA, Zielgerät Android (Chrome) |
+| Erfassung | Barcode-Scan im MVP, dazu ISBN-Eingabe und manuelle Erfassung |
+| Offline | Suchen, Abhaken und Erfassen voll offline, das ISBN-Nachschlagen braucht Netz |
+| Editionen | Ein Band zählt unabhängig von der Ausgabe als vorhanden, die ISBN der Ausgabe wird gespeichert |
+| Serien | Manuell gepflegt, die Quellen liefern nur **Vorschläge** |
+| Tech-Stack | Vite 8 + React 19 + TypeScript 7, Dexie 4 (IndexedDB), vite-plugin-pwa, Tailwind 4, React Router (Hash-Routing), Vitest |
+| Hosting | **GitHub Pages** via GitHub Actions statt Cloudflare Pages: Das Projekt liegt ohnehin auf GitHub, so braucht es kein zweites Konto (Etappe 1) |
+| Node.js | 26 LTS (`.nvmrc`), mindestens 22.22 |
+| Linting | ESLint vorerst weggelassen: typescript-eslint unterstützt TypeScript 7 noch nicht offiziell (Stand 27.11.2026) |
+
+## 2. Buchdatenquellen: Ergebnis
+
+Erzeugt mit `node scripts/spike/lookup.mjs [liste.txt]`.
+
+### Testlauf A: eigene Bücher (8 ISBNs, 27.11.2026) ✔
+
+Rohdaten: [spike-ergebnisse.md](spike-ergebnisse.md), Liste `scripts/spike/isbns.txt`: 6× Sanderson «Die Nebelgeborenen» (Piper), dazu zwei Einzelromane, «Der Marsianer» (Heyne) und «Der Hobbit» (Klett-Cotta).
+
+| Quelle | gefunden | Autor | Jahr | Serie korrekt | falsche «Serie» |
+|---|---|---|---|---|---|
+| DNB (SRU) | **8/8** | 8 | 8 | **6/6** | 1 («Hobbit-Presse») |
+| Open Library | 5/8 | 2 | 5 | 2/6 (ohne Band) | 1 («Heyne TB 31691») |
+| Google Books | nicht testbar, ohne API-Key HTTP 429 | – | – | – | – |
+
+Beobachtungen:
+- Bei Einzelromanen melden **beide** Quellen teils eine Verlagsreihe als Serie. Bei Open Library steckt die Nummer der Verlagsreihe sogar in der ISBN (Heyne TB **31691** ↔ 978-3-453-**31691**-1).
+- «Hobbit-Presse» (Klett-Cotta) steht nur in MARC 490, **ohne** Bandnummer und **ohne** Gegenstück in 800/830. Echte Romanserien hatten in allen Tests ein 800- oder 830-Feld.
+- Das Jahr steht in 264 $c teils als Kurzform («10/15»). Verlässlich ist das Steuerfeld 008 (Pos. 7–10). Das Skript nutzt jetzt 008.
+- Die DNB liefert zusätzlich die Unterserie «Wax und Wayne» (Band 1 und 2), aber **nicht** bei «Bänder der Trauer». Unterserien sind also lückenhaft.
+- Ein Datensatz nutzt die Klammer-Schreibweise `[Die Nebelgeborenen] ; [5]`. Eckige Klammern und `; [n]` müssen beim Einlesen bereinigt werden.
+- **Erscheinungsjahr ≠ Bandreihenfolge**: «Hüter des Gesetzes» (Bd. 4) ist von 2023, «Schatten über Elantel» (Bd. 5) von 2017, vermutlich eine Neuauflage. Sortiert wird deshalb **nur nach Bandnummer**, nie nach Jahr oder ISBN.
+- Der Verlag (Piper) ist hier nicht Teil des Reihennamens. Die Verlagsreihen-Filterung (siehe unten) verwirft also nichts Falsches.
+
+### Testlauf B: vorläufiges Set (20 ISBNs, 27.11.2026) ✔
+
+Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), Liste `scripts/spike/isbns-vorlaeufig.txt`.
+
+| Quelle | gefunden | Autor | Jahr | korrekte Serie |
+|---|---|---|---|---|
+| DNB (SRU) | 20/20 | 18 | 20 | 12 (davon 2 nur im Titel) |
+| Open Library | 6/20 | 3 | 5 | 1 |
+| Google Books | nicht testbar, ohne API-Key HTTP 429 | – | – | – (kein Serienfeld) |
+
+⚠️ **Verzerrung**: Dieses Set wurde aus DNB-Suchen zusammengestellt, deshalb ist 20/20 für die DNB zu optimistisch.
+
+### Gesamtbild
+
+- ✔ Die DNB findet alle 28 Testbücher, Open Library 11/28.
+- ? Ob das für die **ganze** eigene Sammlung gilt, ist mit 8 eigenen Büchern (drei Verlage, 2012–2023) noch nicht belastbar. Bücher vor 2000 fehlen im eigenen Test.
+
+### Fakten pro Quelle
+
+**DNB, Deutsche Nationalbibliothek (SRU-Schnittstelle)**
+- ✔ Kostenlos und ohne Registrierung. Quelle: dnb.de, Seite SRU-Schnittstelle.
+- ✔ Titeldaten unter **CC0 1.0**, frei nutzbar, auch kommerziell. Quelle: dnb.de, Seite Geschäftsmodell.
+- ✔ Keine Anfragelimits dokumentiert, max. 100 Datensätze pro Antwort.
+- ✔ Sendet `Access-Control-Allow-Origin: *` und ist damit **direkt aus der PWA abrufbar, ohne Proxy** (getestet mit curl).
+- ✔ Seriendaten in MARC 490/800/830, aber uneinheitlich:
+  - oft korrekt mit Bandnummer (Gregs Tagebuch, Warrior Cats, Die drei ??? 130)
+  - verschachtelt (Warrior Cats: «Warrior cats (Staffel 8)» + «Ein sternenloser Clan (Band 1)»)
+  - nur im Titel, Feld 245 $n/$p (Tribute von Panem: «Bd. 1. Tödliche Spiele»)
+  - **nur Verlagsreihe** statt Romanserie («Piper 8517», «Goldmann 45739», «Carlsen 903», «Oetinger-Taschenbuch 134») → muss herausgefiltert werden
+  - teils gar nichts (Harry Potter, Asterix)
+- ✔ Titel enthalten MARC-Nichtsortierzeichen (`&#152;Die&#156;`), die entfernt werden müssen.
+
+**Open Library**
+- ✔ Kein API-Key. Limit 1 Anfrage/s anonym, 3/s mit User-Agent inkl. Kontakt. Keine Bulk-Downloads über die API. Quelle: openlibrary.org/developers/api.
+- ✔ CORS `*` (getestet).
+- ✔ Schwache Abdeckung deutscher Ausgaben (6/20), hatte aber als einzige Quelle «Harry Potter, Band 1».
+- ? Lizenz: Laut Doku erhebt das Internet Archive keine Rechte an den Daten, eine konkrete Lizenz wird nicht genannt.
+
+**Google Books**
+- ✔ Braucht einen API-Key (oder OAuth). Ohne Key kam HTTP 429 (gemeinsames anonymes Tageskontingent aufgebraucht). Quelle: developers.google.com/books/docs/v1/using.
+- ✔ CORS erlaubt (getestet).
+- ✔ **Kein Serienfeld** in der API.
+- ✔ Nutzungsbedingungen: Für die App darf **keine Gebühr** verlangt werden, ausser mit separater Vereinbarung mit Google. Das ist relevant, falls ein Produkt daraus wird. Quelle: developers.google.com/books/terms.
+- ? Höhe des Tageskontingents mit eigenem Key nicht dokumentiert, steht in der Google Cloud Console.
+- ? Abdeckung deutscher ISBNs ungetestet.
+
+### Entscheidung: Reihenfolge beim ISBN-Nachschlagen
+
+1. **DNB**: Hauptquelle (beste Abdeckung deutscher Ausgaben, CC0, kein Key, kein Proxy)
+2. **Open Library**: Ergänzung bei fehlender Serie, fehlendem Autor oder fehlendem Cover
+3. **Google Books**: vorerst **nicht** im MVP. Wird nur nachgerüstet, falls der Test mit eigenen Büchern Lücken zeigt (braucht Key, die Gebührenklausel ist für ein Produkt hinderlich).
+
+### Entscheidung: Serienvorschläge (Heuristik für Etappe 4)
+
+- Kandidaten aus 800/830 und 490 ($a = Name, $v = Band), dazu Bandnummer aus 245 $n («Bd. 1»).
+- **Verlagsreihen verwerfen**, wenn eine dieser Regeln greift:
+  1. Nur MARC 490 ohne passendes 800/830 und ohne Bandnummer (z. B. «Hobbit-Presse»)
+  2. Der Reihenname entspricht dem Verlag oder einem Eintrag der Liste bekannter Verlagsreihen/Imprints (Piper, Piper Fantasy, Goldmann, Heyne, Heyne TB, Carlsen, Oetinger-Taschenbuch, Hobbit-Presse, dtv …)
+  3. Die Band- oder Reihennummer ist eine Verlagsnummer: ≥ 3-stellig oder identisch mit der Titelnummer in der ISBN
+  4. Open-Library-Reihen nur übernehmen, wenn die DNB keine Reihe liefert, und nach denselben Regeln filtern
+- Bei verschachtelten Reihen die spezifischste vorschlagen und die übergeordnete als Hinweis zeigen.
+- Der Vorschlag wird **nie automatisch übernommen**, der Nutzer bestätigt oder ändert ihn.
+- Bandnummern als Text roh speichern, numerischen Wert extrahieren («Band 1» → 1, «Staffel 9» ≠ Bandnummer).
+- Notation `[Name] ; [5]` bereinigen: Klammern entfernen, `; n` als Band lesen.
+- Mehrere Reihen pro Buch (Hauptserie + Unterserie, z. B. «Die Nebelgeborenen» + «Wax und Wayne») werden alle vorgeschlagen. Ein Buch kann deshalb im Datenmodell zu **mehreren Serien** gehören (Zuordnung Buch ↔ Serie mit Bandnummer statt eines einzelnen `seriesId`-Feldes).
+
+## 3. Barcode-Scan
+
+- ? Android Chrome unterstützt `BarcodeDetector` mit EAN-13 nativ. **Noch auf dem Gerät zu prüfen** mit `scripts/spike/barcode-test.html` (siehe README).
+- Fallback steht fest: Paket `barcode-detector` (zxing-wasm-Polyfill).
+
+## 4. Noch offen (vor Etappe 1)
+
+- [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
+- [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000
+- [ ] Barcode-Test auf dem eigenen Android-Handy
+- [ ] Optional: Google-Books-Key anlegen und Abdeckung vergleichen

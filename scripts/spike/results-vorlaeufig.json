@@ -1,0 +1,741 @@
+[
+  {
+    "isbn": "9783551551672",
+    "note": "Harry Potter 1 (Carlsen 1998)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Harry Potter und der Stein der Weisen",
+      "titlePart": "",
+      "authors": [
+        "Rowling, J. K."
+      ],
+      "publisher": "Carlsen",
+      "year": "1998",
+      "series": []
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Harry Potter und der Stein der Weisen",
+      "authors": [],
+      "publisher": "Carlsen",
+      "year": "2000",
+      "series": [
+        {
+          "field": "series",
+          "name": "Harry Potter, Band 1"
+        }
+      ],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783751797641",
+    "note": "Gregs Tagebuch 21",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Gregs Tagebuch 21 - Ach du dickes Ei!",
+      "titlePart": "",
+      "authors": [
+        "Kinney, Jeff"
+      ],
+      "publisher": "Baumhaus",
+      "year": "2026",
+      "series": [
+        {
+          "field": "490",
+          "name": "Gregs Tagebuch",
+          "vol": "21"
+        },
+        {
+          "field": "830",
+          "name": "Gregs Tagebuch",
+          "vol": "21"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783833910104",
+    "note": "Gregs Tagebuch 9",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Böse Falle!",
+      "titlePart": "",
+      "authors": [
+        "Kinney, Jeff"
+      ],
+      "publisher": "Baumhaus",
+      "year": "2025",
+      "series": [
+        {
+          "field": "490",
+          "name": "Gregs Tagebuch",
+          "vol": "9"
+        },
+        {
+          "field": "800",
+          "name": "Gregs Tagebuch",
+          "vol": "9"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783833910616",
+    "note": "Gregs Tagebuch 20",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Bock auf Party?",
+      "titlePart": "",
+      "authors": [
+        "Kinney, Jeff"
+      ],
+      "publisher": "Baumhaus",
+      "year": "2025",
+      "series": [
+        {
+          "field": "490",
+          "name": "Gregs Tagebuch",
+          "vol": "20"
+        },
+        {
+          "field": "800",
+          "name": "Gregs Tagebuch",
+          "vol": "20"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783407814104",
+    "note": "Warrior Cats, Staffel 8, Band 1",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Fluss",
+      "titlePart": "",
+      "authors": [
+        "Hunter, Erin"
+      ],
+      "publisher": "Gulliver",
+      "year": "2026",
+      "series": [
+        {
+          "field": "490",
+          "name": "Ein sternenloser Clan",
+          "vol": "Band 1"
+        },
+        {
+          "field": "490",
+          "name": "Warrior cats",
+          "vol": "Staffel 8"
+        },
+        {
+          "field": "800",
+          "name": "Ein sternenloser Clan",
+          "vol": "Band 1"
+        },
+        {
+          "field": "800",
+          "name": "Warrior cats",
+          "vol": "Staffel 8"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783407814272",
+    "note": "Warrior Cats, Staffel 8, Band 3",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Warrior Cats - Ein sternenloser Clan. Schatten",
+      "titlePart": "",
+      "authors": [
+        "Hunter, Erin"
+      ],
+      "publisher": "Beltz Verlagsgruppe GmbH & Co. KG",
+      "year": "2026",
+      "series": [
+        {
+          "field": "490",
+          "name": "Warrior Cats, Staffel 8: Ein sternenloser Clan",
+          "vol": "3"
+        },
+        {
+          "field": "830",
+          "name": "Warrior Cats, Staffel 8: Ein sternenloser Clan",
+          "vol": "3"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783407814364",
+    "note": "Warrior Cats, Staffel 8, Band 4",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Warrior Cats - Ein sternenloser Clan. Donner",
+      "titlePart": "",
+      "authors": [
+        "Hunter, Erin"
+      ],
+      "publisher": "Beltz Verlagsgruppe GmbH & Co. KG",
+      "year": "2027",
+      "series": [
+        {
+          "field": "490",
+          "name": "Warrior Cats, Staffel 8: Ein sternenloser Clan",
+          "vol": "4"
+        },
+        {
+          "field": "830",
+          "name": "Warrior Cats, Staffel 8: Ein sternenloser Clan",
+          "vol": "4"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783407790361",
+    "note": "Warrior Cats, Staffel 9, Band 1",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Die Mission der Ältesten",
+      "titlePart": "",
+      "authors": [
+        "Hunter, Erin"
+      ],
+      "publisher": "Beltz & Gelberg",
+      "year": "2026",
+      "series": [
+        {
+          "field": "490",
+          "name": "Wolken im Wandel",
+          "vol": "Band 1"
+        },
+        {
+          "field": "490",
+          "name": "Warrior cats",
+          "vol": "Staffel 9"
+        },
+        {
+          "field": "800",
+          "name": "Wolken im Wandel",
+          "vol": "Band 1"
+        },
+        {
+          "field": "800",
+          "name": "Warrior cats",
+          "vol": "Staffel 9"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783407752628",
+    "note": "Warrior Cats, Staffel 9, Band 2",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Warrior Cats - Wolken im Wandel. Verborgener Mond",
+      "titlePart": "",
+      "authors": [
+        "Hunter, Erin",
+        "Warrior Cats, Warrior"
+      ],
+      "publisher": "Julius Beltz GmbH & Co. KG",
+      "year": "2026",
+      "series": [
+        {
+          "field": "490",
+          "name": "Warrior Cats, Staffel 9: Wolken im Wandel",
+          "vol": "2"
+        },
+        {
+          "field": "830",
+          "name": "Warrior Cats, Staffel 9: Wolken im Wandel",
+          "vol": "2"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783407750648",
+    "note": "Warrior Cats, Staffel 9, Band 3",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Warrior Cats - Wolken im Wandel. Jagende Schatten",
+      "titlePart": "",
+      "authors": [
+        "Hunter, Erin"
+      ],
+      "publisher": "Beltz Verlagsgruppe GmbH & Co. KG",
+      "year": "2027",
+      "series": [
+        {
+          "field": "490",
+          "name": "Warrior Cats, Staffel 9: Wolken im Wandel",
+          "vol": "3"
+        },
+        {
+          "field": "830",
+          "name": "Warrior Cats, Staffel 9: Wolken im Wandel",
+          "vol": "3"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783770412198",
+    "note": "Asterix erobert Rom",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Asterix erobert Rom",
+      "titlePart": "",
+      "authors": [
+        "Goscinny, René",
+        "Uderzo, Albert"
+      ],
+      "publisher": "Egmont",
+      "year": "2026",
+      "series": []
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783770412761",
+    "note": "Asterix – Das Königreich Nubien",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Asterix - Das Königreich Nubien",
+      "titlePart": "",
+      "authors": [
+        "Goscinny, René",
+        "Uderzo, Albert"
+      ],
+      "publisher": "Egmont Comic Collection",
+      "year": "2026",
+      "series": []
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783789132223",
+    "note": "Die Tribute von Panem 1 (Oetinger HC)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Die Tribute von Panem",
+      "titlePart": "Bd. 1. Tödliche Spiele",
+      "authors": [
+        "Collins, Suzanne"
+      ],
+      "publisher": "Verlag Friedrich Oetinger",
+      "year": "2012",
+      "series": []
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Tödliche Spiele . Filmausgabe",
+      "authors": [],
+      "publisher": "Friedrich Oetinger GmbH",
+      "series": [],
+      "cover": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783841501349",
+    "note": "Die Tribute von Panem 1 (Oetinger TB)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Die Tribute von Panem",
+      "titlePart": "[Bd. 1]. Tödliche Spiele",
+      "authors": [
+        "Collins, Suzanne"
+      ],
+      "publisher": "Oetinger-Taschenbuch",
+      "year": "2012",
+      "series": [
+        {
+          "field": "490",
+          "name": "Oetinger-Taschenbuch",
+          "vol": "134"
+        },
+        {
+          "field": "830",
+          "name": "Oetinger-Taschenbuch",
+          "vol": "134"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Die Tribute von Panem",
+      "authors": [],
+      "publisher": "Oetinger Tasenbuch",
+      "year": "2012",
+      "series": [],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492285179",
+    "note": "Scheibenwelt: Der Zauberhut (Piper)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Der Zauberhut",
+      "titlePart": "",
+      "authors": [
+        "Pratchett, Terry"
+      ],
+      "publisher": "Piper",
+      "year": "2004",
+      "series": [
+        {
+          "field": "490",
+          "name": "Piper",
+          "vol": "8517 : Piper Fantasy"
+        },
+        {
+          "field": "830",
+          "name": "Piper",
+          "vol": "8517 : Piper Fantasy"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Der Zauberhut",
+      "authors": [
+        "Terry Pratchett"
+      ],
+      "publisher": "Piper Verlag GmbH",
+      "year": "2004",
+      "series": [],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783442457397",
+    "note": "Scheibenwelt: Der Zeitdieb (Goldmann)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Der Zeitdieb",
+      "titlePart": "",
+      "authors": [
+        "Pratchett, Terry"
+      ],
+      "publisher": "Goldmann",
+      "year": "2004",
+      "series": [
+        {
+          "field": "490",
+          "name": "Goldmann",
+          "vol": "45739"
+        },
+        {
+          "field": "830",
+          "name": "Goldmann",
+          "vol": "45739"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Der Zeitdieb",
+      "authors": [
+        "Terry Pratchett"
+      ],
+      "publisher": "Goldmann",
+      "year": "2004",
+      "series": [
+        {
+          "field": "series",
+          "name": "Goldmann -- 45739"
+        }
+      ],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492285049",
+    "note": "Scheibenwelt: Gevatter Tod (Piper)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Gevatter Tod",
+      "titlePart": "",
+      "authors": [
+        "Pratchett, Terry"
+      ],
+      "publisher": "Piper",
+      "year": "2004",
+      "series": [
+        {
+          "field": "490",
+          "name": "Piper",
+          "vol": "8504 : Piper Fantasy"
+        },
+        {
+          "field": "830",
+          "name": "Piper",
+          "vol": "8504 : Piper Fantasy"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783551359032",
+    "note": "Die drei ??? – Codename: Cobra",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Die drei ??? - Codename: Cobra",
+      "titlePart": "",
+      "authors": [
+        "Sonnleitner, Marco"
+      ],
+      "publisher": "Carlsen",
+      "year": "2009",
+      "series": [
+        {
+          "field": "490",
+          "name": "Carlsen",
+          "vol": "903"
+        },
+        {
+          "field": "830",
+          "name": "Carlsen",
+          "vol": "903"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Die drei ???",
+      "authors": [
+        "Marco Sonnleitner"
+      ],
+      "publisher": "Carlsen Verlag Gmbh",
+      "year": "2009",
+      "series": [],
+      "cover": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783866296824",
+    "note": "Die drei ??? 130 – Fluch des Drachen",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Die drei ??? - der Fluch des Drachen",
+      "titlePart": "",
+      "authors": [],
+      "publisher": "Sony Music Entertainment",
+      "year": "2009",
+      "series": [
+        {
+          "field": "490",
+          "name": "Alfred Hitchcock, Die drei ???",
+          "vol": "130"
+        },
+        {
+          "field": "490",
+          "name": "Europa"
+        },
+        {
+          "field": "800",
+          "name": "Alfred Hitchcock, Die drei ???",
+          "vol": "130"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783440118788",
+    "note": "Die drei ??? – Das verfluchte Schloss",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Die drei ??? - das verfluchte Schloss",
+      "titlePart": "",
+      "authors": [],
+      "publisher": "Kosmos",
+      "year": "2009",
+      "series": []
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  }
+]

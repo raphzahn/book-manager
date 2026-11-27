@@ -1,0 +1,23 @@
+# Test-ISBNs für den Quellen-Vergleich (Etappe 0)
+# Format: ISBN  # Kommentar (erwartete Serie / Band)
+# Vorläufiges Set, aus DNB-Suchen zusammengestellt (für DNB verzerrt).
+9783551551672  # Harry Potter 1 (Carlsen 1998)
+9783751797641  # Gregs Tagebuch 21
+9783833910104  # Gregs Tagebuch 9
+9783833910616  # Gregs Tagebuch 20
+9783407814104  # Warrior Cats, Staffel 8, Band 1
+9783407814272  # Warrior Cats, Staffel 8, Band 3
+9783407814364  # Warrior Cats, Staffel 8, Band 4
+9783407790361  # Warrior Cats, Staffel 9, Band 1
+9783407752628  # Warrior Cats, Staffel 9, Band 2
+9783407750648  # Warrior Cats, Staffel 9, Band 3
+9783770412198  # Asterix erobert Rom
+9783770412761  # Asterix – Das Königreich Nubien
+9783789132223  # Die Tribute von Panem 1 (Oetinger HC)
+9783841501349  # Die Tribute von Panem 1 (Oetinger TB)
+9783492285179  # Scheibenwelt: Der Zauberhut (Piper)
+9783442457397  # Scheibenwelt: Der Zeitdieb (Goldmann)
+9783492285049  # Scheibenwelt: Gevatter Tod (Piper)
+9783551359032  # Die drei ??? – Codename: Cobra
+9783866296824  # Die drei ??? 130 – Fluch des Drachen
+9783440118788  # Die drei ??? – Das verfluchte Schloss

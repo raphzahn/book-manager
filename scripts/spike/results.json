@@ -1,0 +1,341 @@
+[
+  {
+    "isbn": "9783492704793",
+    "note": "Kinder des Nebels",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Kinder des Nebels",
+      "titlePart": "",
+      "authors": [
+        "Sanderson, Brandon"
+      ],
+      "publisher": "Piper",
+      "year": "2018",
+      "series": [
+        {
+          "field": "490",
+          "name": "Die Nebelgeborenen",
+          "vol": "1"
+        },
+        {
+          "field": "800",
+          "name": "Die Nebelgeborenen",
+          "vol": "1"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Kinder des Nebels",
+      "authors": [],
+      "publisher": "Piper",
+      "year": "2018",
+      "series": [
+        {
+          "field": "series",
+          "name": "Die Nebelgeborenen"
+        }
+      ],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492705042",
+    "note": "Krieger des Feuers",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Krieger des Feuers",
+      "titlePart": "",
+      "authors": [
+        "Sanderson, Brandon"
+      ],
+      "publisher": "Piper",
+      "year": "2018",
+      "series": [
+        {
+          "field": "490",
+          "name": "Die Nebelgeborenen",
+          "vol": "2"
+        },
+        {
+          "field": "800",
+          "name": "Die Nebelgeborenen",
+          "vol": "2"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Krieger des Feuers",
+      "authors": [],
+      "publisher": "Piper",
+      "year": "2018",
+      "series": [
+        {
+          "field": "series",
+          "name": "Die Nebelgeborenen"
+        }
+      ],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492704687",
+    "note": "Held aller Zeiten",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Held aller Zeiten",
+      "titlePart": "",
+      "authors": [
+        "Sanderson, Brandon"
+      ],
+      "publisher": "Piper",
+      "year": "2019",
+      "series": [
+        {
+          "field": "490",
+          "name": "Die Nebelgeborenen",
+          "vol": "3"
+        },
+        {
+          "field": "800",
+          "name": "Die Nebelgeborenen",
+          "vol": "3"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492706643",
+    "note": "Hüter des Gesetzes",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Hüter des Gesetzes",
+      "titlePart": "",
+      "authors": [
+        "Sanderson, Brandon"
+      ],
+      "publisher": "Piper",
+      "year": "2023",
+      "series": [
+        {
+          "field": "490",
+          "name": "Wax und Wayne",
+          "vol": "1"
+        },
+        {
+          "field": "490",
+          "name": "Die Nebelgeborenen",
+          "vol": "4"
+        },
+        {
+          "field": "800",
+          "name": "Wax und Wayne",
+          "vol": "1"
+        },
+        {
+          "field": "800",
+          "name": "Die Nebelgeborenen",
+          "vol": "4"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492704359",
+    "note": "Schatten über Elantel",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Schatten über Elantel",
+      "titlePart": "",
+      "authors": [
+        "Sanderson, Brandon"
+      ],
+      "publisher": "Piper",
+      "year": "2017",
+      "series": [
+        {
+          "field": "490",
+          "name": "Wax und Wayne",
+          "vol": "2"
+        },
+        {
+          "field": "490",
+          "name": "[Die Nebelgeborenen] ; [5]"
+        },
+        {
+          "field": "800",
+          "name": "Wax und Wayne",
+          "vol": "2"
+        },
+        {
+          "field": "800",
+          "name": "Die Nebelgeborenen",
+          "vol": "[5]"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Schatten über Elantel",
+      "authors": [
+        "Brandon Sanderson"
+      ],
+      "publisher": "Piper Verlag GmbH",
+      "year": "2017",
+      "series": [],
+      "cover": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783492704441",
+    "note": "Bänder der Trauer",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Bänder der Trauer",
+      "titlePart": "",
+      "authors": [
+        "Sanderson, Brandon"
+      ],
+      "publisher": "Piper",
+      "year": "2017",
+      "series": [
+        {
+          "field": "490",
+          "name": "Die Nebelgeborenen",
+          "vol": "6"
+        },
+        {
+          "field": "800",
+          "name": "Die Nebelgeborenen",
+          "vol": "6"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": false
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783453316911",
+    "note": "Der Marsianer (Einzelroman, keine Serie erwartet)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Der Marsianer",
+      "titlePart": "",
+      "authors": [
+        "Weir, Andy"
+      ],
+      "publisher": "Wilhelm Heyne Verlag",
+      "year": "2015",
+      "series": []
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Der Marsianer",
+      "authors": [],
+      "publisher": "Wilhelm Heyne Verlag",
+      "year": "2015",
+      "series": [
+        {
+          "field": "series",
+          "name": "Heyne TB 31691"
+        }
+      ],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  },
+  {
+    "isbn": "9783608939774",
+    "note": "Der Hobbit (Einzelroman / Vorgeschichte zu Herr der Ringe)",
+    "dnb": {
+      "ok": true,
+      "found": true,
+      "hits": 1,
+      "title": "Der Hobbit oder hin und zurück",
+      "titlePart": "",
+      "authors": [
+        "Tolkien, J. R. R."
+      ],
+      "publisher": "Klett-Cotta",
+      "year": "2012",
+      "series": [
+        {
+          "field": "490",
+          "name": "Hobbit-Presse"
+        }
+      ]
+    },
+    "openLibrary": {
+      "ok": true,
+      "found": true,
+      "title": "Der Hobbit",
+      "authors": [
+        "J.R.R. Tolkien"
+      ],
+      "publisher": "Klett-Cotta",
+      "year": "2012",
+      "series": [],
+      "cover": true
+    },
+    "google": {
+      "ok": false,
+      "error": "HTTP 429 – Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service"
+    }
+  }
+]
