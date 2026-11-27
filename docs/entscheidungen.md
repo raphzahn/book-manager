@@ -122,7 +122,17 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - **Duplikat-Warnung statt Sperre**: Eine bereits erfasste ISBN löst eine Warnung mit Link aus. Speichern bleibt möglich, z. B. für ein Zweitexemplar.
 - **«Nicht vorhanden» = kein aktives Exemplar**: Beim Abwählen werden Exemplare als gelöscht markiert (bleiben für einen späteren Sync erhalten).
 
-## 5. Noch offen
+## 5. Etappe 3: Serien (27.11.2026)
+
+- **Drei Zustände pro Band** statt nur vorhanden/fehlt: ✓ vorhanden, ✗ fehlt (erfasst, nicht im Besitz) und ? unbekannt (keine Angaben zum Band). So sieht man auf dem Flohmarkt, welche Titel man sucht, und wo noch Informationen fehlen.
+- **Lücken werden berechnet, nicht gespeichert**: Für unbekannte Bände entstehen keine Platzhalter-Bücher in der Datenbank. Lücken ergeben sich aus den Bandnummern und der Anzahl Bände.
+- **Zwischenbände** (z. B. 2,5) werden einsortiert, erzeugen aber keine Lücken (es gibt keinen «Bd. 2,4»).
+- **Mehrere Bücher pro Bandnummer** (z. B. Taschenbuch und Hardcover als getrennte Einträge): Der Band gilt als vorhanden, wenn eines davon vorhanden ist (passt zu «ein Band zählt unabhängig von der Ausgabe»).
+- **Bandangaben ohne Zahl** (z. B. «Staffel 8») werden im Wortlaut gespeichert und am Ende angezeigt; verschachtelte Serien wie Warrior Cats bildet man als zwei Serien ab.
+- **Serie löschen lässt die Bücher stehen**: Nur die Serie und ihre Zuordnungen werden entfernt.
+- **Automatische Seriendaten** (Vorschläge aus der DNB) folgen in Etappe 4 beim ISBN-Nachschlagen.
+
+## 6. Noch offen
 
 - [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
 - [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000

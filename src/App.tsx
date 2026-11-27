@@ -7,6 +7,9 @@ import { SettingsPage } from './pages/SettingsPage';
 import { BookNewPage } from './pages/BookNewPage';
 import { BookDetailPage } from './pages/BookDetailPage';
 import { BookEditPage } from './pages/BookEditPage';
+import { SeriesNewPage } from './pages/SeriesNewPage';
+import { SeriesDetailPage } from './pages/SeriesDetailPage';
+import { SeriesEditPage } from './pages/SeriesEditPage';
 
 /** Alle Routen der App, ohne Router (Tests nutzen einen MemoryRouter) */
 export function AppRoutes() {
@@ -19,6 +22,9 @@ export function AppRoutes() {
         <Route path="buecher/:id" element={<BookDetailPage />} />
         <Route path="buecher/:id/bearbeiten" element={<BookEditPage />} />
         <Route path="serien" element={<SeriesPage />} />
+        <Route path="serien/neu" element={<SeriesNewPage />} />
+        <Route path="serien/:id" element={<SeriesDetailPage />} />
+        <Route path="serien/:id/bearbeiten" element={<SeriesEditPage />} />
         <Route path="einstellungen" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

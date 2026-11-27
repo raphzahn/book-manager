@@ -8,7 +8,7 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-Die App kann Bücher erfassen, bearbeiten, löschen und durchsuchen. Die Suche zeigt auf einen Blick **✓ vorhanden** oder **✗ nicht in der Sammlung**. Sie ist installierbar und offline nutzbar. Die Serienverwaltung ist der nächste Schritt.
+Die App verwaltet Bücher und Serien: Bücher erfassen, durchsuchen und Serien zuordnen. Jede Serie zeigt alle Bände mit **✓ vorhanden**, **✗ fehlt** oder **? unbekannt** und einen Fortschrittsbalken. Die App ist installierbar und offline nutzbar. Als Nächstes sollen Buchdaten per ISBN automatisch nachgeschlagen werden.
 
 ## Roadmap
 
@@ -17,7 +17,7 @@ Die App kann Bücher erfassen, bearbeiten, löschen und durchsuchen. Die Suche z
 | ✅ | 0 | Buchdatenquellen und Barcode-Scan geprüft |
 | ✅ | 1 | Grundgerüst: installierbare Offline-App mit lokaler Datenbank |
 | ✅ | 2 | Bücher erfassen, bearbeiten, löschen und suchen |
-| ⏳ | 3 | Serien mit Fortschritt und fehlenden Bänden |
+| ✅ | 3 | Serien mit Fortschritt und fehlenden Bänden |
 | ⏳ | 4 | Buchdaten per ISBN automatisch nachschlagen |
 | ⏳ | 5 | Barcode-Scan mit der Handykamera |
 | ⏳ | 6 | Flohmarkt-Modus mit Scan und fehlenden Serienbänden |

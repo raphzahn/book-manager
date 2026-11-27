@@ -27,7 +27,7 @@ describe('Serien-Seite', () => {
     await db.series.bulkAdd([series('Wax und Wayne'), series('Die Nebelgeborenen'), deleted]);
     renderApp('/serien');
     expect(await screen.findByText('2 Serien')).toBeInTheDocument();
-    const names = within(within(screen.getByRole('main')).getByRole('list')).getAllByRole('listitem').map((li) => li.textContent);
+    const names = within(within(screen.getByRole('main')).getByRole('list')).getAllByRole('listitem').map((li) => li.querySelector('a span')?.textContent);
     expect(names).toEqual(['Die Nebelgeborenen', 'Wax und Wayne']);
   });
 });

@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { EmptyState } from '../components/PageHeader';
 import { BackLink, OwnedBadge, buttonClass } from '../components/ui';
 import { deleteBook, getBook, setOwned } from '../db/books';
+import { BookSeriesSection } from '../components/BookSeriesSection';
 
 /** ISBN-13 lesbar mit Bindestrichen nach dem Präfix: 978-3492704793 */
 const formatIsbn = (isbn: string) => `${isbn.slice(0, 3)}-${isbn.slice(3)}`;
@@ -54,6 +55,8 @@ export function BookDetailPage() {
             </div>
           ))}
       </dl>
+
+      <BookSeriesSection bookId={book.id} />
 
       <div className="grid gap-3">
         <button type="button" onClick={() => setOwned(book.id, !book.owned)} className={buttonClass.secondary}>

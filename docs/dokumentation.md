@@ -56,7 +56,32 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Ohne dauerhaften Speicher darf der Browser die Daten bei Platzmangel löschen.
 
 ### Serien
-Bisher nur die Liste vorhandener Serien. Verwaltung mit Fortschritt und fehlenden Bänden folgt in Etappe 3.
+- **Übersicht**: alle Serien alphabetisch mit Autoren und Fortschrittsbalken («4/6»). Ist eine Serie vollständig, wird der Balken grün.
+- **Serie anlegen und bearbeiten**: Name (Pflicht), Autoren, Anzahl Bände (optional, 1–999), Status (läuft noch, abgeschlossen, unbekannt), Notizen.
+- **Detailansicht**: alle Bände der Reihe nach, jeweils mit Status:
+
+  | Zeichen | Bedeutung |
+  |---|---|
+  | ✓ vorhanden | Mindestens ein Buch mit dieser Bandnummer ist vorhanden |
+  | ✗ fehlt | Buch erfasst, aber nicht vorhanden (gesuchter Band) |
+  | ? unbekannt | Bandnummer ohne erfasstes Buch, z. B. Bd. 3, wenn 1, 2 und 4 erfasst sind |
+
+  Darüber steht «Es fehlen: 2, 3». Bei unbekannten Bänden führt **Erfassen** direkt zum Formular, mit Bandnummer und Autoren der Serie vorbelegt. Nach dem Speichern geht es zurück zur Serie.
+- **Buch zuordnen**: ein bereits erfasstes Buch mit Bandnummer der Serie hinzufügen oder ein neues Buch für die Serie erfassen.
+- **Löschen** mit Rückfrage. Die Bücher bleiben erhalten, nur die Zuordnungen werden entfernt.
+
+### Serien in der Buch-Detailansicht
+- Abschnitt **Serien** mit allen Serien des Buchs und Bandnummer, z. B. «Die Nebelgeborenen · Bd. 4». Ein Buch kann zu mehreren Serien gehören.
+- Zuordnen zu einer weiteren Serie (Auswahl und Bandnummer) und Entfernen per ✕.
+
+### Bandnummern
+| Eingabe | wird gelesen als |
+|---|---|
+| `3`, `Band 3`, `Bd. 3`, `Nr. 3`, `Teil 3`, `Vol. 3`, `#3` | Band 3 |
+| `2,5` oder `2.5` | Band 2,5 (Zwischenband, wird zwischen 2 und 3 einsortiert) |
+| leer oder Text wie `Staffel 8` | ohne Nummer; der Text bleibt erhalten und wird angezeigt, der Band steht am Ende der Liste |
+
+**Fortschritt** = vorhandene Bände ÷ alle Plätze. Alle Plätze sind die erfassten Bandnummern, die Lücken von 1 bis zur höchsten Nummer bzw. zur angegebenen Anzahl Bände und die Bände ohne Nummer. Zwischenbände (2,5) zählen mit, erzeugen aber keine Lücken. Gibt es mehrere Bücher mit derselben Nummer (z. B. zwei Ausgaben), reicht eines davon für «vorhanden».
 
 ---
 
@@ -99,6 +124,9 @@ src/
     Layout.tsx          Rahmen mit Navigation unten, scrollt bei Seitenwechsel nach oben
     BookForm.tsx        Formular zum Erfassen und Bearbeiten
     BookList.tsx        Bücherliste mit Besitz-Badge
+    BookSeriesSection.tsx  Serien eines Buchs (Detailansicht)
+    SeriesForm.tsx      Formular für Serien
+    ProgressBar.tsx     Fortschrittsbalken
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
     PageHeader.tsx      Seitentitel, Hinweis bei leeren Listen
     Icons.tsx           SVG-Icons
@@ -107,10 +135,14 @@ src/
     types.ts            Datentypen
     db.ts               Dexie-Schema, createEntity(), isActive()
     books.ts            listBooks, getBook, createBook, updateBook, setOwned, deleteBook, findBooksByIsbn
+    series.ts           listSeries, getSeries, createSeries, updateSeries, deleteSeries,
+                        addToSeries, removeFromSeries, getSeriesOfBook
   domain/
     isbn.ts             normalizeIsbn, Prüfziffern, ISBN-10 → 13
     search.ts           matchesQuery, filterBooks
     bookForm.ts         parseBookForm, toFormValues, Formate
+    seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
+    seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
   lib/storage.ts        Speicherstatus des Browsers
   test/                 Test-Setup und Helfer (renderApp, resetDb)
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
@@ -130,7 +162,11 @@ start.md                Ursprüngliche Projektbeschreibung
 | `#/buecher/neu` (optional `?q=…` zum Vorbelegen) | Buch erfassen |
 | `#/buecher/:id` | Detailansicht |
 | `#/buecher/:id/bearbeiten` | Buch bearbeiten |
-| `#/serien` | Serien |
+| `#/buecher/neu?serie=ID&band=N` | Buch erfassen und direkt einer Serie zuordnen |
+| `#/serien` | Serienübersicht |
+| `#/serien/neu` | Serie anlegen |
+| `#/serien/:id` | Seriendetail mit allen Bänden |
+| `#/serien/:id/bearbeiten` | Serie bearbeiten |
 | `#/einstellungen` | Einstellungen |
 | alles andere | Umleitung auf `#/` |
 
@@ -224,7 +260,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 172 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 265 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -233,11 +269,16 @@ Hinweise:
 | `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
 | `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz umschalten, Duplikate per ISBN |
+| `src/domain/seriesStatus.test.ts` | Bandnummern lesen, Lücken, Zwischenbände, mehrere Ausgaben, Fortschritt |
+| `src/domain/seriesForm.test.ts` | Pflichtfeld Name, Anzahl Bände 1–999 |
+| `src/db/series.test.ts` | Serien anlegen, ändern, löschen, Zuordnungen, Buch in zwei Serien |
+| `src/components/SeriesComponents.test.tsx` | Fortschrittsbalken, Serienformular |
+| `src/pages/series.pages.test.tsx` | Ganze Abläufe: Serie anlegen, Bände zuordnen und erfassen, Serien im Buch |
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
 | `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt-Suche |
-| `src/pages/pages.test.tsx` | Serien- und Einstellungen-Seite |
+| `src/pages/pages.test.tsx` | Serienliste (Grundfälle) und Einstellungen-Seite |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 
 Aufbau:
