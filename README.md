@@ -44,4 +44,10 @@ Voraussetzung ist Node.js 26 LTS (mindestens 22.22).
 
 ## Lizenz
 
-[MIT](LICENSE)
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE). Kurz gesagt:
+
+- ✅ **Erlaubt:** Nutzen, kopieren, verändern, weitergeben und verkaufen, auch in eigenen und kommerziellen Projekten
+- 📄 **Bedingung:** Der Copyright-Hinweis und der Lizenztext müssen in allen Kopien oder wesentlichen Teilen erhalten bleiben
+- ⚠️ **Keine Gewährleistung:** Die Software wird «wie besehen» bereitgestellt; die Autoren haften nicht für Schäden
+
+Verbindlich ist der vollständige Text in der Datei [LICENSE](LICENSE).
