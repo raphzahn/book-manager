@@ -143,7 +143,14 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - **Kein Cover**: Die Nutzungsbedingungen der Cover-Dienste sind ungeprüft; Cover kommen frühestens nach 1.0.0.
 - **Datenbank leeren**: löscht endgültig (kein Soft-Delete); deshalb muss die Löschung in einem Bestätigungs-Popup bestätigt werden. Der Fokus startet auf «Abbrechen».
 
-## 7. Noch offen
+## 7. Geplant für Etappe 7: Backup (28.11.2026)
+
+- **Backup als Datei** mit eigener Endung **`.bookbackup`**, damit sie klar als Backup dieser App erkennbar ist. Inhalt: JSON mit allen Büchern, Ausgaben, Exemplaren, Serien und Zuordnungen, dazu Format-Version und Erstellungsdatum.
+- **Speichern auf zwei Wegen**: «Als Datei speichern» (Downloads) und «Teilen …» (auf Android z. B. direkt zu Google Drive oder per Mail). Dateiname z. B. `buecher-2026-11-28.bookbackup`.
+- **Import ersetzt** den aktuellen Stand vollständig (eindeutig, ideal für Gerätewechsel und Wiederherstellung). Vorher erscheint ein Bestätigungs-Popup mit den Zahlen (aktueller Stand und Inhalt des Backups). Ungültige oder beschädigte Dateien werden abgelehnt, ohne etwas zu verändern.
+- ? Annahme: Android-Dateiauswahl filtert eigene Endungen nicht zuverlässig; der Import akzeptiert deshalb `.bookbackup` und prüft den Inhalt statt nur der Endung.
+
+## 8. Noch offen
 
 - [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
 - [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000

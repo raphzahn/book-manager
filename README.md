@@ -22,7 +22,7 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 | ✅ | 0.4.0 | 4 | Buchdaten per ISBN automatisch nachschlagen |
 | ⏳ | 0.5.0 | 5 | Barcode-Scan mit der Handykamera |
 | ⏳ | 0.6.0 | 6 | Flohmarkt-Modus mit Scan und fehlenden Serienbänden |
-| ⏳ | 1.0.0 | 7 | Backup und Feinschliff → erste vollständige Version |
+| ⏳ | 1.0.0 | 7 | Backup als Datei speichern (z. B. für die Cloud) und wiederherstellen, Feinschliff → erste vollständige Version |
 
 **Nach 1.0.0 (Ideen):** Konto und Synchronisation zwischen Geräten, Einkaufsliste fehlender Bände, Lieblingsautoren und Neuerscheinungen.
 
