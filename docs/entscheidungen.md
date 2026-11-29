@@ -108,10 +108,14 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - Notation `[Name] ; [5]` bereinigen: Klammern entfernen, `; n` als Band lesen.
 - Mehrere Reihen pro Buch (Hauptserie + Unterserie, z. B. «Die Nebelgeborenen» + «Wax und Wayne») werden alle vorgeschlagen. Ein Buch kann deshalb im Datenmodell zu **mehreren Serien** gehören (Zuordnung Buch ↔ Serie mit Bandnummer statt eines einzelnen `seriesId`-Feldes).
 
-## 3. Barcode-Scan
+## 3. Barcode-Scan (Etappe 5, 29.11.2026)
 
-- ? Android Chrome unterstützt `BarcodeDetector` mit EAN-13 nativ. **Noch auf dem Gerät zu prüfen** mit `scripts/spike/barcode-test.html` (siehe README).
-- Fallback steht fest: Paket `barcode-detector` (zxing-wasm-Polyfill).
+- ? Android Chrome unterstützt `BarcodeDetector` mit EAN-13 nativ (noch auf dem eigenen Gerät zu bestätigen).
+- ✔ Ende-zu-Ende geprüft in Chromium mit simulierter Kamera (Bild eines echten EAN-13-Barcodes): eingebaute Erkennung ✓, Ersatz zxing-wasm ✓, jeweils ohne Anfragen an fremde Server.
+- **Eingebaut zuerst, zxing-wasm als Ersatz** (Paket `barcode-detector`), nur bei Bedarf nachgeladen; die Haupt-App wird dadurch nicht grösser.
+- **Erkennungsdatei selbst ausliefern** ✔: zxing-wasm lädt sie standardmässig von jsdelivr.net. Das ginge offline nicht und würde jede Nutzung einem Dritten melden. Die Datei (ca. 950 KB) wird deshalb mit der App ausgeliefert und vorgespeichert; die Build-Prüfung stellt sicher, dass sie im Offline-Speicher liegt.
+- **Nur EAN-13 mit 978/979** gilt als ISBN; andere Barcodes werden als «keine ISBN» angezeigt, statt still ignoriert zu werden.
+- **Scan auf dem Flohmarkt füllt nur das Suchfeld**: Ergebnis (✓/✗) und «Als neues Buch erfassen» samt automatischem Nachschlagen kommen aus der bestehenden Suche – kein zweiter Ablauf.
 
 ## 4. Etappe 2: Erfassen und Suche (27.11.2026)
 
@@ -154,5 +158,5 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 
 - [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
 - [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000
-- [ ] Barcode-Test auf dem eigenen Android-Handy
+- [ ] Barcode-Scan auf dem eigenen Android-Handy ausprobieren (Version 0.5.0)
 - [ ] Optional: Google-Books-Key anlegen und Abdeckung vergleichen

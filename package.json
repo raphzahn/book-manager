@@ -1,7 +1,7 @@
 {
   "name": "book-manager",
   "private": true,
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Persönliche Buchdatenbank & Serienverwaltung – PWA für den Flohmarkt",
   "license": "MIT",
   "type": "module",
@@ -20,6 +20,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "barcode-detector": "^3.2.5",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "react": "^19.3.1",

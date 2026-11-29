@@ -8,7 +8,7 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 0.4.1** · Die App verwaltet Bücher und Serien. Bücher lassen sich per ISBN automatisch nachschlagen (Deutsche Nationalbibliothek, Open Library), inklusive Serienvorschlag. Jede Serie zeigt alle Bände mit **✓ vorhanden**, **✗ fehlt** oder **? unbekannt**. Die App ist installierbar und offline nutzbar. Als Nächstes kommt der Barcode-Scan mit der Handykamera.
+**Version 0.5.0** · Die App verwaltet Bücher und Serien. Den Barcode auf der Buchrückseite scannt man mit der Handykamera und sieht sofort, ob man das Buch schon hat; neue Bücher werden per ISBN automatisch nachgeschlagen (Deutsche Nationalbibliothek, Open Library), inklusive Serienvorschlag. Jede Serie zeigt alle Bände mit **✓ vorhanden**, **✗ fehlt** oder **? unbekannt**. Die App ist installierbar und offline nutzbar. Als Nächstes zeigt der Flohmarkt-Modus bei einem Treffer gleich die fehlenden Bände der Serie.
 
 Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 | ✅ | 0.2.0 | 2 | Bücher erfassen, bearbeiten, löschen und suchen |
 | ✅ | 0.3.0 | 3 | Serien mit Fortschritt und fehlenden Bänden |
 | ✅ | 0.4.0 | 4 | Buchdaten per ISBN automatisch nachschlagen |
-| ⏳ | 0.5.0 | 5 | Barcode-Scan mit der Handykamera |
+| ✅ | 0.5.0 | 5 | Barcode-Scan mit der Handykamera |
 | ⏳ | 0.6.0 | 6 | Flohmarkt-Modus mit Scan und fehlenden Serienbänden |
 | ⏳ | 1.0.0 | 7 | Backup als Datei speichern (z. B. für die Cloud) und wiederherstellen, Feinschliff → erste vollständige Version |
 

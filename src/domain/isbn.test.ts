@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanIsbn, isbn10ToIsbn13, isValidIsbn10, isValidIsbn13, normalizeIsbn } from './isbn';
+import { cleanIsbn, isbn10ToIsbn13, isbnFromBarcode, isValidIsbn10, isValidIsbn13, normalizeIsbn } from './isbn';
 
 describe('normalizeIsbn', () => {
   it.each([
@@ -44,5 +44,26 @@ describe('Einzelfunktionen', () => {
 
   it('wandelt ISBN-10 in ISBN-13 um', () => {
     expect(isbn10ToIsbn13('080442957X')).toBe('9780804429573');
+  });
+});
+
+describe('isbnFromBarcode', () => {
+  it.each([
+    ['9783492704793', '9783492704793'],
+    [' 9783453316911 ', '9783453316911'],
+    ['9791032305690', '9791032305690'],
+  ])('erkennt den Buch-Barcode %s', (raw, expected) => {
+    expect(isbnFromBarcode(raw)).toBe(expected);
+  });
+
+  it.each([
+    ['4006381333931', 'Barcode eines anderen Produkts (kein 978/979)'],
+    ['9783492704794', 'falsche Prüfziffer'],
+    ['3492704794', 'ISBN-10 kommt als Barcode nicht vor'],
+    ['51800', 'Preis-Zusatz (EAN-5)'],
+    ['978-3-492-70479-3', 'Barcodes enthalten keine Bindestriche'],
+    ['', 'leer'],
+  ])('lehnt «%s» ab (%s)', (raw) => {
+    expect(isbnFromBarcode(raw)).toBeNull();
   });
 });

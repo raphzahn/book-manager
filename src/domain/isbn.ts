@@ -43,3 +43,13 @@ export function normalizeIsbn(input: string): string | null {
   if (isbn.length === 10) return isValidIsbn10(isbn) ? isbn10ToIsbn13(isbn) : null;
   return null;
 }
+
+/**
+ * Liest eine ISBN aus einem gescannten Barcode. Bücher tragen einen EAN-13-Barcode, der mit 978 oder
+ * 979 beginnt (= ISBN-13). Andere Barcodes (z. B. Preisetiketten) ergeben null.
+ */
+export function isbnFromBarcode(rawValue: string): string | null {
+  const digits = rawValue.trim();
+  if (!/^\d{13}$/.test(digits)) return null;
+  return isValidIsbn13(digits) ? digits : null;
+}

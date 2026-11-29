@@ -34,7 +34,8 @@ export default defineConfig({
         // Kein «webmanifest» hier: Das Plugin fügt das Manifest selbst hinzu. Ein doppelter Eintrag
         // lässt Workbox beim Start abbrechen, und die App wäre dann nicht offline-fähig.
         // scripts/check-sw.mjs prüft das nach jedem Build.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        // wasm: Ersatz-Barcode-Erkennung (zxing), damit der Scan auch offline in Browsern ohne eingebaute Erkennung geht
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,wasm}'],
         navigateFallback: 'index.html',
       },
     }),

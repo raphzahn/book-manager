@@ -2,6 +2,18 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [0.5.0] – 2026-11-29 · Etappe 5: Barcode-Scan
+
+### Neu
+- **Barcode scannen** mit der Handykamera: auf der Flohmarkt-Seite (zeigt sofort ✓ vorhanden / ✗ nicht in der Sammlung) und beim Erfassen (ISBN wird eingetragen und gleich nachgeschlagen)
+- Erkennt nur Buch-Barcodes (978/979) und weist auf andere Barcodes wie Preisetiketten hin
+- Knopf «Licht an/aus», wenn das Handy eine Taschenlampe hat
+- Verständliche Meldungen bei verweigertem Kamerazugriff, fehlender oder belegter Kamera
+- Funktioniert auch in Browsern ohne eingebaute Barcode-Erkennung und offline, ohne Anfragen an fremde Server
+
+### Behoben
+- Beim Nachschlagen direkt nach dem Eintragen einer ISBN konnte die ISBN wieder verloren gehen
+
 ## [0.4.1] – 2026-11-28
 
 ### Neu
@@ -58,6 +70,7 @@ Alle wichtigen Änderungen an der App, neueste zuerst.
 - Installierbare Offline-App (PWA) mit lokaler Datenbank, Navigation und Einstellungen
 - Automatische Veröffentlichung auf GitHub Pages
 
+[0.5.0]: https://github.com/raphzahn/book-manager/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/raphzahn/book-manager/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/raphzahn/book-manager/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/raphzahn/book-manager/compare/v0.2.0...v0.3.0

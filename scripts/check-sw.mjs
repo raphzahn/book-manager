@@ -24,7 +24,7 @@ for (const url of urls) {
   seen.add(url);
 }
 
-const required = [/^index\.html$/, /^assets\/.+\.js$/, /^assets\/.+\.css$/, /^manifest\.webmanifest$/];
+const required = [/^index\.html$/, /^assets\/.+\.js$/, /^assets\/.+\.css$/, /^manifest\.webmanifest$/, /^assets\/zxing_reader-.+\.wasm$/];
 for (const pattern of required) {
   if (!urls.some((u) => pattern.test(u))) errors.push(`Pflichtdatei fehlt in der Precache-Liste: ${pattern}`);
 }

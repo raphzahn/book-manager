@@ -10,6 +10,8 @@ import { lookupIsbn, type LookupResult } from '../lookup/lookup';
 import type { SeriesSuggestion } from '../lookup/types';
 import { useOnline } from '../lib/useOnline';
 import { buttonClass, inputClass } from './ui';
+import { BarcodeScanner } from './BarcodeScanner';
+import { ScanIcon } from './Icons';
 
 /** Zusätzliche Angaben beim Speichern: Herkunft der Daten und gewählte Serienvorschläge */
 export interface BookFormExtras {
@@ -65,6 +67,7 @@ export function BookForm({
   const [lookup, setLookup] = useState<LookupState>({ state: 'idle' });
   const [source, setSource] = useState<EditionSource>('manual');
   const [suggestions, setSuggestions] = useState<{ series: SeriesSuggestion; selected: boolean }[]>([]);
+  const [scannerOpen, setScannerOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const valuesRef = useRef(values);
   valuesRef.current = values;
@@ -83,10 +86,10 @@ export function BookForm({
     if (result.status === 'found') {
       const { data } = result;
       const current = valuesRef.current;
-      const next = { ...current };
+      const changes: Partial<BookFormValues> = {};
       const fill = (key: 'title' | 'authors' | 'year' | 'publisher' | 'format', value: string, label: string) => {
         if (!current[key].trim() && value) {
-          next[key] = value;
+          changes[key] = value;
           filled.push(label);
         }
       };
@@ -95,7 +98,8 @@ export function BookForm({
       fill('year', data.year === null ? '' : String(data.year), 'Jahr');
       fill('format', data.format, 'Format');
       fill('publisher', data.publisher, 'Verlag');
-      setValues(next);
+      // Nur die gefüllten Felder ändern; alles andere (z. B. eine gerade gescannte ISBN) bleibt unberührt
+      setValues((v) => ({ ...v, ...changes }));
       if (filled.includes('Titel')) setErrors(({ title: _, ...rest }) => rest);
       if (filled.includes('Jahr')) setErrors(({ year: _, ...rest }) => rest);
       setSource(result.sources[0]!);
@@ -214,6 +218,16 @@ export function BookForm({
           {enableLookup && (
             <button
               type="button"
+              onClick={() => setScannerOpen(true)}
+              aria-label="ISBN scannen"
+              className={`${buttonClass.secondary} shrink-0 px-3`}
+            >
+              <ScanIcon />
+            </button>
+          )}
+          {enableLookup && (
+            <button
+              type="button"
               onClick={() => isbn && runLookup(isbn)}
               disabled={!isbn || !online || lookup.state === 'loading'}
               className={`${buttonClass.secondary} shrink-0`}
@@ -223,6 +237,18 @@ export function BookForm({
           )}
         </div>
       </Field>
+
+      {enableLookup && (
+        <BarcodeScanner
+          open={scannerOpen}
+          onClose={() => setScannerOpen(false)}
+          onDetected={(scanned) => {
+            setScannerOpen(false);
+            set('isbn', scanned);
+            if (online) void runLookup(scanned);
+          }}
+        />
+      )}
 
       {enableLookup && !online && (
         <p className="-mt-2 text-xs text-stone-500 dark:text-stone-400">Offline: Nachschlagen braucht eine Internetverbindung.</p>

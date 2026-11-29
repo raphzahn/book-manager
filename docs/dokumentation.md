@@ -10,12 +10,13 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 4. [Datenmodell](#4-datenmodell)
 5. [Suche](#5-suche)
 6. [ISBN nachschlagen](#6-isbn-nachschlagen)
-7. [Offline und PWA](#7-offline-und-pwa)
-8. [Entwicklung](#8-entwicklung)
-9. [Tests](#9-tests)
-10. [Deployment](#10-deployment)
-11. [Auf dem Handy testen](#11-auf-dem-handy-testen)
-12. [Buchdatenquellen und Spike-Skripte](#12-buchdatenquellen-und-spike-skripte)
+7. [Barcode-Scan](#7-barcode-scan)
+8. [Offline und PWA](#8-offline-und-pwa)
+9. [Entwicklung](#9-entwicklung)
+10. [Tests](#10-tests)
+11. [Deployment](#11-deployment)
+12. [Auf dem Handy testen](#12-auf-dem-handy-testen)
+13. [Buchdatenquellen und Spike-Skripte](#13-buchdatenquellen-und-spike-skripte)
 
 ---
 
@@ -23,6 +24,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 
 ### Flohmarkt (Startseite)
 - Grosses Suchfeld für Titel, Autor oder ISBN, beim Öffnen direkt aktiv
+- **Barcode scannen** (Knopf neben dem Suchfeld): Kamera auf den Barcode der Buchrückseite halten; die erkannte ISBN landet im Suchfeld und zeigt sofort ✓ / ✗. Details in [Abschnitt 7](#7-barcode-scan).
 - Jeder Treffer zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**
 - Kein Treffer: «✗ Nicht in deiner Sammlung» mit Knopf **Als neues Buch erfassen**. Der Suchbegriff wird übernommen: eine ISBN ins ISBN-Feld, sonst in den Titel.
 - Die Suche steht in der Adresse (`#/?q=…`) und bleibt erhalten, wenn man ein Buch öffnet und zurückgeht.
@@ -45,6 +47,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 | Ich besitze dieses Buch | – | vorausgewählt |
 
 - Fehler erscheinen direkt am Feld, der Cursor springt ins erste fehlerhafte Feld.
+- **ISBN scannen**: Knopf neben der ISBN öffnet die Kamera; die erkannte ISBN wird eingetragen und sofort nachgeschlagen (offline nur eingetragen).
 - **Nachschlagen**: Knopf neben der ISBN, füllt leere Felder aus der Deutschen Nationalbibliothek und Open Library und schlägt Serien vor (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Kommt die ISBN aus der Flohmarkt-Suche, wird automatisch nachgeschlagen.
 - **Duplikat-Warnung**: Ist die ISBN schon erfasst, erscheint ein Hinweis mit Link zum vorhandenen Buch. Speichern bleibt möglich (z. B. Zweitexemplar). Beim Bearbeiten wird das Buch selbst nicht als Duplikat gemeldet.
 
@@ -98,6 +101,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 | UI | [React](https://react.dev) 19, [TypeScript](https://www.typescriptlang.org) 7, [Tailwind CSS](https://tailwindcss.com) 4 |
 | Build | [Vite](https://vite.dev) 8 |
 | Lokale Datenbank | [Dexie.js](https://dexie.org) 4 (IndexedDB) mit `dexie-react-hooks` (`useLiveQuery`) |
+| Barcode-Scan | Eingebaute `BarcodeDetector`-API des Browsers, sonst [barcode-detector](https://github.com/Sec-ant/barcode-detector) mit zxing-wasm (mit der App ausgeliefert) |
 | PWA | [vite-plugin-pwa](https://vite-pwa-org.netlify.app) (Workbox), Icons generiert aus `public/icon.svg` |
 | Routing | [React Router](https://reactrouter.com) mit Hash-Routing (`#/buecher`), funktioniert ohne Server-Konfiguration und offline |
 | Tests | [Vitest](https://vitest.dev) 5, [Testing Library](https://testing-library.com), jsdom, fake-indexeddb, Coverage mit v8 |
@@ -136,6 +140,7 @@ src/
     SeriesForm.tsx      Formular für Serien
     ClearDatabase.tsx   «Datenbank leeren» mit Sicherheitsabfrage
     ConfirmDialog.tsx   Bestätigungs-Popup
+    BarcodeScanner.tsx  Kamera-Scanner für ISBN-Barcodes
     InstallApp.tsx      Installations-Hinweis (Startseite) und -Bereich (Einstellungen)
     ProgressBar.tsx     Fortschrittsbalken
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
@@ -162,6 +167,7 @@ src/
     seriesSuggestions.ts  Serienvorschläge bereinigen, Verlagsreihen aussortieren
     fixtures/           Echte Antworten von DNB und Open Library für die Tests
   lib/
+    barcode.ts          Barcode-Erkennung (eingebaut oder zxing-wasm)
     install.ts          App-Installation: Angebot des Browsers abfangen, Installationsdialog
     storage.ts          Speicherstatus des Browsers
     useOnline.ts        Online/Offline-Status als React-Hook
@@ -274,9 +280,24 @@ Fällt nur eine Quelle aus, werden die Daten der anderen verwendet.
 
 ---
 
-## 7. Offline und PWA
+## 7. Barcode-Scan
 
-- Der Service Worker (Workbox, erzeugt von vite-plugin-pwa) speichert beim ersten Aufruf alle Dateien der App vor: HTML, JS, CSS, Icons, Manifest. Danach startet die App ohne Netz.
+Umgesetzt in [`src/components/BarcodeScanner.tsx`](../src/components/BarcodeScanner.tsx) und [`src/lib/barcode.ts`](../src/lib/barcode.ts).
+
+- **Wo**: Knopf neben dem Suchfeld auf der Flohmarkt-Seite und neben dem ISBN-Feld beim Erfassen.
+- **Ablauf**: Vollbild-Kamera (Rückkamera) mit Zielrahmen. Sobald ein Buch-Barcode erkannt ist, vibriert das Handy kurz, die Kamera geht aus und die ISBN wird übernommen.
+- **Nur ISBNs**: Bücher tragen einen EAN-13-Barcode, der mit 978 oder 979 beginnt. Andere Barcodes (z. B. Preisetiketten) werden angezeigt («das ist keine ISBN»), der Scanner sucht weiter.
+- **Licht**: Bietet das Handy eine Taschenlampe an, erscheint ein Knopf «Licht an/aus» – hilfreich bei schlechtem Licht.
+- **Erkennung**: bevorzugt die im Browser eingebaute Barcode-Erkennung (Chrome auf Android). Fehlt sie (z. B. Firefox), übernimmt die Bibliothek zxing-wasm. Deren Erkennungsdatei (ca. 950 KB) wird **mit der App ausgeliefert** und offline vorgespeichert; es gehen keine Anfragen an fremde Server.
+- **Fehlerfälle**: verständliche Meldungen, wenn der Kamerazugriff verweigert wurde, keine Kamera vorhanden ist, die Kamera belegt ist oder der Browser keinen Kamerazugriff kennt. Die ISBN lässt sich dann von Hand eintippen.
+- **Datenschutz**: Das Kamerabild wird nur auf dem Gerät ausgewertet und nirgends gespeichert oder übertragen.
+- Die Kamera funktioniert nur über HTTPS oder `localhost` (Vorgabe der Browser).
+
+---
+
+## 8. Offline und PWA
+
+- Der Service Worker (Workbox, erzeugt von vite-plugin-pwa) speichert beim ersten Aufruf alle Dateien der App vor: HTML, JS, CSS, Icons, Manifest und die Barcode-Erkennung (WASM). Danach startet die App ohne Netz, und auch der Scan funktioniert offline.
 - Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen eigenen Server. Nur das ISBN-Nachschlagen braucht eine Internetverbindung (Anfragen direkt an DNB und Open Library); alles andere funktioniert offline.
 - **Updates**: Neue Versionen werden automatisch geladen (`registerType: 'autoUpdate'`).
 - **Prüfung nach jedem Build**: [`scripts/check-sw.mjs`](../scripts/check-sw.mjs) bricht den Build ab, wenn im Service Worker eine Datei doppelt vorkommt, eine Pflichtdatei fehlt oder eine Datei aus der Liste nicht existiert. Hintergrund: Ein doppelter Manifest-Eintrag hatte die Offline-Fähigkeit schon einmal unbemerkt zerstört (siehe Commit-Historie).
@@ -284,7 +305,7 @@ Fällt nur eine Quelle aus, werden die Daten der anderen verwendet.
 
 ---
 
-## 8. Entwicklung
+## 9. Entwicklung
 
 Voraussetzung: **Node.js ≥ 22.22**, empfohlen Node 26 LTS. Mit nvm: `nvm use` (liest `.nvmrc`).
 
@@ -306,7 +327,7 @@ npm run dev
 | `npm run build` | Produktions-Build nach `dist/`, danach Service-Worker-Prüfung |
 | `npm run check:sw` | Service-Worker-Prüfung für einen bestehenden Build |
 | `npm run preview` | Build lokal ansehen |
-| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 12) |
+| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 13) |
 
 Hinweise:
 - `BASE_PATH` setzt den Unterpfad für GitHub Pages, z. B. `BASE_PATH=/book-manager/ npm run build`. Ohne Angabe gilt `/`.
@@ -314,15 +335,18 @@ Hinweise:
 
 ---
 
-## 9. Tests
+## 10. Tests
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 424 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 474 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
-| `src/domain/isbn.test.ts` | ISBN-Bereinigung, Prüfziffern, Umwandlung ISBN-10 → 13 |
+| `src/domain/isbn.test.ts` | ISBN-Bereinigung, Prüfziffern, Umwandlung ISBN-10 → 13, ISBN aus Barcode |
+| `src/lib/barcode.test.ts` | Auswahl der Barcode-Erkennung, Erkennungsdatei von der App statt von fremden Servern |
+| `src/components/BarcodeScanner.test.tsx` | Scanner: Treffer, andere Barcodes, Kamerafehler, Licht, Schliessen in jedem Moment |
+| `src/pages/scan.pages.test.tsx` | Scannen auf dem Flohmarkt und beim Erfassen, offline |
 | `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
 | `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
@@ -356,7 +380,7 @@ Aufbau:
 
 ---
 
-## 10. Deployment
+## 11. Deployment
 
 
 Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main`:
@@ -372,7 +396,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 11. Auf dem Handy testen
+## 12. Auf dem Handy testen
 
 **Über GitHub Pages** (einfachster Weg):
 1. Seite in Chrome auf Android öffnen und kurz warten, bis sie geladen ist.
@@ -388,7 +412,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 12. Buchdatenquellen und Spike-Skripte
+## 13. Buchdatenquellen und Spike-Skripte
 
 Ergebnis des Vergleichs (Details und Begründung in [entscheidungen.md](entscheidungen.md)):
 - **Deutsche Nationalbibliothek (SRU)**: Hauptquelle. Beste Abdeckung deutscher Ausgaben, Daten unter CC0, kein Schlüssel nötig, direkt aus dem Browser abrufbar.
@@ -410,5 +434,5 @@ node scripts/spike/lookup.mjs scripts/spike/isbns-vorlaeufig.txt
 
 Google Books nur mit eigenem Schlüssel: `GOOGLE_BOOKS_API_KEY=… npm run spike:lookup`.
 
-### Barcode-Scan testen
-[`scripts/spike/barcode-test.html`](../scripts/spike/barcode-test.html) zeigt, ob der Browser ISBN-Barcodes nativ erkennt. Aufruf wie unter «Lokal per USB», z. B. mit `npx serve scripts/spike -l 3000` und Port forwarding auf 3000.
+### Barcode-Erkennung des Browsers prüfen
+[`scripts/spike/barcode-test.html`](../scripts/spike/barcode-test.html) zeigt, ob ein Browser ISBN-Barcodes mit der eingebauten Erkennung lesen kann. Aufruf wie unter «Lokal per USB», z. B. mit `npx serve scripts/spike -l 3000` und Port forwarding auf 3000. Die App selbst funktioniert auch ohne eingebaute Erkennung.
