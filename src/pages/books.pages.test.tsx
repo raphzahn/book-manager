@@ -335,7 +335,7 @@ describe('Flohmarkt-Seite', () => {
     const search = screen.getByRole('searchbox', { name: 'Titel, Autor oder ISBN suchen' });
     expect(search).toBeEnabled();
     expect(search).toHaveFocus();
-    expect(main().getByText(/Tippe einen Titel, Autor oder eine ISBN ein/)).toBeInTheDocument();
+    expect(main().getByText(/Tippe einen Titel, Autor, eine Serie oder ISBN ein/)).toBeInTheDocument();
   });
 
   it('zeigt vorhandene Bücher mit ✓ und die Trefferzahl', async () => {

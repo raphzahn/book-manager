@@ -2,6 +2,14 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [0.6.0] – 2026-11-29 · Etappe 6: Flohmarkt-Modus
+
+### Neu
+- Treffer zeigen ihre **Serien** mit Band, **Bandleiste** (✓ / ✗ / ? pro Band) und den fehlenden Bänden
+- Erfasste, aber nicht vorhandene Bände einer Serie werden als **«Gesucht»** hervorgehoben
+- **Serien** lassen sich auf dem Flohmarkt suchen (mit Fortschritt und fehlenden Bänden)
+- **Unbekannte ISBN** (z. B. gescannt) wird direkt nachgeschlagen und mit den eigenen Serien verglichen: «Bd. 5 deiner Serie fehlt dir noch!», «hast du schon (andere Ausgabe)» oder «Teil der Serie …»
+
 ## [0.5.0] – 2026-11-29 · Etappe 5: Barcode-Scan
 
 ### Neu
@@ -70,6 +78,7 @@ Alle wichtigen Änderungen an der App, neueste zuerst.
 - Installierbare Offline-App (PWA) mit lokaler Datenbank, Navigation und Einstellungen
 - Automatische Veröffentlichung auf GitHub Pages
 
+[0.6.0]: https://github.com/raphzahn/book-manager/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/raphzahn/book-manager/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/raphzahn/book-manager/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/raphzahn/book-manager/compare/v0.3.0...v0.4.0

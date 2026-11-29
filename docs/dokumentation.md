@@ -23,10 +23,25 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 ## 1. Funktionen
 
 ### Flohmarkt (Startseite)
-- Grosses Suchfeld für Titel, Autor oder ISBN, beim Öffnen direkt aktiv
+- Grosses Suchfeld für Titel, Autor, Serie oder ISBN, beim Öffnen direkt aktiv
 - **Barcode scannen** (Knopf neben dem Suchfeld): Kamera auf den Barcode der Buchrückseite halten; die erkannte ISBN landet im Suchfeld und zeigt sofort ✓ / ✗. Details in [Abschnitt 7](#7-barcode-scan).
-- Jeder Treffer zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**
+- Jeder Treffer zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**. Gehört das Buch zu Serien, steht darunter pro Serie:
+  - Name und Band, z. B. «Die Nebelgeborenen · Bd. 4» (Link zur Serie)
+  - eine **Bandleiste** mit einem Kästchen pro Band (✓ vorhanden, ✗ fehlt, ? unbekannt); der Band dieses Buchs ist hervorgehoben
+  - «3/7 vorhanden · Es fehlen: 3, 5, 6, 7» bzw. «Serie vollständig ✓»
+- Ein erfasstes, aber nicht vorhandenes Buch einer Serie wird als **«★ Gesucht – dieser Band fehlt dir noch»** hervorgehoben.
+- **Serien** werden ebenfalls gefunden (Name oder Autor): mit Fortschrittsbalken, Bandleiste und fehlenden Bänden.
 - Kein Treffer: «✗ Nicht in deiner Sammlung» mit Knopf **Als neues Buch erfassen**. Der Suchbegriff wird übernommen: eine ISBN ins ISBN-Feld, sonst in den Titel.
+- **Unbekannte ISBN** (z. B. gescannt): Die App schlägt sie im Internet nach, zeigt Titel und Autor und vergleicht die Serie mit deinen Serien:
+
+  | Meldung | Bedeutung |
+  |---|---|
+  | ★ Bd. 5 deiner Serie «…» – fehlt dir noch! | Der Band fehlt in deiner Sammlung (unbekannt, gesucht oder neuer Band) |
+  | ✓ Bd. 1 von «…» hast du schon (in einer anderen Ausgabe) | Ein Band zählt unabhängig von der Ausgabe |
+  | Gehört zu deiner Serie «…» | Serie stimmt, Bandnummer unbekannt |
+  | Teil der Serie «…» | Serie, die du nicht sammelst |
+
+  Offline erscheint stattdessen ein Hinweis; die Prüfung der eigenen Sammlung funktioniert immer.
 - Die Suche steht in der Adresse (`#/?q=…`) und bleibt erhalten, wenn man ein Buch öffnet und zurückgeht.
 - Hinweis **«Als App installieren»** mit Knopf, solange die App noch nicht installiert ist und der Browser die Installation anbietet; lässt sich mit ✕ dauerhaft ausblenden.
 
@@ -143,6 +158,7 @@ src/
     BarcodeScanner.tsx  Kamera-Scanner für ISBN-Barcodes
     InstallApp.tsx      Installations-Hinweis (Startseite) und -Bereich (Einstellungen)
     ProgressBar.tsx     Fortschrittsbalken
+    SeriesStrip.tsx     Bandleiste (ein Kästchen pro Band)
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
     PageHeader.tsx      Seitentitel, Hinweis bei leeren Listen
     Icons.tsx           SVG-Icons
@@ -159,6 +175,7 @@ src/
     bookForm.ts         parseBookForm, toFormValues, Formate
     seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
     seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
+    fleaMarket.ts       Serien-Kontext zu Treffern, Seriensuche, Abgleich mit eigenen Serien
   lookup/
     lookup.ts           lookupIsbn: beide Quellen abfragen und zusammenführen
     dnb.ts              DNB-Abfrage, Auswertung der MARC-Datensätze
@@ -171,6 +188,7 @@ src/
     install.ts          App-Installation: Angebot des Browsers abfangen, Installationsdialog
     storage.ts          Speicherstatus des Browsers
     useOnline.ts        Online/Offline-Status als React-Hook
+    useIsbnLookup.ts    Nachschlagen einer ISBN als React-Hook (verwirft veraltete Ergebnisse)
   test/                 Test-Setup und Helfer (renderApp, resetDb)
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
 scripts/
@@ -298,7 +316,7 @@ Umgesetzt in [`src/components/BarcodeScanner.tsx`](../src/components/BarcodeScan
 ## 8. Offline und PWA
 
 - Der Service Worker (Workbox, erzeugt von vite-plugin-pwa) speichert beim ersten Aufruf alle Dateien der App vor: HTML, JS, CSS, Icons, Manifest und die Barcode-Erkennung (WASM). Danach startet die App ohne Netz, und auch der Scan funktioniert offline.
-- Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen eigenen Server. Nur das ISBN-Nachschlagen braucht eine Internetverbindung (Anfragen direkt an DNB und Open Library); alles andere funktioniert offline.
+- Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen eigenen Server. Nur das ISBN-Nachschlagen (beim Erfassen und bei unbekannten ISBNs auf dem Flohmarkt) braucht eine Internetverbindung (Anfragen direkt an DNB und Open Library); alles andere funktioniert offline.
 - **Updates**: Neue Versionen werden automatisch geladen (`registerType: 'autoUpdate'`).
 - **Prüfung nach jedem Build**: [`scripts/check-sw.mjs`](../scripts/check-sw.mjs) bricht den Build ab, wenn im Service Worker eine Datei doppelt vorkommt, eine Pflichtdatei fehlt oder eine Datei aus der Liste nicht existiert. Hintergrund: Ein doppelter Manifest-Eintrag hatte die Offline-Fähigkeit schon einmal unbemerkt zerstört (siehe Commit-Historie).
 - **Hash-Routing** (`#/…`), damit jede Seite offline und auf GitHub Pages ohne Server-Regeln funktioniert.
@@ -339,7 +357,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 474 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 511 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -347,6 +365,9 @@ Hinweise:
 | `src/lib/barcode.test.ts` | Auswahl der Barcode-Erkennung, Erkennungsdatei von der App statt von fremden Servern |
 | `src/components/BarcodeScanner.test.tsx` | Scanner: Treffer, andere Barcodes, Kamerafehler, Licht, Schliessen in jedem Moment |
 | `src/pages/scan.pages.test.tsx` | Scannen auf dem Flohmarkt und beim Erfassen, offline |
+| `src/domain/fleaMarket.test.ts` | Serien-Kontext, Seriensuche, Abgleich unbekannter Bücher mit eigenen Serien |
+| `src/lib/useIsbnLookup.test.ts` | Nachschlagen im Hintergrund, veraltete Ergebnisse verwerfen |
+| `src/pages/fleamarket.pages.test.tsx` | Flohmarkt: Bandleiste, gesuchte Bände, Seriensuche, «fehlt dir noch» |
 | `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
 | `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
