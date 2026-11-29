@@ -155,12 +155,18 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - **Seriennamen werden tolerant verglichen** (Gross-/Kleinschreibung, Leerzeichen, Umlaut-Form), damit «Die Nebelgeborenen» aus der DNB die selbst angelegte Serie findet.
 - Eine passende **Serie zählt als Treffer**: Wer «wax» sucht und die Serie hat, sieht nicht «Nicht in deiner Sammlung».
 
-## 8. Geplant für Etappe 7: Backup (28.11.2026)
+## 8. Etappe 7: Backup (geplant 28.11., umgesetzt 29.11.2026)
 
 - **Backup als Datei** mit eigener Endung **`.bookbackup`**, damit sie klar als Backup dieser App erkennbar ist. Inhalt: JSON mit allen Büchern, Ausgaben, Exemplaren, Serien und Zuordnungen, dazu Format-Version und Erstellungsdatum.
 - **Speichern auf zwei Wegen**: «Als Datei speichern» (Downloads) und «Teilen …» (auf Android z. B. direkt zu Google Drive oder per Mail). Dateiname z. B. `buecher-2026-11-28.bookbackup`.
 - **Import ersetzt** den aktuellen Stand vollständig (eindeutig, ideal für Gerätewechsel und Wiederherstellung). Vorher erscheint ein Bestätigungs-Popup mit den Zahlen (aktueller Stand und Inhalt des Backups). Ungültige oder beschädigte Dateien werden abgelehnt, ohne etwas zu verändern.
-- ? Annahme: Android-Dateiauswahl filtert eigene Endungen nicht zuverlässig; der Import akzeptiert deshalb `.bookbackup` und prüft den Inhalt statt nur der Endung.
+- ? Annahme: Android-Dateiauswahl filtert eigene Endungen nicht zuverlässig; der Import akzeptiert deshalb `.bookbackup`, `.json` und JSON-Dateien und prüft den **Inhalt** (Kennung `book-manager-backup`) statt nur der Endung.
+- ? Annahme: Chrome auf Android erlaubt das Teilen nur für bestimmte Dateitypen. Der Knopf «Teilen …» erscheint deshalb nur, wenn der Browser das Teilen dieser Datei zusagt (`navigator.canShare`); sonst bleibt «Als Datei speichern».
+- **Auch gelöschte Datensätze** kommen ins Backup: Ein späterer Abgleich zwischen Geräten braucht die Löschungen.
+- **Ersetzen in einer Transaktion** ✔: Scheitert das Einspielen, bleibt der alte Stand vollständig erhalten (getestet).
+- **Erinnerung nach 30 Tagen**, damit das Backup nicht vergessen wird; das Datum wird pro Gerät gemerkt.
+- ✔ Ende-zu-Ende geprüft in Chromium: Buch erfassen → Backup herunterladen → Datenbank leeren → Backup einlesen → Buch wieder da; danach Netz aus und Neustart: App und Flohmarkt-Suche funktionieren offline.
+- **Feinschliff**: Die Einstellungen zählten gelöschte Einträge mit und zeigten dadurch andere Zahlen als die übrigen Seiten – behoben.
 
 ## 9. Noch offen
 

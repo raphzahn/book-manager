@@ -11,12 +11,13 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 5. [Suche](#5-suche)
 6. [ISBN nachschlagen](#6-isbn-nachschlagen)
 7. [Barcode-Scan](#7-barcode-scan)
-8. [Offline und PWA](#8-offline-und-pwa)
-9. [Entwicklung](#9-entwicklung)
-10. [Tests](#10-tests)
-11. [Deployment](#11-deployment)
-12. [Auf dem Handy testen](#12-auf-dem-handy-testen)
-13. [Buchdatenquellen und Spike-Skripte](#13-buchdatenquellen-und-spike-skripte)
+8. [Backup](#8-backup)
+9. [Offline und PWA](#9-offline-und-pwa)
+10. [Entwicklung](#10-entwicklung)
+11. [Tests](#11-tests)
+12. [Deployment](#12-deployment)
+13. [Auf dem Handy testen](#13-auf-dem-handy-testen)
+14. [Buchdatenquellen und Spike-Skripte](#14-buchdatenquellen-und-spike-skripte)
 
 ---
 
@@ -74,7 +75,8 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 
 ### Einstellungen
 - **App installieren**: Knopf, der den Installationsdialog des Browsers öffnet. Ist die App schon installiert, steht dort «✓ Die App ist installiert». Bietet der Browser keinen Knopf an (z. B. Samsung Internet, Firefox, Safari), erscheint eine Anleitung für die Installation über das Browsermenü.
-- Anzahl Bücher, Serien, Ausgaben und Exemplare
+- Anzahl Bücher, Serien, Ausgaben und Exemplare (ohne gelöschte Einträge)
+- **Backup** (siehe [Abschnitt 8](#8-backup)): als Datei speichern, teilen, wiederherstellen; Anzeige des letzten Backups mit Erinnerung nach 30 Tagen
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Die Daten liegen nur im Speicher des Browsers auf dem Gerät. Ohne diese Freigabe darf der Browser sie von selbst löschen, etwa wenn der Gerätespeicher knapp wird oder die Seite lange nicht genutzt wurde; mit der Freigabe löscht er sie nie automatisch. Empfohlen: nach der Installation einmal antippen (bei installierten Apps erteilt Chrome die Freigabe meist ohne Rückfrage). Gegen Deinstallation oder das Löschen der Browserdaten schützt nur ein Backup.
 - **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Vorher erscheint ein **Popup** mit der Anzahl betroffener Bücher und Serien, das mit «Alles löschen» bestätigt werden muss; «Abbrechen», Esc oder ein Tipp neben das Popup brechen ab. Bei leerer Datenbank ist der Knopf gesperrt.
 - **Version** der App
@@ -157,6 +159,7 @@ src/
     ConfirmDialog.tsx   Bestätigungs-Popup
     BarcodeScanner.tsx  Kamera-Scanner für ISBN-Barcodes
     InstallApp.tsx      Installations-Hinweis (Startseite) und -Bereich (Einstellungen)
+    BackupSection.tsx   Backup speichern, teilen, wiederherstellen
     ProgressBar.tsx     Fortschrittsbalken
     SeriesStrip.tsx     Bandleiste (ein Kästchen pro Band)
     ui.tsx              Suchfeld, Badges, Knöpfe, Zurück-Link
@@ -167,6 +170,7 @@ src/
     types.ts            Datentypen
     db.ts               Dexie-Schema, createEntity(), isActive(), clearAllData()
     books.ts            listBooks, getBook, createBook, updateBook, setOwned, deleteBook, findBooksByIsbn
+    backup.ts           exportAllData, replaceAllData (Backup)
     series.ts           listSeries, getSeries, createSeries, updateSeries, deleteSeries,
                         addToSeries, removeFromSeries, getSeriesOfBook, findOrCreateSeries
   domain/
@@ -176,6 +180,7 @@ src/
     seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
     seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
     fleaMarket.ts       Serien-Kontext zu Treffern, Seriensuche, Abgleich mit eigenen Serien
+    backup.ts           Backup-Format: erstellen, prüfen, lesen
   lookup/
     lookup.ts           lookupIsbn: beide Quellen abfragen und zusammenführen
     dnb.ts              DNB-Abfrage, Auswertung der MARC-Datensätze
@@ -189,6 +194,7 @@ src/
     storage.ts          Speicherstatus des Browsers
     useOnline.ts        Online/Offline-Status als React-Hook
     useIsbnLookup.ts    Nachschlagen einer ISBN als React-Hook (verwirft veraltete Ergebnisse)
+    backupFile.ts       Backup-Datei speichern und teilen, Datum des letzten Backups
   test/                 Test-Setup und Helfer (renderApp, resetDb)
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
 scripts/
@@ -313,7 +319,37 @@ Umgesetzt in [`src/components/BarcodeScanner.tsx`](../src/components/BarcodeScan
 
 ---
 
-## 8. Offline und PWA
+## 8. Backup
+
+Alle Daten liegen nur auf dem Gerät. Ein Backup schützt vor Verlust (Handy kaputt, App gelöscht, Browserdaten gelöscht) und ermöglicht den Umzug auf ein neues Gerät. Umgesetzt in [`src/components/BackupSection.tsx`](../src/components/BackupSection.tsx), [`src/domain/backup.ts`](../src/domain/backup.ts) und [`src/db/backup.ts`](../src/db/backup.ts).
+
+**Speichern** (Einstellungen → Backup):
+- **Als Datei speichern**: lädt die Datei herunter, z. B. `buecher-2026-11-29.bookbackup` (Ordner «Downloads»). Von dort lässt sie sich in eine Cloud hochladen.
+- **Teilen …**: öffnet das Teilen-Menü des Geräts (z. B. Google Drive, Mail). Der Knopf erscheint nur, wenn der Browser das Teilen dieser Datei erlaubt.
+- Die App zeigt das Datum des letzten Backups und erinnert nach 30 Tagen an ein neues.
+
+**Wiederherstellen**:
+- **Backup wiederherstellen …** öffnet die Dateiauswahl. Die Datei wird vollständig geprüft; fremde oder beschädigte Dateien und Backups aus einer neueren App-Version werden abgelehnt, ohne etwas zu ändern.
+- Ein Bestätigungs-Popup nennt beide Stände, z. B. «Der aktuelle Stand (1 Buch, 0 Serien) wird durch das Backup vom 28.11.2026 (2 Bücher, 1 Serie) ersetzt».
+- Das Wiederherstellen **ersetzt** den gesamten Stand in einem Schritt. Schlägt es fehl, bleibt der bisherige Stand unverändert.
+
+**Dateiformat** `.bookbackup` – JSON:
+
+```json
+{
+ "format": "book-manager-backup",
+ "version": 1,
+ "appVersion": "1.0.0",
+ "createdAt": "2026-11-29T12:00:00.000Z",
+ "data": { "series": [], "works": [], "seriesEntries": [], "editions": [], "copies": [] }
+}
+```
+
+`data` enthält alle Datensätze in der Form des [Datenmodells](#4-datenmodell), auch gelöschte (für einen späteren Abgleich zwischen Geräten). `version` ist die Version des Dateiformats; neuere App-Versionen können ältere Backups lesen.
+
+---
+
+## 9. Offline und PWA
 
 - Der Service Worker (Workbox, erzeugt von vite-plugin-pwa) speichert beim ersten Aufruf alle Dateien der App vor: HTML, JS, CSS, Icons, Manifest und die Barcode-Erkennung (WASM). Danach startet die App ohne Netz, und auch der Scan funktioniert offline.
 - Alle Daten liegen lokal in IndexedDB auf dem Gerät. Es gibt (noch) keinen eigenen Server. Nur das ISBN-Nachschlagen (beim Erfassen und bei unbekannten ISBNs auf dem Flohmarkt) braucht eine Internetverbindung (Anfragen direkt an DNB und Open Library); alles andere funktioniert offline.
@@ -323,7 +359,7 @@ Umgesetzt in [`src/components/BarcodeScanner.tsx`](../src/components/BarcodeScan
 
 ---
 
-## 9. Entwicklung
+## 10. Entwicklung
 
 Voraussetzung: **Node.js ≥ 22.22**, empfohlen Node 26 LTS. Mit nvm: `nvm use` (liest `.nvmrc`).
 
@@ -345,7 +381,7 @@ npm run dev
 | `npm run build` | Produktions-Build nach `dist/`, danach Service-Worker-Prüfung |
 | `npm run check:sw` | Service-Worker-Prüfung für einen bestehenden Build |
 | `npm run preview` | Build lokal ansehen |
-| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 13) |
+| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 14) |
 
 Hinweise:
 - `BASE_PATH` setzt den Unterpfad für GitHub Pages, z. B. `BASE_PATH=/book-manager/ npm run build`. Ohne Angabe gilt `/`.
@@ -353,11 +389,11 @@ Hinweise:
 
 ---
 
-## 10. Tests
+## 11. Tests
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 511 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 567 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -368,6 +404,11 @@ Hinweise:
 | `src/domain/fleaMarket.test.ts` | Serien-Kontext, Seriensuche, Abgleich unbekannter Bücher mit eigenen Serien |
 | `src/lib/useIsbnLookup.test.ts` | Nachschlagen im Hintergrund, veraltete Ergebnisse verwerfen |
 | `src/pages/fleamarket.pages.test.tsx` | Flohmarkt: Bandleiste, gesuchte Bände, Seriensuche, «fehlt dir noch» |
+| `src/domain/backup.test.ts` | Backup-Format: erstellen, verlustfrei lesen, fremde und beschädigte Dateien ablehnen |
+| `src/db/backup.test.ts` | Alle Daten exportieren und ersetzen; bei Fehlern bleibt der alte Stand erhalten |
+| `src/lib/backupFile.test.ts` | Datei speichern und teilen, Datum des letzten Backups |
+| `src/pages/backup.pages.test.tsx` | Backup in den Einstellungen: speichern, teilen, wiederherstellen mit Popup, Erinnerung |
+| `src/components/BackupSection.test.tsx` | Ladezustand und Fehler beim Wiederherstellen |
 | `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
 | `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
@@ -401,7 +442,7 @@ Aufbau:
 
 ---
 
-## 11. Deployment
+## 12. Deployment
 
 
 Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main`:
@@ -417,7 +458,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 12. Auf dem Handy testen
+## 13. Auf dem Handy testen
 
 **Über GitHub Pages** (einfachster Weg):
 1. Seite in Chrome auf Android öffnen und kurz warten, bis sie geladen ist.
@@ -433,7 +474,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 13. Buchdatenquellen und Spike-Skripte
+## 14. Buchdatenquellen und Spike-Skripte
 
 Ergebnis des Vergleichs (Details und Begründung in [entscheidungen.md](entscheidungen.md)):
 - **Deutsche Nationalbibliothek (SRU)**: Hauptquelle. Beste Abdeckung deutscher Ausgaben, Daten unter CC0, kein Schlüssel nötig, direkt aus dem Browser abrufbar.

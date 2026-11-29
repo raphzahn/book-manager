@@ -52,6 +52,19 @@ describe('Einstellungen-Seite', () => {
     expect(within(row('Exemplare')).getByText('1')).toBeInTheDocument();
   });
 
+  it('zählt gelöschte Einträge nicht mit (gleiche Zahlen wie auf den anderen Seiten)', async () => {
+    const gone = work('Gelöscht');
+    gone.deletedAt = new Date().toISOString();
+    const goneSeries = series('Gelöschte Serie');
+    goneSeries.deletedAt = gone.deletedAt;
+    await db.works.bulkAdd([gone, work('Bleibt')]);
+    await db.series.add(goneSeries);
+    renderApp('/einstellungen');
+    const row = (label: string) => within(screen.getByRole('main')).getByText(label).closest('div')!;
+    expect(await within(row('Bücher')).findByText('1')).toBeInTheDocument();
+    expect(within(row('Serien')).getByText('0')).toBeInTheDocument();
+  });
+
   it('meldet, wenn der Browser keine Speicherinformationen liefert', async () => {
     setNavigatorStorage(undefined);
     renderApp('/einstellungen');
@@ -129,7 +142,7 @@ describe('Einstellungen – Datenbank leeren', () => {
     const dialog = screen.getByRole('alertdialog', { name: 'Wirklich alle Daten löschen?' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(dialog).toHaveAccessibleDescription(
-      '2 Bücher und 1 Serie werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden, und es gibt noch kein Backup.',
+      '2 Bücher und 1 Serie werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden. Speichere vorher ein Backup, wenn du die Daten behalten möchtest.',
     );
     // Noch nichts gelöscht, solange nur das Popup offen ist
     expect(await db.works.count()).toBe(2);

@@ -2,6 +2,19 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [1.0.0] – 2026-11-29 · Erste vollständige Version
+
+### Neu
+- **Backup als Datei** (`.bookbackup`) speichern – im Download-Ordner oder über «Teilen …» z. B. direkt in Google Drive
+- **Backup wiederherstellen**: Die Datei wird geprüft, ein Popup zeigt aktuellen und gesicherten Stand, danach wird alles in einem Schritt ersetzt
+- Anzeige des letzten Backups mit Erinnerung nach 30 Tagen
+
+### Geändert
+- «Datenbank leeren» empfiehlt, vorher ein Backup zu speichern
+
+### Behoben
+- Die Einstellungen zählten gelöschte Bücher, Serien, Ausgaben und Exemplare mit
+
 ## [0.6.0] – 2026-11-29 · Etappe 6: Flohmarkt-Modus
 
 ### Neu
@@ -78,6 +91,7 @@ Alle wichtigen Änderungen an der App, neueste zuerst.
 - Installierbare Offline-App (PWA) mit lokaler Datenbank, Navigation und Einstellungen
 - Automatische Veröffentlichung auf GitHub Pages
 
+[1.0.0]: https://github.com/raphzahn/book-manager/compare/v0.6.0...v1.0.0
 [0.6.0]: https://github.com/raphzahn/book-manager/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/raphzahn/book-manager/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/raphzahn/book-manager/compare/v0.4.0...v0.4.1

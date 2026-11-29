@@ -8,7 +8,7 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 0.6.0** · Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Die App ist installierbar und offline nutzbar. Als Nächstes: Backup als Datei und Feinschliff für Version 1.0.0.
+**Version 1.0.0** · Die erste vollständige Version. Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
 
 Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 
@@ -22,9 +22,9 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 | ✅ | 0.4.0 | 4 | Buchdaten per ISBN automatisch nachschlagen |
 | ✅ | 0.5.0 | 5 | Barcode-Scan mit der Handykamera |
 | ✅ | 0.6.0 | 6 | Flohmarkt-Modus mit Scan und fehlenden Serienbänden |
-| ⏳ | 1.0.0 | 7 | Backup als Datei speichern (z. B. für die Cloud) und wiederherstellen, Feinschliff → erste vollständige Version |
+| ✅ | 1.0.0 | 7 | Backup als Datei speichern (z. B. für die Cloud) und wiederherstellen, Feinschliff → erste vollständige Version |
 
-**Nach 1.0.0 (Ideen):** Konto und Synchronisation zwischen Geräten, Einkaufsliste fehlender Bände, Lieblingsautoren und Neuerscheinungen.
+**Ideen für danach:** Konto und Synchronisation zwischen Geräten, Einkaufsliste fehlender Bände, Lieblingsautoren und Neuerscheinungen.
 
 ## Schnellstart
 

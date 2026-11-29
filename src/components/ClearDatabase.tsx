@@ -57,7 +57,7 @@ export function ClearDatabase({ books, series }: { books: number; series: number
         onCancel={cancel}
       >
         {books} {books === 1 ? 'Buch' : 'Bücher'} und {series} {series === 1 ? 'Serie' : 'Serien'} werden endgültig gelöscht.
-        Das kann nicht rückgängig gemacht werden, und es gibt noch kein Backup.
+        Das kann nicht rückgängig gemacht werden. Speichere vorher ein Backup, wenn du die Daten behalten möchtest.
       </ConfirmDialog>
     </>
   );

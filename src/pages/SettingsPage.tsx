@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, isActive } from '../db/db';
 import { ClearDatabase } from '../components/ClearDatabase';
 import { InstallSection } from '../components/InstallApp';
+import { BackupSection } from '../components/BackupSection';
 import { PageHeader } from '../components/PageHeader';
 import { formatBytes, getStorageInfo, requestPersistentStorage, type StorageInfo } from '../lib/storage';
 
@@ -33,10 +34,10 @@ export function SettingsPage() {
 
   const counts = useLiveQuery(async () => {
     const [works, series, editions, copies] = await Promise.all([
-      db.works.count(),
-      db.series.count(),
-      db.editions.count(),
-      db.copies.count(),
+      db.works.filter(isActive).count(),
+      db.series.filter(isActive).count(),
+      db.editions.filter(isActive).count(),
+      db.copies.filter(isActive).count(),
     ]);
     return { works, series, editions, copies };
   }, []);
@@ -97,6 +98,10 @@ export function SettingsPage() {
             )}
           </>
         )}
+      </Card>
+
+      <Card title="Backup">
+        {active && <BackupSection currentBooks={active.works} currentSeries={active.series} />}
       </Card>
 
       <Card title="Daten löschen">
