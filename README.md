@@ -8,23 +8,22 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 1.0.0** · Die erste vollständige Version. Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
+**Version 1.0.0** · Die erste vollständige Version. Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar. Als Nächstes kommt ein Beta-Kanal, in dem neue Funktionen zuerst getestet werden.
 
 Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 
 ## Roadmap
 
-| | Version | Etappe | Inhalt |
-|---|---|---|---|
-| ✅ | 0.1.0 | 0 + 1 | Buchdatenquellen geprüft, installierbare Offline-App mit lokaler Datenbank |
-| ✅ | 0.2.0 | 2 | Bücher erfassen, bearbeiten, löschen und suchen |
-| ✅ | 0.3.0 | 3 | Serien mit Fortschritt und fehlenden Bänden |
-| ✅ | 0.4.0 | 4 | Buchdaten per ISBN automatisch nachschlagen |
-| ✅ | 0.5.0 | 5 | Barcode-Scan mit der Handykamera |
-| ✅ | 0.6.0 | 6 | Flohmarkt-Modus mit Scan und fehlenden Serienbänden |
-| ✅ | 1.0.0 | 7 | Backup als Datei speichern (z. B. für die Cloud) und wiederherstellen, Feinschliff → erste vollständige Version |
+| | Version | Inhalt |
+|---|---|---|
+| ✅ | 0.1.0 – 1.0.0 | Erste vollständige Version: Bücher und Serien erfassen, Suche, ISBN-Nachschlagen, Barcode-Scan, Flohmarkt-Modus, Backup ([Details](CHANGELOG.md)) |
+| ⏳ | 1.1.0 | **Beta-Kanal**: neue Funktionen zuerst in einer Beta-Version testen; Beta mit eigenen Daten und separat installierbar |
+| ⏳ | 1.2.0 | **Sortieren & Filtern** der Bücherliste |
+| ⏳ | 1.3.0 | **Mehrere Ausgaben** pro Buch (z. B. Taschenbuch und Hardcover) |
+| ⏳ | 1.4.0 | **Statistik**: Sammlung, vollständige Serien, fehlende Bände, Autoren |
+| ⏳ | 2.0.0 | **Lieblingsautoren & Neuerscheinungen**: neue Bücher deiner Lieblingsautoren beim Öffnen der App |
 
-**Ideen für danach:** Konto und Synchronisation zwischen Geräten, Einkaufsliste fehlender Bände, Lieblingsautoren und Neuerscheinungen.
+**Ideen für später:** Einkaufsliste fehlender Bände mit Notizen, Buchcover, Import aus Excel/CSV, Konto und Synchronisation zwischen Geräten.
 
 ## Schnellstart
 

@@ -168,7 +168,27 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - ✔ Ende-zu-Ende geprüft in Chromium: Buch erfassen → Backup herunterladen → Datenbank leeren → Backup einlesen → Buch wieder da; danach Netz aus und Neustart: App und Flohmarkt-Suche funktionieren offline.
 - **Feinschliff**: Die Einstellungen zählten gelöschte Einträge mit und zeigten dadurch andere Zahlen als die übrigen Seiten – behoben.
 
-## 9. Noch offen
+## 9. Roadmap bis 2.0.0 (29.11.2026)
+
+| Version | Inhalt |
+|---|---|
+| 1.1.0 | Beta-Kanal |
+| 1.2.0 | Sortieren & Filtern |
+| 1.3.0 | Mehrere Ausgaben pro Buch |
+| 1.4.0 | Statistik |
+| 2.0.0 | Lieblingsautoren & Neuerscheinungen |
+
+**Beta-Kanal**
+- Zwei Kanäle auf GitHub Pages: stabil unter `/book-manager/` (Branch `main`), Beta unter `/book-manager/beta/` (Branch `beta`). Neue Funktionen erscheinen zuerst als z. B. `1.2.0-beta.1`.
+- **Eigene Daten für die Beta**: Beide Kanäle liegen unter derselben Adresse und könnten dieselbe Datenbank nutzen. Ändert eine Beta aber den Aufbau der Datenbank, könnte die stabile Version sie nicht mehr öffnen. Die Beta nutzt deshalb eine eigene Datenbank und bietet beim Umschalten an, eine Kopie der stabilen Sammlung zu übernehmen. Änderungen in der Beta fliessen nicht zurück.
+- **Umschalten in den Einstellungen** («Beta-Version verwenden» / «Zurück zur stabilen Version») und zusätzlich **separat installierbar** mit eigenem Namen und Icon («Bücher Beta»).
+- ? Zu beachten: Der Offline-Speicher der stabilen Version darf die Beta-Seiten nicht abfangen (gleicher Pfad-Anfang), und die beiden Versionen dürfen sich beim Aktualisieren nicht gegenseitig stören.
+
+**Lieblingsautoren & Neuerscheinungen**
+- Neuerscheinungen werden **beim Öffnen der App** geprüft (höchstens einmal pro Tag, nur online) und als Hinweis mit Zähler angezeigt. Keine Push-Benachrichtigungen: Die bräuchten einen eigenen Server und laufende Kosten.
+- ? Vorher zu prüfen (kleiner Spike wie in Etappe 0): Wie zuverlässig findet die DNB Neuerscheinungen nach Autor (Namensvarianten, Neuauflagen, Hörbücher)?
+
+## 10. Noch offen
 
 - [x] Eigene ISBNs testen: 8 Bücher → DNB 8/8, Serien 6/6 korrekt, 1 Verlagsreihe herauszufiltern
 - [ ] Optional: weitere eigene ISBNs, v. a. Bücher vor 2000
