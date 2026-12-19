@@ -177,7 +177,7 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 | 1.3.0 | Bessere Suche (geändert am 19.12.2026) |
 | 1.4.0 | Seriendaten online (neu am 19.12.2026) |
 | 1.5.0 | Lesestatus & Statistik (geändert am 19.12.2026) |
-| 2.0.0 | Lieblingsautoren & Neuerscheinungen |
+| 2.0.0 | Lieblingsautoren & Neuerscheinungen, Umschalter Hell/Dunkel (ergänzt am 19.12.2026) |
 
 **Beta-Kanal**
 - Zwei Kanäle auf GitHub Pages: stabil unter `/book-manager/` (Branch `main`), Beta unter `/book-manager/beta/` (Branch `beta`). Neue Funktionen erscheinen zuerst als z. B. `1.2.0-beta.1`.
@@ -208,6 +208,9 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - **Nur als Vorschlag mit Vorschau**, nie automatisch: Die Quellen zählen nach der Originalausgabe. Deutsche Ausgaben sind teils anders aufgeteilt (z. B. «Das Lied von Eis und Feuer»), noch nicht erschienene Bände sind enthalten, und die Suche liefert teils zuerst eine falsche Serie.
 - **Goodreads und LovelyBooks werden nicht eingebaut**: Goodreads gibt seit Dezember 2020 keine neuen API-Schlüssel aus, bei LovelyBooks war keine öffentliche Schnittstelle zu finden.
 - ? Vor dem Bau zu prüfen: Nutzungsbedingungen von Inventaire.
+
+**Umschalter Hell/Dunkel** (2.0.0, entschieden am 19.12.2026)
+- Die App folgt bisher nur der Einstellung des Geräts. In 2.0.0 kommt ein Umschalter dazu, mit dem man die Darstellung in der App selbst wählt.
 
 ## 10. Noch offen
 
