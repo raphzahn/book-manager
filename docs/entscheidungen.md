@@ -175,7 +175,8 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 | 1.1.0 | Beta-Kanal |
 | 1.2.0 | Sortieren & Filtern |
 | 1.3.0 | Bessere Suche (geändert am 19.12.2026) |
-| 1.4.0 | Lesestatus & Statistik (geändert am 19.12.2026) |
+| 1.4.0 | Seriendaten online (neu am 19.12.2026) |
+| 1.5.0 | Lesestatus & Statistik (geändert am 19.12.2026) |
 | 2.0.0 | Lieblingsautoren & Neuerscheinungen |
 
 **Beta-Kanal**
@@ -195,8 +196,15 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 **Änderung vom 19.12.2026**
 - «Mehrere Ausgaben pro Buch» ist vorerst gestrichen und wieder eine Idee für später.
 - **1.3.0 Bessere Suche**: Findet die ISBN nichts, lässt sich online nach Titel und Autor suchen und eine Ausgabe aus einer Trefferliste übernehmen. Dazu kommen weitere Quellen für Indie-Bücher, zuerst Google Books (vorher ein Test mit eigenen Indie-Büchern; braucht einen API-Schlüssel). Grund: Englische Indie-Bücher (z. B. «Curse Breaker», «The Wandering Inn») kennt die DNB nicht, Open Library nur lückenhaft.
-- **1.4.0 Lesestatus & Statistik**: Lesestatus pro Buch (ungelesen, am Lesen, gelesen) und ein Genre aus einer festen Liste mit eigenen Ergänzungen (die DNB liefert nur grobe Sachgruppen). Hauptgrafik: ein Kästchen pro vorhandenem Buch, Farbe nach Genre, gelesen ausgefüllt, ungelesen umrandet («am Lesen» zählt als ungelesen); Ansichten «Alle», «Nach Serie», «Nach Genre». Dazu Kennzahlen, Lesestatus-Ring und Auswertungen nach Genre und Autor. Fehlende Bände erscheinen nicht in den Kästchen, sondern wie bisher in der Serienansicht.
+- **1.5.0 Lesestatus & Statistik**: Lesestatus pro Buch (ungelesen, am Lesen, gelesen) und ein Genre aus einer festen Liste mit eigenen Ergänzungen (die DNB liefert nur grobe Sachgruppen). Hauptgrafik: ein Kästchen pro vorhandenem Buch, Farbe nach Genre, gelesen ausgefüllt, ungelesen umrandet («am Lesen» zählt als ungelesen); Ansichten «Alle», «Nach Serie», «Nach Genre». Dazu Kennzahlen, Lesestatus-Ring und Auswertungen nach Genre und Autor. Fehlende Bände erscheinen nicht in den Kästchen, sondern wie bisher in der Serienansicht.
 - Die Reihenfolge stellt die Suche vor die Statistik, weil sie ein bestehendes Problem löst und 2.0.0 dieselben Quellen für die Autorensuche nutzt.
+
+**1.4.0 Seriendaten online** (entschieden am 19.12.2026)
+- Die Serienansicht schlägt fehlende Bände mit Nummer und Titel vor. Quellen sind Inventaire und die dort eingebundenen Daten von Wikidata. Lesestatus & Statistik rückt auf 1.5.0.
+- ✔ Test mit 13 Serien aus dem Browser (beide Quellen ohne Schlüssel erreichbar): 11 unter dem deutschen Namen gefunden, meist mit deutschen Titeln. Die Sturmlicht-Chroniken gibt es nur unter dem englischen Namen, «Curse Breaker» gar nicht, bei «The Wandering Inn» fehlen Band 6–11.
+- **Nur als Vorschlag mit Vorschau**, nie automatisch: Die Quellen zählen nach der Originalausgabe. Deutsche Ausgaben sind teils anders aufgeteilt (z. B. «Das Lied von Eis und Feuer»), noch nicht erschienene Bände sind enthalten, und die Suche liefert teils zuerst eine falsche Serie.
+- **Goodreads und LovelyBooks werden nicht eingebaut**: Goodreads gibt seit Dezember 2020 keine neuen API-Schlüssel aus, bei LovelyBooks war keine öffentliche Schnittstelle zu finden.
+- ? Vor dem Bau zu prüfen: Nutzungsbedingungen von Inventaire.
 
 ## 10. Noch offen
 

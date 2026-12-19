@@ -22,7 +22,8 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 | ✅ | 1.1.0 | **Beta-Kanal**: neue Funktionen zuerst in einer Beta-Version testen; Beta mit eigenen Daten und separat installierbar |
 | ✅ | 1.2.0 | **Sortieren & Filtern** der Bücherliste |
 | ⏳ | 1.3.0 | **Bessere Suche**: Bücher online nach Titel und Autor finden, weitere Buchquellen auch für Indie-Bücher |
-| ⏳ | 1.4.0 | **Lesestatus & Statistik**: gelesen/ungelesen und Genre pro Buch, Übersicht als farbige Kästchen, Auswertungen nach Genre und Autor |
+| ⏳ | 1.4.0 | **Seriendaten online**: fehlende Bände einer Serie mit Titel und Nummer vorschlagen lassen |
+| ⏳ | 1.5.0 | **Lesestatus & Statistik**: gelesen/ungelesen und Genre pro Buch, Übersicht als farbige Kästchen, Auswertungen nach Genre und Autor |
 | ⏳ | 2.0.0 | **Lieblingsautoren & Neuerscheinungen**: neue Bücher deiner Lieblingsautoren beim Öffnen der App |
 
 **Ideen für später:** Mehrere Ausgaben pro Buch, Einkaufsliste fehlender Bände mit Notizen, Buchcover, Import aus Excel/CSV, Konto und Synchronisation zwischen Geräten.
