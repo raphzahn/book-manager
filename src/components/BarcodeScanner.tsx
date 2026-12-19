@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createDetector, type Detector } from '../lib/barcode';
 import { isbnFromBarcode } from '../domain/isbn';
-import { buttonClass } from './ui';
+import { TorchIcon } from './Icons';
 
 type ScanError = 'unsupported' | 'denied' | 'no-camera' | 'failed' | 'no-detector';
 
@@ -181,8 +181,16 @@ export function BarcodeScanner({ open, onDetected, onClose }: BarcodeScannerProp
           </p>
         )}
         {torchAvailable && !error && (
-          <button type="button" onClick={toggleTorch} aria-pressed={torchOn} className={`${buttonClass.secondary} w-full text-stone-900`}>
-            {torchOn ? 'Licht aus' : 'Licht an'}
+          // Eigene Farben statt buttonClass.secondary: Der Scanner ist immer dunkel, auch im hellen Modus
+          <button
+            type="button"
+            onClick={toggleTorch}
+            aria-label="Taschenlampe"
+            aria-pressed={torchOn}
+            className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl font-semibold ${torchOn ? 'bg-accent text-stone-950' : 'bg-white/15 text-white'}`}
+          >
+            <TorchIcon />
+            {torchOn ? 'Taschenlampe ist an' : 'Taschenlampe ist aus'}
           </button>
         )}
       </div>

@@ -356,7 +356,7 @@ Umgesetzt in [`src/components/BarcodeScanner.tsx`](../src/components/BarcodeScan
 - **Wo**: Knopf auf der Flohmarkt-Seite und neben dem ISBN-Feld beim Erfassen.
 - **Ablauf**: Vollbild-Kamera (Rückkamera) mit Zielrahmen. Sobald ein Buch-Barcode erkannt ist, vibriert das Handy kurz, die Kamera geht aus und die ISBN wird übernommen.
 - **Nur ISBNs**: Bücher tragen einen EAN-13-Barcode, der mit 978 oder 979 beginnt. Andere Barcodes (z. B. Preisetiketten) werden angezeigt («das ist keine ISBN»), der Scanner sucht weiter.
-- **Licht**: Bietet das Handy eine Taschenlampe an, erscheint ein Knopf «Licht an/aus» – hilfreich bei schlechtem Licht.
+- **Licht**: Bietet das Handy eine Taschenlampe an, erscheint der Knopf «Taschenlampe ist aus», eingeschaltet orange mit «Taschenlampe ist an» – hilfreich bei schlechtem Licht.
 - **Erkennung**: bevorzugt die im Browser eingebaute Barcode-Erkennung (Chrome auf Android). Fehlt sie (z. B. Firefox), übernimmt die Bibliothek zxing-wasm. Deren Erkennungsdatei (ca. 950 KB) wird **mit der App ausgeliefert** und offline vorgespeichert; es gehen keine Anfragen an fremde Server.
 - **Fehlerfälle**: verständliche Meldungen, wenn der Kamerazugriff verweigert wurde, keine Kamera vorhanden ist, die Kamera belegt ist oder der Browser keinen Kamerazugriff kennt. Die ISBN lässt sich dann unter «Bücher» eintippen.
 - **Datenschutz**: Das Kamerabild wird nur auf dem Gerät ausgewertet und nirgends gespeichert oder übertragen.
@@ -473,7 +473,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 774 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 775 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|

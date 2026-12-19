@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [1.2.1] – 2026-12-19 · Taschenlampe beim Scannen
+
+### Behoben
+- Der Knopf für die Taschenlampe war im dunklen Modus nicht lesbar. Er hat jetzt ein Icon und zeigt mit Text und Farbe, ob das Licht an ist
+
 ## [1.2.0] – 2026-12-19 · Sortieren & Filtern
 
 ### Neu

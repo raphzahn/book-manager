@@ -49,3 +49,9 @@ export const ScanIcon = () => (
     <path d="M7 8v8M10 8v8M13 8v8M17 8v8" />
   </svg>
 );
+
+export const TorchIcon = () => (
+  <svg {...base}>
+    <path d="M7 3h10v4l-2.5 3.5V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-9.5L7 7zM7 7h10M12 13v2" />
+  </svg>
+);
