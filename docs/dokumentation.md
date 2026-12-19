@@ -69,6 +69,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Fehler erscheinen direkt am Feld, der Cursor springt ins erste fehlerhafte Feld.
 - **ISBN scannen**: Knopf neben der ISBN öffnet die Kamera; die erkannte ISBN wird eingetragen und sofort nachgeschlagen (offline nur eingetragen).
 - **Nachschlagen**: Knopf neben der ISBN, füllt leere Felder aus der Deutschen Nationalbibliothek und Open Library und schlägt Serien vor (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Kommt die ISBN aus der Flohmarkt-Suche, wird automatisch nachgeschlagen.
+- **Online nach Titel und Autor suchen**: Knopf unter dem Autor-Feld, sucht mit dem eingetippten Titel und/oder Autor bei der DNB und Open Library und zeigt eine Trefferliste. Ein Tipp auf einen Treffer übernimmt ihn (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Hilft bei Büchern, deren ISBN nirgends erfasst ist (z. B. viele E-Books von Indie-Autoren).
 - **Duplikat-Warnung**: Ist die ISBN schon erfasst, erscheint ein Hinweis mit Link zum vorhandenen Buch. Speichern bleibt möglich (z. B. Zweitexemplar). Beim Bearbeiten wird das Buch selbst nicht als Duplikat gemeldet.
 
 ### Detailansicht
@@ -191,6 +192,7 @@ src/
     backup.ts           Backup-Format: erstellen, prüfen, lesen
   lookup/
     lookup.ts           lookupIsbn: beide Quellen abfragen und zusammenführen
+    search.ts           searchBooks: nach Titel und Autor suchen (DNB und Open Library)
     dnb.ts              DNB-Abfrage, Auswertung der MARC-Datensätze
     openLibrary.ts      Open-Library-Abfrage
     marc.ts             Leser für MARC21-XML
@@ -312,6 +314,21 @@ Umgesetzt in [`src/lookup/`](../src/lookup/). Beim Klick auf **Nachschlagen** fr
 | Serverfehler | «Die Buchdatenbanken sind gerade nicht erreichbar …» |
 
 Fällt nur eine Quelle aus, werden die Daten der anderen verwendet.
+
+### Suche nach Titel und Autor
+
+Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Beide Quellen werden gleichzeitig gefragt, je höchstens 10 Treffer:
+
+| Quelle | Abfrage | Liefert |
+|---|---|---|
+| DNB | wortweise, z. B. `tit=Kinder and tit=Nebels and per=Sanderson` (ganze Wörter, Gross-/Kleinschreibung egal) | jede Ausgabe einzeln (Hardcover, Taschenbuch, E-Book, Hörbuch …) mit ISBN, Format und Serien – stark bei deutschen Büchern |
+| Open Library | `search.json?title=…&author=…` | ein Eintrag pro Werk mit Autor, Jahr der Erstausgabe, Verlag und einer ISBN – findet auch englische Indie-Bücher (z. B. «Curse Breaker») |
+
+- Die DNB-Treffer stehen zuerst. Kommt eine ISBN in beiden Quellen vor, erscheint sie nur einmal.
+- **Was übernommen wird**: Titel und Autor werden ersetzt (sie waren nur Suchbegriffe). Jahr, Format, Verlag und ISBN kommen nur in **leere** Felder – eine schon eingetragene ISBN (z. B. die eines E-Books, das keine Quelle kennt) bleibt also stehen. Serienvorschläge wie beim Nachschlagen.
+- Findet das Nachschlagen eine ISBN nicht, weist die Meldung auf die Suche nach Titel und Autor hin.
+- Fehlerfälle wie beim Nachschlagen; bei keinem Treffer: «Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen …».
+- Nicht gefunden wird bisher z. B. «The Wandering Inn» (nur als E-Book und Hörbuch erschienen, in beiden Quellen nicht oder ohne Angaben erfasst).
 
 ---
 
@@ -438,7 +455,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 703 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 741 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -468,6 +485,8 @@ Hinweise:
 | `src/lookup/dnb.test.ts` | DNB-Auswertung mit echten Datensätzen: Serien, Verlagsreihen, E-Book, Hörbuch, Umlaute |
 | `src/lookup/openLibrary.test.ts` | Open-Library-Auswertung mit echten Antworten, Formate |
 | `src/lookup/seriesSuggestions.test.ts` | Bereinigung und Verlagsreihen-Filter |
+| `src/lookup/search.test.ts` | Suche nach Titel/Autor mit echten Antworten (DNB «Kinder des Nebels», Open Library «Curse Breaker»), Adressen, doppelte ISBNs, Fehler |
+| `src/pages/titleSearch.pages.test.tsx` | Suche im Formular: Treffer übernehmen und speichern, eigene ISBN bleibt, Meldungen, Schliessen |
 | `src/lookup/lookup.test.ts` | Zusammenführen der Quellen, offline, Zeitüberschreitung, Fehler |
 | `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |
 | `src/components/ConfirmDialog.test.tsx` | Bestätigungs-Popup: Fokus, Esc, Tippen daneben, Tab bleibt im Popup |
@@ -488,7 +507,7 @@ Hinweise:
 Aufbau:
 - Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node.
 - IndexedDB wird mit fake-indexeddb nachgebildet; `resetDb()` leert die Datenbank vor jedem Test.
-- Das Nachschlagen wird mit **echten, gespeicherten Antworten** von DNB und Open Library getestet (`src/lookup/fixtures/`); im Test geht keine Anfrage ins Internet.
+- Das Nachschlagen und die Suche werden mit **echten, gespeicherten Antworten** von DNB und Open Library getestet (`src/lookup/fixtures/`); im Test geht keine Anfrage ins Internet.
 - `renderApp('/pfad')` rendert die ganze App mit einem Test-Router auf einer bestimmten Seite.
 - Der Reporter `verbose` listet jeden Test einzeln auf.
 

@@ -7,7 +7,8 @@ import { formatVolume, parseVolumeNumber } from '../domain/seriesStatus';
 import { findBooksByIsbn } from '../db/books';
 import type { EditionSource } from '../db/types';
 import { lookupIsbn, type LookupResult } from '../lookup/lookup';
-import type { SeriesSuggestion } from '../lookup/types';
+import { hasSearchTerms, searchBooks, type SearchHit, type SearchResult } from '../lookup/search';
+import type { BookData, SeriesSuggestion } from '../lookup/types';
 import { useOnline } from '../lib/useOnline';
 import { buttonClass, inputClass } from './ui';
 import { BarcodeScanner } from './BarcodeScanner';
@@ -34,6 +35,7 @@ interface BookFormProps {
 }
 
 type LookupState = { state: 'idle' } | { state: 'loading' } | { state: 'done'; result: LookupResult; filled: string[] };
+type TitleSearchState = { state: 'idle' } | { state: 'loading' } | { state: 'done'; result: SearchResult };
 
 /** Quellennamen im Dativ («gefunden bei der …») */
 const SOURCE_NAMES: Record<EditionSource, string> = {
@@ -65,6 +67,7 @@ export function BookForm({
   const [errors, setErrors] = useState<BookFormErrors>({});
   const [saving, setSaving] = useState(false);
   const [lookup, setLookup] = useState<LookupState>({ state: 'idle' });
+  const [titleSearch, setTitleSearch] = useState<TitleSearchState>({ state: 'idle' });
   const [source, setSource] = useState<EditionSource>('manual');
   const [suggestions, setSuggestions] = useState<{ series: SeriesSuggestion; selected: boolean }[]>([]);
   const [scannerOpen, setScannerOpen] = useState(false);
@@ -78,34 +81,54 @@ export function BookForm({
   const isbn = normalizeIsbn(values.isbn);
   const duplicates = useLiveQuery(() => (isbn ? findBooksByIsbn(isbn, bookId) : []), [isbn, bookId]);
 
+  /**
+   * Übernimmt gefundene Buchdaten ins Formular. Leere Felder werden gefüllt, bereits Getipptes bleibt stehen –
+   * ausser den Feldern in «overwrite» (bei der Titelsuche: Titel und Autor, die nur Suchbegriffe waren).
+   * Gibt die Namen der geänderten Felder zurück.
+   */
+  const applyData = (data: BookData & { isbn13?: string | null }, overwrite: ('title' | 'authors')[] = []): string[] => {
+    const filled: string[] = [];
+    const current = valuesRef.current;
+    const changes: Partial<BookFormValues> = {};
+    const fill = (key: 'title' | 'authors' | 'year' | 'publisher' | 'format' | 'isbn', value: string, label: string) => {
+      const replace = (overwrite as string[]).includes(key) && value !== current[key];
+      if (value && (replace || !current[key].trim())) {
+        changes[key] = value;
+        filled.push(label);
+      }
+    };
+    fill('title', data.title, 'Titel');
+    fill('authors', data.authors.join(', '), 'Autor(en)');
+    fill('year', data.year === null ? '' : String(data.year), 'Jahr');
+    fill('format', data.format, 'Format');
+    fill('publisher', data.publisher, 'Verlag');
+    fill('isbn', data.isbn13 ?? '', 'ISBN');
+    // Nur die gefüllten Felder ändern; alles andere (z. B. eine gerade gescannte ISBN) bleibt unberührt
+    setValues((v) => ({ ...v, ...changes }));
+    setErrors((e) => Object.fromEntries(Object.entries(e).filter(([key]) => !(key in changes))));
+    setSource(data.source);
+    setSuggestions(data.series.map((series) => ({ series, selected: true })));
+    return filled;
+  };
+
   /** Schlägt die ISBN nach und füllt nur leere Felder; bereits Getipptes bleibt stehen */
   const runLookup = async (isbn13: string) => {
     setLookup({ state: 'loading' });
     const result = await lookupIsbn(isbn13);
-    const filled: string[] = [];
-    if (result.status === 'found') {
-      const { data } = result;
-      const current = valuesRef.current;
-      const changes: Partial<BookFormValues> = {};
-      const fill = (key: 'title' | 'authors' | 'year' | 'publisher' | 'format', value: string, label: string) => {
-        if (!current[key].trim() && value) {
-          changes[key] = value;
-          filled.push(label);
-        }
-      };
-      fill('title', data.title, 'Titel');
-      fill('authors', data.authors.join(', '), 'Autor(en)');
-      fill('year', data.year === null ? '' : String(data.year), 'Jahr');
-      fill('format', data.format, 'Format');
-      fill('publisher', data.publisher, 'Verlag');
-      // Nur die gefüllten Felder ändern; alles andere (z. B. eine gerade gescannte ISBN) bleibt unberührt
-      setValues((v) => ({ ...v, ...changes }));
-      if (filled.includes('Titel')) setErrors(({ title: _, ...rest }) => rest);
-      if (filled.includes('Jahr')) setErrors(({ year: _, ...rest }) => rest);
-      setSource(result.sources[0]!);
-      setSuggestions(data.series.map((series) => ({ series, selected: true })));
-    }
+    const filled = result.status === 'found' ? applyData({ ...result.data, source: result.sources[0]! }) : [];
     setLookup({ state: 'done', result, filled });
+  };
+
+  const runTitleSearch = async () => {
+    setTitleSearch({ state: 'loading' });
+    const result = await searchBooks({ title: valuesRef.current.title, author: valuesRef.current.authors });
+    setTitleSearch({ state: 'done', result });
+  };
+
+  const chooseHit = (hit: SearchHit) => {
+    const filled = applyData(hit, ['title', 'authors']);
+    setTitleSearch({ state: 'idle' });
+    setLookup({ state: 'done', result: { status: 'found', data: hit, sources: [hit.source] }, filled });
   };
 
   useEffect(() => {
@@ -172,6 +195,21 @@ export function BookForm({
           autoComplete="off"
         />
       </Field>
+
+      {enableLookup && (
+        <button
+          type="button"
+          onClick={runTitleSearch}
+          disabled={!online || titleSearch.state === 'loading' || !hasSearchTerms({ title: values.title, author: values.authors })}
+          className={`${buttonClass.secondary} -mt-1 w-full`}
+        >
+          {titleSearch.state === 'loading' ? 'Suche …' : 'Online nach Titel und Autor suchen'}
+        </button>
+      )}
+
+      {enableLookup && titleSearch.state === 'done' && (
+        <TitleSearchResults result={titleSearch.result} onChoose={chooseHit} onClose={() => setTitleSearch({ state: 'idle' })} />
+      )}
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Jahr" htmlFor={`${id}-year`} error={errors.year} errorId={errorId('year')}>
@@ -351,12 +389,59 @@ function LookupMessage({ lookup }: { lookup: Exclude<LookupState, { state: 'idle
         </p>
       );
     case 'not-found':
-      return <p>Zu dieser ISBN wurde nichts gefunden. Bitte die Angaben von Hand eintragen.</p>;
+      return (
+        <p>
+          Zu dieser ISBN wurde nichts gefunden. Tipp: Titel oder Autor eintragen und «Online nach Titel und Autor suchen» tippen –
+          oder die Angaben von Hand eintragen.
+        </p>
+      );
     case 'offline':
       return <p>Keine Internetverbindung. Bitte die Angaben von Hand eintragen.</p>;
     case 'error':
       return <p>{result.message} Bitte später erneut versuchen oder von Hand eintragen.</p>;
   }
+}
+
+const SOURCE_SHORT: Record<SearchHit['source'], string> = { dnb: 'DNB', openlibrary: 'Open Library' };
+
+/** Kurzbeschreibung eines Treffers: Autor · Jahr · Format · Verlag */
+const hitDetails = (hit: SearchHit) =>
+  [hit.authors.join(', '), hit.year, hit.format, hit.publisher].filter(Boolean).join(' · ');
+
+function TitleSearchResults({ result, onChoose, onClose }: { result: SearchResult; onChoose: (hit: SearchHit) => void; onClose: () => void }) {
+  return (
+    <section aria-label="Suchergebnisse" className="rounded-xl border border-stone-200 bg-white p-3 text-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="font-semibold">
+          {result.status === 'found' ? `${result.hits.length} Treffer – tippe auf das passende Buch` : 'Suchergebnis'}
+        </p>
+        <button type="button" onClick={onClose} className="font-semibold underline">
+          Schliessen
+        </button>
+      </div>
+      {result.status === 'found' ? (
+        <ul className="divide-y divide-stone-200 dark:divide-stone-800">
+          {result.hits.map((hit, index) => (
+            <li key={`${hit.source}-${hit.isbn13 ?? index}-${index}`}>
+              <button type="button" onClick={() => onChoose(hit)} className="w-full py-2 text-left">
+                <span className="block font-medium">{hit.title}</span>
+                <span className="block text-stone-500 dark:text-stone-400">{hitDetails(hit) || 'keine weiteren Angaben'}</span>
+                <span className="block text-xs text-stone-400">
+                  {hit.isbn13 ? `ISBN ${hit.isbn13}` : 'ohne ISBN'} · {SOURCE_SHORT[hit.source]}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          {result.status === 'not-found' && 'Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen – oder die Angaben von Hand eintragen.'}
+          {result.status === 'offline' && 'Keine Internetverbindung.'}
+          {result.status === 'error' && `${result.message} Bitte später erneut versuchen.`}
+        </p>
+      )}
+    </section>
+  );
 }
 
 function Field({

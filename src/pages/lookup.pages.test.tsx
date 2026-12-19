@@ -209,7 +209,7 @@ describe('ISBN nachschlagen beim Erfassen', () => {
   });
 
   it.each([
-    ['nichts gefunden', () => stubFetch(fixture('dnb-notfound.xml'), '{}'), 'Zu dieser ISBN wurde nichts gefunden. Bitte die Angaben von Hand eintragen.'],
+    ['nichts gefunden', () => stubFetch(fixture('dnb-notfound.xml'), '{}'), 'Zu dieser ISBN wurde nichts gefunden. Tipp: Titel oder Autor eintragen und «Online nach Titel und Autor suchen» tippen'],
     ['keine Verbindung', () => stubFetch(new TypeError('Failed to fetch'), new TypeError('Failed to fetch')), 'Keine Internetverbindung. Bitte die Angaben von Hand eintragen.'],
     ['Serverfehler', () => stubFetch(500, 500), 'Die Buchdatenbanken sind gerade nicht erreichbar. Bitte später erneut versuchen oder von Hand eintragen.'],
   ])('meldet verständlich: %s', async (_, setup, message) => {

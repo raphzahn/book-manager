@@ -5,11 +5,7 @@ import { lookupDnb } from './dnb';
 import { lookupOpenLibrary } from './openLibrary';
 import type { BookData, LookupSource } from './types';
 
-export type LookupResult =
-  | { status: 'found'; data: BookData; sources: LookupSource[] }
-  | { status: 'not-found' }
-  | { status: 'offline' }
-  | { status: 'error'; message: string };
+export type LookupResult = { status: 'found'; data: BookData; sources: LookupSource[] } | FailureResult;
 
 export interface IsbnLookupOptions {
   fetch?: typeof fetch;
@@ -48,6 +44,17 @@ export function mergeBookData(primary: BookData | null, secondary: BookData | nu
 const isNetworkError = (reason: unknown) => reason instanceof TypeError;
 const isTimeout = (reason: unknown) => reason instanceof DOMException && reason.name === 'AbortError';
 
+export type FailureResult = { status: 'not-found' } | { status: 'offline' } | { status: 'error'; message: string };
+
+/** Ergebnis, wenn keine Quelle etwas geliefert hat: nichts gefunden, offline oder Fehler */
+export function failureResult(results: PromiseSettledResult<unknown>[]): FailureResult {
+  const failures = results.filter((r): r is PromiseRejectedResult => r.status === 'rejected').map((r) => r.reason);
+  if (failures.length === 0) return { status: 'not-found' };
+  if (failures.every(isNetworkError)) return { status: 'offline' };
+  if (failures.some(isTimeout)) return { status: 'error', message: 'Zeitüberschreitung – die Buchdatenbanken antworten nicht.' };
+  return { status: 'error', message: 'Die Buchdatenbanken sind gerade nicht erreichbar.' };
+}
+
 /** Schlägt eine (normalisierte) ISBN-13 nach */
 export async function lookupIsbn(isbn13: string, options: IsbnLookupOptions = {}): Promise<LookupResult> {
   const online = options.online ?? navigator.onLine;
@@ -65,11 +72,7 @@ export async function lookupIsbn(isbn13: string, options: IsbnLookupOptions = {}
     );
     if (merged) return { status: 'found', ...merged };
 
-    const failures = [dnb, ol].filter((r): r is PromiseRejectedResult => r.status === 'rejected').map((r) => r.reason);
-    if (failures.length === 0) return { status: 'not-found' };
-    if (failures.every(isNetworkError)) return { status: 'offline' };
-    if (failures.some(isTimeout)) return { status: 'error', message: 'Zeitüberschreitung – die Buchdatenbanken antworten nicht.' };
-    return { status: 'error', message: 'Die Buchdatenbanken sind gerade nicht erreichbar.' };
+    return failureResult([dnb, ol]);
   } finally {
     clearTimeout(timer);
   }
