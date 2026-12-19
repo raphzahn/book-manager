@@ -174,8 +174,8 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 |---|---|
 | 1.1.0 | Beta-Kanal |
 | 1.2.0 | Sortieren & Filtern |
-| 1.3.0 | Mehrere Ausgaben pro Buch |
-| 1.4.0 | Statistik |
+| 1.3.0 | Bessere Suche (geändert am 19.12.2026) |
+| 1.4.0 | Lesestatus & Statistik (geändert am 19.12.2026) |
 | 2.0.0 | Lieblingsautoren & Neuerscheinungen |
 
 **Beta-Kanal**
@@ -187,6 +187,12 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 **Lieblingsautoren & Neuerscheinungen**
 - Neuerscheinungen werden **beim Öffnen der App** geprüft (höchstens einmal pro Tag, nur online) und als Hinweis mit Zähler angezeigt. Keine Push-Benachrichtigungen: Die bräuchten einen eigenen Server und laufende Kosten.
 - ? Vorher zu prüfen (kleiner Spike wie in Etappe 0): Wie zuverlässig findet die DNB Neuerscheinungen nach Autor (Namensvarianten, Neuauflagen, Hörbücher)?
+
+**Änderung vom 19.12.2026**
+- «Mehrere Ausgaben pro Buch» ist vorerst gestrichen und wieder eine Idee für später.
+- **1.3.0 Bessere Suche**: Findet die ISBN nichts, lässt sich online nach Titel und Autor suchen und eine Ausgabe aus einer Trefferliste übernehmen. Dazu kommen weitere Quellen für Indie-Bücher, zuerst Google Books (vorher ein Test mit eigenen Indie-Büchern; braucht einen API-Schlüssel). Grund: Englische Indie-Bücher (z. B. «Curse Breaker», «The Wandering Inn») kennt die DNB nicht, Open Library nur lückenhaft.
+- **1.4.0 Lesestatus & Statistik**: Lesestatus pro Buch (ungelesen, am Lesen, gelesen) und ein Genre aus einer festen Liste mit eigenen Ergänzungen (die DNB liefert nur grobe Sachgruppen). Hauptgrafik: ein Kästchen pro vorhandenem Buch, Farbe nach Genre, gelesen ausgefüllt, ungelesen umrandet («am Lesen» zählt als ungelesen); Ansichten «Alle», «Nach Serie», «Nach Genre». Dazu Kennzahlen, Lesestatus-Ring und Auswertungen nach Genre und Autor. Fehlende Bände erscheinen nicht in den Kästchen, sondern wie bisher in der Serienansicht.
+- Die Reihenfolge stellt die Suche vor die Statistik, weil sie ein bestehendes Problem löst und 2.0.0 dieselben Quellen für die Autorensuche nutzt.
 
 ## 10. Noch offen
 
