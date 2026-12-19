@@ -8,7 +8,7 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 1.2.0** · Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
+**Version 1.2.1** · Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
 
 Neu gibt es eine **[Beta-Version](https://raphzahn.github.io/book-manager/beta/)**, in der neue Funktionen zuerst erscheinen. Sie hat eigene Daten, übernimmt auf Wunsch eine Kopie deiner Sammlung und lässt sich in den Einstellungen ein- und ausschalten. Die Bücherliste lässt sich nach Titel, Autor, Jahr oder Erfassung sortieren und nach vorhandenen und gesuchten Büchern filtern. Als Nächstes kommt eine bessere Suche: online nach Titel und Autor, mit weiteren Quellen für Indie-Bücher.
 

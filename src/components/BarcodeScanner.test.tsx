@@ -204,7 +204,7 @@ describe('BarcodeScanner', () => {
     frames = [ean('9783492704793')];
     const { onDetected } = renderScanner();
     await waitFor(() => expect(onDetected).toHaveBeenCalled());
-    expect(screen.queryByRole('button', { name: /Licht/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Taschenlampe' })).not.toBeInTheDocument();
   });
 
   it('meldet keinen Fehler mehr, wenn die Kamera erst nach dem Schliessen ablehnt', async () => {
@@ -274,26 +274,42 @@ describe('BarcodeScanner', () => {
   it('schaltet das Licht ein und aus, wenn das Handy es anbietet', async () => {
     const { applyConstraints } = fakeCamera({ torch: true });
     const { user } = renderScanner();
-    const button = await screen.findByRole('button', { name: 'Licht an' });
+    const button = await screen.findByRole('button', { name: 'Taschenlampe' });
     expect(button).toHaveAttribute('aria-pressed', 'false');
+    expect(button).toHaveTextContent('Taschenlampe ist aus');
     await user.click(button);
     expect(applyConstraints).toHaveBeenLastCalledWith({ advanced: [{ torch: true }] });
-    expect(screen.getByRole('button', { name: 'Licht aus' })).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByRole('button', { name: 'Licht aus' }));
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(button).toHaveTextContent('Taschenlampe ist an');
+    await user.click(button);
     expect(applyConstraints).toHaveBeenLastCalledWith({ advanced: [{ torch: false }] });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('zeigt die Taschenlampe mit Icon und im dunklen Modus lesbar, eingeschaltet farbig hervorgehoben', async () => {
+    fakeCamera({ torch: true });
+    const { user } = renderScanner();
+    const button = await screen.findByRole('button', { name: 'Taschenlampe' });
+    expect(button.querySelector('svg')).toBeInTheDocument();
+    // Früher: dunkle Schrift auf dunklem Grund (dark:bg-stone-900 mit text-stone-900)
+    expect(button).toHaveClass('text-white', 'bg-white/15');
+    expect(button.className).not.toContain('dark:');
+    await user.click(button);
+    expect(button).toHaveClass('bg-accent', 'text-stone-950');
+    expect(button).not.toHaveClass('text-white');
   });
 
   it('blendet den Licht-Knopf aus, wenn das Einschalten scheitert', async () => {
     fakeCamera({ torch: true, applyFails: true });
     const { user } = renderScanner();
-    await user.click(await screen.findByRole('button', { name: 'Licht an' }));
-    expect(screen.queryByRole('button', { name: /Licht/ })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Taschenlampe' }));
+    expect(screen.queryByRole('button', { name: 'Taschenlampe' })).not.toBeInTheDocument();
   });
 
   it('zeigt keinen Licht-Knopf ohne Lampe', async () => {
     fakeCamera();
     renderScanner();
     await screen.findByText(/in den Rahmen halten/);
-    expect(screen.queryByRole('button', { name: /Licht/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Taschenlampe' })).not.toBeInTheDocument();
   });
 });
