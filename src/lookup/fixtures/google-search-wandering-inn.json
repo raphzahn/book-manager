@@ -1,0 +1,771 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 14,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "FIjLEQAAQBAJ",
+      "etag": "xxI1Lw3Oxnw",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/FIjLEQAAQBAJ",
+      "volumeInfo": {
+        "title": "The Wandering Inn",
+        "subtitle": "Book One, Part One of The Wandering Inn Series",
+        "authors": [
+          "pirateaba"
+        ],
+        "publisher": "HarperCollins",
+        "publishedDate": "2026-04-07",
+        "description": "“Pirateaba is an amazing world builder, and as a writer, I am in awe of their story constructing skills….The Wandering Inn is a favorite... You won't find anything else like it.” – Matt Dinniman, New York Times Bestselling Author of Dungeon Crawler Carl Enter the Innverse: the massive epic fantasy world created by pirateaba that has become a LitRPG sensation, now for the first time in a physical edition! “No killing Goblins.” So reads the sign outside of The Wandering Inn, a small building run by a young woman named Erin Solstice. She serves pasta with sausage, blue fruit juice, and dead acid flies on request. And she comes from another world. Ours. It’s a bad day when Erin finds herself transported to a fantastical world and nearly gets eaten by a Dragon. She doesn’t belong in a place where monster attacks are a fact of life, and where Humans are one species among many. But she must adapt to her new life. Or die. In a dangerous world where magic is real and people can level up and gain classes, Erin Solstice must battle somewhat evil Goblins, deadly Rock Crabs, and hungry [Necromancers]. She is no warrior, no mage. Erin Solstice runs an inn. She’s an [Innkeeper]. Thus starts the first volume of The Wandering Inn, an epic fantasy series filled with heart and fear, magic, dragons, and monsters, adventurers and chess players…and humans pulled from the real world into a wondrous and deadly land where the game is to survive and these new pieces could decide who’s the winner.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780063516359"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "0063516357"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 786,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.1.1.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=FIjLEQAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=FIjLEQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=FIjLEQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=1&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=FIjLEQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/The_Wandering_Inn.html?hl=&id=FIjLEQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=FIjLEQAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Thus starts the first volume of The Wandering Inn, an epic fantasy series filled with heart and fear, magic, dragons, and monsters, adventurers and chess players...and humans pulled from the real world into a wondrous and deadly land where ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "b7G7EQAAQBAJ",
+      "etag": "gjUhEypXmWM",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/b7G7EQAAQBAJ",
+      "volumeInfo": {
+        "title": "The Wandering Inn (The Wandering Inn Series, Book 1)",
+        "authors": [
+          "pirateaba"
+        ],
+        "publisher": "HarperCollins UK",
+        "publishedDate": "2026-04-07",
+        "description": "Book One, Part One in the beloved epic fantasy world and LitRPG sensation created by pirateaba 'You won't find anything like it. The Wandering Inn is a favourite' Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780008836245"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "0008836248"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 786,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.2.2.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=b7G7EQAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=b7G7EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=b7G7EQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=2&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=b7G7EQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/The_Wandering_Inn_The_Wandering_Inn_Seri.html?hl=&id=b7G7EQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=b7G7EQAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Book One, Part One in the beloved epic fantasy world and LitRPG sensation created by pirateaba &#39;You won&#39;t find anything like it. The Wandering Inn is a favourite&#39; Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl"
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "z3ru0QEACAAJ",
+      "etag": "BI8wsnXGkbc",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/z3ru0QEACAAJ",
+      "volumeInfo": {
+        "title": "The Wandering Inn",
+        "authors": [
+          "pirateaba",
+          "Pirateaba"
+        ],
+        "publisher": "Voyager",
+        "publishedDate": "2026-09-24",
+        "description": "Book One, Part One in the beloved epic fantasy world and LitRPG sensation created by pirateaba 'You won't find anything like it. The Wandering Inn is a favourite' Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl 'No killing Goblins.' So reads the sign outside of The Wandering Inn, a small building run by a young woman named Erin Solstice. She serves pasta with sausage, blue fruit juice, and dead acid flies on request. And she comes from another world. Ours. It's a bad day when Erin finds herself transported to a fantastical world and nearly gets eaten by a Dragon. She doesn't belong in a place where monster attacks are a fact of life, and where Humans are one species among many. But she must adapt to her new life. Or die. In a dangerous world where magic is real and people can level up and gain classes, Erin Solstice must battle somewhat evil Goblins, deadly Rock Crabs, and hungry [Necromancers]. She is no warrior, no mage. Erin Solstice runs an inn. She's an [Innkeeper]. Thus starts the first volume of The Wandering Inn, an epic fantasy series filled with heart and fear, magic, dragons, and monsters, adventurers and chess players...and humans pulled from the real world into a wondrous and deadly land where the game is to survive and these new pieces could decide who's the winner.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "000883623X"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9780008836238"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=z3ru0QEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=z3ru0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=z3ru0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=3&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=z3ru0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/The_Wandering_Inn.html?hl=&id=z3ru0QEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=z3ru0QEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Thus starts the first volume of The Wandering Inn, an epic fantasy series filled with heart and fear, magic, dragons, and monsters, adventurers and chess players...and humans pulled from the real world into a wondrous and deadly land where ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "hAkVEgAAQBAJ",
+      "etag": "K1g2ueKnuHM",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/hAkVEgAAQBAJ",
+      "volumeInfo": {
+        "title": "The Wandering Inn 1",
+        "subtitle": "Waystation Nine: A Science Fiction LitRPG Adventure of Survival, Progression, and Interstellar Mystery",
+        "authors": [
+          "Nova Reed"
+        ],
+        "publisher": "Nova Reed",
+        "publishedDate": "2026-10-02",
+        "description": "Mara Venn wakes alone aboard a dead orbital station with no idea how she left Earth. Forced into an unexpected Innkeeper class, she discovers that every guest she shelters makes the station stronger. But as refugees, soldiers, aliens, and ancient machines arrive, Mara learns that Waystation Nine is more than a place of safety. It is part of a forgotten network powerful enough to reshape civilization, and something in the darkness between stars has begun to notice her.",
+        "readingModes": {
+          "text": false,
+          "image": true
+        },
+        "pageCount": 46,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=hAkVEgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=hAkVEgAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=hAkVEgAAQBAJ&printsec=frontcover&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=4&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=hAkVEgAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=hAkVEgAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 1.7,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 1.7,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=hAkVEgAAQBAJ&rdid=book-hAkVEgAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 1700000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 1700000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/The_Wandering_Inn_1-sample-pdf.acsm?id=hAkVEgAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=hAkVEgAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Mara Venn wakes alone aboard a dead orbital station with no idea how she left Earth."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "Mw4VEgAAQBAJ",
+      "etag": "2fIYsXq2rUc",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/Mw4VEgAAQBAJ",
+      "volumeInfo": {
+        "title": "The Wandering Inn 2",
+        "subtitle": "The Zero Anchor: A Science Fiction LitRPG Adventure of Earth, First Contact, and Galactic Power",
+        "authors": [
+          "Nova Reed"
+        ],
+        "publisher": "Nova Reed",
+        "publishedDate": "2026-10-02",
+        "description": "A doorway to Earth has opened, and Mara finally has a chance to reconnect with the life she lost. But Earth has been hidden from the galaxy for a reason. As governments, corporations, rival Hosts, and secret factions race to control the Zero Anchor, Mara must decide how much truth humanity is ready to face. One wrong choice could expose Earth to powers it never knew existed.",
+        "readingModes": {
+          "text": false,
+          "image": true
+        },
+        "pageCount": 46,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=Mw4VEgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=Mw4VEgAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=Mw4VEgAAQBAJ&printsec=frontcover&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=5&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=Mw4VEgAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=Mw4VEgAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 1.7,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 1.7,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=Mw4VEgAAQBAJ&rdid=book-Mw4VEgAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 1700000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 1700000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/The_Wandering_Inn_2-sample-pdf.acsm?id=Mw4VEgAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=Mw4VEgAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "A doorway to Earth has opened, and Mara finally has a chance to reconnect with the life she lost."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "lLG7EQAAQBAJ",
+      "etag": "xYabGxbk7I8",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/lLG7EQAAQBAJ",
+      "volumeInfo": {
+        "title": "Fae and Fare (The Wandering Inn Series, Book 3)",
+        "authors": [
+          "pirateaba"
+        ],
+        "publisher": "HarperCollins UK",
+        "publishedDate": "2026-04-07",
+        "description": "Book Two, Part One in the beloved epic fantasy world and LitRPG sensation created by pirateaba 'You won't find anything like it. The Wandering Inn is a favourite' Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780008836306"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "0008836302"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 1003,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.6.6.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=lLG7EQAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=lLG7EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=lLG7EQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=6&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=lLG7EQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Fae_and_Fare_The_Wandering_Inn_Series_Bo.html?hl=&id=lLG7EQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=lLG7EQAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Book Two, Part One in the beloved epic fantasy world and LitRPG sensation created by pirateaba &#39;You won&#39;t find anything like it. The Wandering Inn is a favourite&#39; Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl"
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "Anfw0QEACAAJ",
+      "etag": "LsHk6mOtL0o",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/Anfw0QEACAAJ",
+      "volumeInfo": {
+        "title": "Immortal Games",
+        "subtitle": "Book Two, Part Two of the Wandering Inn Series",
+        "authors": [
+          "Pirateaba"
+        ],
+        "publisher": "Harper Voyager",
+        "publishedDate": "2026-11-10",
+        "description": "\"Pirateaba is an amazing world builder, and as a writer, I am in awe of their story constructing skills....The Wandering Inn is a favorite... You won't find anything else like it.\" - Matt Dinniman, New York Times Bestselling Author of Dungeon Crawler Carl A dangerous king stirs far away from the Wandering Inn even as Erin masters more skills, Ryoka starts her path to becoming a Courier, and Rags forms plans for her goblin empire in the second volume of Fae and Fare, Book Two in the Wandering Inn LitRPG epic fantasy series! In theory, Erin and Ryoka know that King Flos returning is bad. The problem is: what are they supposed to do about it? He is a figure of legend, and they've already encountered one of his mostly deadly vassals, Gazi. And while they didn't exactly defeat her, they did send her packing...and minus an eye. So maybe a concert at the Wandering Inn isn't out of the question? But this is the Innverse, so there can never just be singing, dancing, burgers, and chess games. Because under the surface (and, to be clear, on the surface), darkness is growing. This is still a world of monsters, still a world of violence, and still a world of divided kingdoms and races. The Wandering Inn may welcome in everyone from the undead to frosty fae, but the rest of the land can't forget old wars and old wounds...nor will it wait to take action. King Flos rides once more, the Free Antinium continue their secret machinations, and there's a new dungeon outside of Liscor...and what's inside might be even worse than Skinner. Worse, merchants keep stealing Erin's recipes, so how is she supposed to keep the Inn afloat?",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "0063516462"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9780063516465"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=Anfw0QEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=Anfw0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=Anfw0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=7&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=Anfw0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Immortal_Games.html?hl=&id=Anfw0QEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=Anfw0QEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "So maybe a concert at the Wandering Inn isn&#39;t out of the question? But this is the Innverse, so there can never just be singing, dancing, burgers, and chess games."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "ubG7EQAAQBAJ",
+      "etag": "aooYsPOrSVo",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/ubG7EQAAQBAJ",
+      "volumeInfo": {
+        "title": "Immortal Games (The Wandering Inn Series, Book 4)",
+        "authors": [
+          "pirateaba"
+        ],
+        "publisher": "HarperCollins UK",
+        "publishedDate": "2026-04-07",
+        "description": "Book Two, Part Two in the beloved epic fantasy world and LitRPG sensation created by pirateaba 'You won't find anything like it. The Wandering Inn is a favourite' Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9780008836337"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "0008836337"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": false
+        },
+        "pageCount": 982,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.2.2.0.preview.2",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=ubG7EQAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=ubG7EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=ubG7EQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=8&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=ubG7EQAAQBAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Immortal_Games_The_Wandering_Inn_Series.html?hl=&id=ubG7EQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=ubG7EQAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Book Two, Part Two in the beloved epic fantasy world and LitRPG sensation created by pirateaba &#39;You won&#39;t find anything like it. The Wandering Inn is a favourite&#39; Matt Dinniman, Sunday Times bestselling author of Dungeon Crawler Carl"
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "Jd3l0QEACAAJ",
+      "etag": "HQu89ERVbUQ",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/Jd3l0QEACAAJ",
+      "volumeInfo": {
+        "title": "No Killing Goblins",
+        "subtitle": "Book One, Part Two of the Wandering Inn Series",
+        "authors": [
+          "pirateaba"
+        ],
+        "publisher": "Harper Voyager",
+        "publishedDate": "2026-09-22",
+        "description": "In this second volume of The Wandering Inn, Book One of the massive epic fantasy world that has become a LitRPG sensation, new characters take center stage as the Innverse expands beyond Erin Solstice's inn. Even as Erin finds companions out of goblins, necromancers, drakes, and gnolls, Ryoka Griffin wants no part in making friends. She just wants to run. Luckily, there's a guild that allows her to do just that, and Ryoka soon finds herself delivering messages and packages across the city. But she's an oddity to the other runners, and not just because she doesn't wear shoes. No, there's something about her that just doesn't fit in...and it's probably the fact that she's from the real world, and not the fantasy one she's been sucked into. Like Erin, she has found herself pulled into a fantasy realm she doesn't understand. And like Erin, she wants to learn more...but wants to do it her own way. Yet even she is learning she can't do everything alone, and after a dangerous delivery introduces her to the adventuring group The Horns of Hammerad--and other deliveries bring her into the scope of a powerful Lady and a mysterious magic-user--her new world will never be the same. Darkness is growing in the Innverse, with new players and monsters being added to the chessboard, and both Erin and Ryoka are finding out that as amazing magic can be, it's also incredibly deadly.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "0063516403"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9780063516403"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=Jd3l0QEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=Jd3l0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=Jd3l0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=9&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=Jd3l0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/No_Killing_Goblins.html?hl=&id=Jd3l0QEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=Jd3l0QEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "&quot; - Matt Dinniman, New York Times bestselling author of Dungeon Crawler Carl In this second volume of The Wandering Inn, Book One of the massive epic fantasy world that has become a LitRPG sensation, new characters take center stage as the ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "8jfy0QEACAAJ",
+      "etag": "vGOdDpZiLYU",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/8jfy0QEACAAJ",
+      "volumeInfo": {
+        "title": "Fae and Fare",
+        "subtitle": "Book Two, Part One of the Wandering Inn Series",
+        "authors": [
+          "Pirateaba"
+        ],
+        "publisher": "Harper Voyager",
+        "publishedDate": "2026-10-20",
+        "description": "\"Pirateaba is an amazing world builder, and as a writer, I am in awe of their story constructing skills....The Wandering Inn is a favorite... You won't find anything else like it.\" - Matt Dinniman, New York Times Bestselling Author of Dungeon Crawler Carl Return to the Innverse in Fae & Fare, Volume 1, the second novel in the massive epic fantasy world that has become a LitRPG sensation, where cities are rebuilt, more chess is played, friendships are formed, intrigues grow, and the Wandering Inn...moves. The monster known as Skinner has been destroyed, but the battle still lingers for Erin as she deals with the loss of so much, including the adventurers--the Horns of Hammerad--both she and Ryoka have befriended. Yet even with so much death, life must go on, including Ryoka and Erin finding out they have one very important thing in common: They're both from the real world. Even more: they're not the only ones. But as much as they want to find others like them, they both also need to survive. The first thing they need is money, especially after the Wandering Inn, um...accidentally explodes. So Ryoka takes on bigger runners' assignments and Erin...makes hamburgers. They also need to level up (at least, in Erin's case) and get stronger, because winter is here, bringing with it new monsters, annoying snow sprites, and a dark legend reborn. Every day is a new adventure in the Innverse, but no matter what, there's still time for chess.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "006351642X"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9780063516427"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=8jfy0QEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=8jfy0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=8jfy0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&cd=10&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=8jfy0QEACAAJ&dq=intitle:wandering+intitle:inn&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Fae_and_Fare.html?hl=&id=8jfy0QEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=8jfy0QEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "&quot; - Matt Dinniman, New York Times Bestselling Author of Dungeon Crawler Carl Return to the Innverse in Fae &amp; Fare, Volume 1, the second novel in the massive epic fantasy world that has become a LitRPG sensation, where cities are rebuilt, ..."
+      }
+    }
+  ]
+}

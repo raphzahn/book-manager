@@ -377,7 +377,7 @@ export function BookForm({
 }
 
 function LookupMessage({ lookup }: { lookup: Exclude<LookupState, { state: 'idle' }> }) {
-  if (lookup.state === 'loading') return <p>Suche bei der Deutschen Nationalbibliothek und Open Library …</p>;
+  if (lookup.state === 'loading') return <p>Suche in den Buchdatenbanken …</p>;
   const { result, filled } = lookup;
   switch (result.status) {
     case 'found':
@@ -402,7 +402,7 @@ function LookupMessage({ lookup }: { lookup: Exclude<LookupState, { state: 'idle
   }
 }
 
-const SOURCE_SHORT: Record<SearchHit['source'], string> = { dnb: 'DNB', openlibrary: 'Open Library' };
+const SOURCE_SHORT: Record<SearchHit['source'], string> = { dnb: 'DNB', openlibrary: 'Open Library', google: 'Google Books' };
 
 /** Kurzbeschreibung eines Treffers: Autor · Jahr · Format · Verlag */
 const hitDetails = (hit: SearchHit) =>

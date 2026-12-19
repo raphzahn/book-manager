@@ -1,0 +1,79 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 1,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "TrwN0gEACAAJ",
+      "etag": "dkakxjUR3FA",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/TrwN0gEACAAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker",
+        "subtitle": "Darkens",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publishedDate": "2026-05-05",
+        "description": "Jerlo wants to finish his paperwork, not search for a man who should be dead in a prison that's nearly impossible to reach. When a disembodied voice warns him that a demon is after his indentured mage, Jerlo sets off without a second thought. He swore an unbreakable oath to God to protect Sarn, no matter the cost. Even if he hadn't, he'd still go on this quest. No one except God should have access to the power inside the Kid. But one man does, and he's locked in the oubliette for demon summoning. In a country run by a group that wants to destroy all magic, mages and demons shouldn't exist. Neither should the rock monster that's pushing Jerlo deeper into a trap. But this demon plans to do more than exist, and it'll need more than monsters to succeed. Now, Jerlo's in a fight, not just for his life but for his soul. With just an unshakeable faith in the God who sometimes talks to him, will he lose everything in a deadly contest of wills? Get Curse Breaker: Darkens now. Curse Breaker Darkens is an epic fantasy adventure starring a quirky guy who talks to God and the demons who chase him through the dungeons under Mount Eredren. Curse Breaker Darkens is the second book in the Curse Breaker Series, but no prior knowledge is necessary to enjoy this book.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "194914528X"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9781949145281"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=TrwN0gEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=TrwN0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=TrwN0gEACAAJ&dq=isbn:9781949145281&hl=&as_pt=BOOKS&cd=1&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=TrwN0gEACAAJ&dq=isbn:9781949145281&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Curse_Breaker.html?hl=&id=TrwN0gEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=TrwN0gEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Curse Breaker Darkens is the second book in the Curse Breaker Series, but no prior knowledge is necessary to enjoy this book."
+      }
+    }
+  ]
+}

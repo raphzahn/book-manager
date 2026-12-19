@@ -1,0 +1,867 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 24,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "BCXJEAAAQBAJ",
+      "etag": "1AAi+Qf4mx4",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/BCXJEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Books 1-9",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "description": "In a world where magic is forbidden, Sarn spent two decades concealing his abilities from the Seekers of Truth, just to stay alive. But when monsters threaten his underground city and put his son in danger, Sarn must embrace his power, even if it means risking his own life. Thus begins an extraordinary journey of self-discovery, as Sarn sheds his reluctance and embarks on a quest to harness his magical abilities to battle monsters, ancient evil beings, and cursed objects and elude those who want to destroy him just because he’s a mage. As Sarn embraces his destiny, he evolves from a reluctant outcast to a formidable mage. But along the way, he faces a daunting challenge—how can he earn the trust of his own magic, which has grown resentful of him? Without its cooperation, he can’t shield his son. Is his magic truly sentient, or is Sarn merely imagining its whispers? As Sarn races to unlock the truth, he learns why no mages in the past had access to two different types of magic. But his magic also hates his predicament. Bound by oppressive servitude and entangled in unbreakable promises, Sarn must confront the harsh realities he’s long ignored to reclaim his freedom and protect his family. But he may have waited too long. When his secret son vanishes, he teeters on the edge of losing everything. Determined to locate his missing son, Sarn will do whatever it takes—except expose the boy’s existence, which could cost him not only his son but also the chance for a safe place they can finally call home. In this heart-pounding nine-book omnibus, immerse yourself in a thrilling saga that forces Sarn to unleash his hidden powers, battle relentless monsters, and confront the oppressive forces that threaten his family. Will he overcome the odds, unravel the secrets of his own magic, and forge a brighter future? Find out as you join Sarn on an unforgettable adventure of danger, redemption, and the true meaning of family. Curse Breaker Books 1-9 includes nine full-length epic fantasy adventures: Curse Breaker Enchanted, Curse Breaker Darkens, Curse Breaker Faceted, Curse Breaker Falls, Curse Breaker Sundered, Curse Breaker Hidden, Curse Breaker Fallout, Curse Breaker Trapped, and Curse Breaker Revealed.",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 3993,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.2.2.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=BCXJEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=BCXJEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=BCXJEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=1&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=BCXJEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=BCXJEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 27,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 27,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=BCXJEAAAQBAJ&rdid=book-BCXJEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 27000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 27000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Curse_Breaker_Books_1_9-sample-epub.acsm?id=BCXJEAAAQBAJ&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Curse_Breaker_Books_1_9-sample-pdf.acsm?id=BCXJEAAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=BCXJEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Curse Breaker Books 1-9 includes nine full-length epic fantasy adventures: Curse Breaker Enchanted, Curse Breaker Darkens, Curse Breaker Faceted, Curse Breaker Falls, Curse Breaker Sundered, Curse Breaker Hidden, Curse Breaker Fallout, ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "JqvPEQAAQBAJ",
+      "etag": "E4RguzL0k30",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/JqvPEQAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker's Companion Books 1-4",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "publishedDate": "101-01-01",
+        "description": "Multiple Earths. One Fictional Hero. Zero Room for Error. What happens when the characters you love have to save the world you live in? For Ran, being a character in an epic fantasy series is usually a full-time job. But when a dragon tricks him into opening a portal to suburban New York, the job description changes. In Curse Breaker’s Companion Books 1-4, the multiverse is shrinking, reality is shattering, and the only thing standing between existence and the void is one determined boy and his mage father. What’s Inside the Omnibus? Book 1: Dragon Spells A dragon is loose in New York, and she wants to destroy the readers who believe in Ran’s world. If the readers disappear, then Ran’s world dies with them. Ran must leave his cave and his home behind to fight a battle in a world where magic shouldn’t exist. Book 2: Rogue Spells The dragon was defeated, but not before she kicked off a cataclysmic event that will unravel reality itself if it’s not stopped. Accompanied by his cryptic ghost bear and his mage father, Ran must jump through portals to fantastic places to find the one person who can fix the damage before his family ceases to exist—his scribe. Book 3: Storm Spells Ran and his father are stranded on a version of Earth where their scribe isn’t even an author, and a magical storm has targeted them. Meanwhile, two giant orbs pulverize every copy of Earth in the multiverse including the one they are on. Somehow, they must find the original earth and save it before that’s destroyed too. Book 4: Void Spells The multiverse is gone. Ran and his family must make their final stand on a giant magical book floating in a void. They have one shot to stop the orbs before the last Earth is destroyed. If the world where their readers live is destroyed, there will be no one left to remember their story. Why You’ll Love This Collection: The Ultimate Portal Fantasy: Epic fantasy characters navigating the “real” world with humorous results. Expanded Lore: Novelizations of the beloved newsletter adventures, expanded with new scenes, deeper stakes, and even more villains. A Multiverse of Allies: From cryptic ghost bears and digital dragons to warrior angels and powerful mages, these books have it all. Meta-Stakes: A unique look at the bond between a creator, their characters, and the readers who keep them alive. “How can we save a reality that’s already in pieces?” Grab the complete four-book collection and join Ran on a race to write a happy ending for the entire multiverse.",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 1113,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.2.2.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=JqvPEQAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=JqvPEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=JqvPEQAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=2&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=JqvPEQAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=JqvPEQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 17,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 17,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=JqvPEQAAQBAJ&rdid=book-JqvPEQAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 17000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 17000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Curse_Breaker_s_Companion_Books_1_4-sample-epub.acsm?id=JqvPEQAAQBAJ&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Curse_Breaker_s_Companion_Books_1_4-sample-pdf.acsm?id=JqvPEQAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=JqvPEQAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Why You’ll Love This Collection: The Ultimate Portal Fantasy: Epic fantasy characters navigating the “real” world with humorous results."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "oLWEEAAAQBAJ",
+      "etag": "GF6Oe7IHimM",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/oLWEEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Revealed",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "publishedDate": "2022-09-27",
+        "description": "Sarn faces his worst nightmare. His son disappeared, and his best friend’s beaten and left for dead. To top it all off, the man who almost killed him five years ago might have his son. Sarn can’t defeat him alone. Not when his magic will force him to obey that psychopath’s orders. But what choice does he have? Once Indentured, a man can claim nothing as his own, not even his son. With his home gone, there’s nowhere left to hide. The truth is out, and it could destroy Sarn and his family. Curse Breaker Revealed is the third book in the Revelation Arc. All secrets will be revealed. All lies will be exposed. The truth will out, and it will drag everyone into the light. No one will be spared. Who will survive the reckoning? Find out in Curse Breaker Revealed. Curse Breaker Revealed is the sequel to Curse Breaker Trapped.",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 507,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "0.8.9.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=oLWEEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=oLWEEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=oLWEEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=3&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=oLWEEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=oLWEEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 4.3,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 4.3,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=oLWEEAAAQBAJ&rdid=book-oLWEEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 4300000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 4300000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=oLWEEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "With his home gone, there’s nowhere left to hide. The truth is out, and it could destroy Sarn and his family. Curse Breaker Revealed is the third book in the Revelation Arc. All secrets will be revealed. All lies will be exposed."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "F1ZYEAAAQBAJ",
+      "etag": "4Jcg7z0i554",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/F1ZYEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Books 1-3",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "description": "Curse Breaker Books 1-3 features the first three books of the Curse Breaker Series in one action-packed book. Curse Breaker Enchanted Sarn wants to be like everyone else, not a mage with a power he can barely control. But he must hide his magic in a country run by a group that wants to destroy all magic. But that magic comes in handy when he wakes up far from home with only his cloak to protect him from monsters and murderous trees. How will Sarn return home in time and unravel the dark conspiracy that’s destroying it before his son pays the ultimate price? Curse Breaker Darkens When a disembodied voice warns him that a demon is after his mage, Jerlo sets off to find the man who could summon it. He swore an unbreakable oath to protect Sarn, no matter the cost. In a country run by a group that wants to destroy all magic, mages and demons shouldn’t exist. But they do, and Jerlo’s in a fight, not just for his life but for his soul. Even if he risks both, how will he save Sarn without magic? Curse Breaker Faceted Sarn spies on the men responsible for his best friend's death with his young son in tow. And those men are hunting for magic-stealing rocks to fuel a zealot's quest. When their greed leads them into a forbidden cavern, they release an ancient monster, and it's hungry for a certain mage and his son. Who will survive the dark terror lurking under the mountain? Curse Breaker Books 1-3 contains the first three books of the Curse Breaker Series: Curse Breaker Enchanted, Curse Breaker Darkens, and Curse Breaker Faceted. It’s an epic fantasy adventure starring a loving father, his young son, and the people and monsters that dwell in an immersive world of intrigue and adventure. Get Curse Breaker Books 1-3 now! KEYWORDS: epic fantasy, fantasy adventure, sword & sorcery, boxed set, reluctant hero, mage, wizard, sorcerer, magic, enchanted forest, high fantasy, friendship, found family, single parent, journey, demon, ghost, magic lessons, apprentice, secrets, crush, happy for now, action adventure, good vs evil, betrayal, strong women, dragon obsession, rangers, friends to enemies, indentured, enchantress, queens and royalty, nobility, monster fights, demon battle, kidnapped, left for dead, tricked, the monster awakes, hero's journey, rise of the villain, wrong place, wrong time, dark crystal, dark magic, conspiracy, haunted castle, demon summoners, crimes against magic, Young Adult, fantasy, full length novel, Dangerous, prophecy, chosen one, come into powers, YA epic fantasy, YA fantasy, teen fantasy, black humor, anger, dark, twisty, Adult fantasy, adult epic fantasy, omnibus. Readers also enjoyed books by Robert Jordon, Mercedes Lackey, Nicholas Eames, Will Wight, Brandon Sanderson, Andrzej Sapkowski, J.R.R. Tolkien, Robin Hobb, Anne McCaffrey, Terry Brooks, Morgan Rice, Jonathan Moeller, Melissa Caruso, Terry Pratchet, N. K. Jemisin, Kevin J. Anderson, Jenn Lyons, David Gaider, Myke Cole, Brian McClellan, John Marco, Michael A. Stackpole, George R. R. Martin, Brent Weeks, A. K. Larkwood, Michelle Sagara",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 1147,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.16.13.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=F1ZYEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=F1ZYEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=F1ZYEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=4&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=F1ZYEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=F1ZYEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 8.6,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 8.6,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=F1ZYEAAAQBAJ&rdid=book-F1ZYEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 8600000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 8600000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=F1ZYEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Curse Breaker Books 1-3 features the first three books of the Curse Breaker Series in one action-packed book."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "op-aEAAAQBAJ",
+      "etag": "Uxp6b83n8KE",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/op-aEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Books 7-9",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "description": "Magic is forbidden in Sarn’s world — but he must use the power he once kept hidden to find and save his family in a dark and dangerous realm of enchanted forests and intrigue. Get books 7-9 of this captivating epic fantasy adventure now! Curse Breaker Books 7-9 includes the following epic fantasy stories: Curse Breaker Fallout: Sarn won back his magic, but it no longer trusts him and won’t come at his call. Can he fix things with his magic in time to save his twin from the demon possessing her? Curse Breaker Trapped: Old enemies return and Sarn snaps from the strain. Meanwhile, a bored Ran sets out on his own adventure, and everything goes wrong. Can his uncle save him? Because this time, Sarn can’t. Curse Breaker Revealed: Sarn faces his worst nightmare. The man who almost killed him five years ago might have his son. But Sarn can’t defeat him alone since his magic will force him to obey that psychopath’s orders. How can he save his son? Curse Breaker Books 7-9 collects the first three stories in the Revelation Arc into one book. No one will be spared. Who will survive the reckoning when all the lies are exposed?",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 1251,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.4.4.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=op-aEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=op-aEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=op-aEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=5&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=op-aEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=op-aEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 13,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 13,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=op-aEAAAQBAJ&rdid=book-op-aEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 13000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 13000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=op-aEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "But Sarn can’t defeat him alone since his magic will force him to obey that psychopath’s orders. How can he save his son? Curse Breaker Books 7-9 collects the first three stories in the Revelation Arc into one book."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "HqvPEQAAQBAJ",
+      "etag": "RHnlxD2sqH0",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/HqvPEQAAQBAJ",
+      "volumeInfo": {
+        "title": "Tales of the Curse Breaker in NY: Books 1-3",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "publishedDate": "101-01-01",
+        "description": "One Scribe. Three Adventures, and a Fantasy World Worth Saving. Someone is erasing their story, but the characters are fighting back. For Ran and his family, existence isn’t a given. They only exist when their scribe writes their story. In the Tales of the Curse Breaker in NY Books 1-3 omnibus edition, the boundary between the reality and fiction doesn’t just blur; it shatters. From the streets of New York to the underground city in a fantasy world, follow the epic journey of a scribe struggling to write through her grief and the fictional heroes who must leave their world to save her and their world. What’s Inside the Omnibus? Book 1: Catch the Scribe A lonely scribe stops writing after her sister dies, and her fictional world unravels. To fulfill her late sister’s final wish, she must finish the story. But Dysteria wants to stop her from ever writing anything ever again so she can harvest that power for herself. To survive, Ran and his father, Sarn, must escape their fading world to save their scribe. Book 2: Book Battles Ran thought giving his uncle’s journal to his scribe would inspire her to write more about his family and his world. But he underestimated Dysteria, and that might cost him his world and his life when she steals his story. It’s a good thing Ran dragged his family back to NY to check on things because they need to save their story, this time with help from a digital dragon. Book 3: Rogue Characters The ultimate nightmare has happened: his scribe vanished. As his world fades away again, fourteen-year-old Ran must get help from a digital dragon to find her. But his scribe isn’t in NY or even on Earth anymore. Dysteria took her somewhere he can’t go. How will he save the woman who created him before he disappears? Why Readers Love This Series: Meta-Fantasy at its Best: A unique “story-within-a-story” dynamic where characters interact with their author. High Stakes: When a story stops, the people in it cease to exist. Genre-Bending Magic: A seamless blend of traditional fantasy magic, sentient digital dragons, and modern-day technology. Heart & Humor: A poignant exploration of grief and family, balanced with witty banter and improbable heroics. Unique Allies: Features a sentient digital dragon who handles the high-tech battles while the heroes fight on the front lines. “Some heroes are born. Others are written. All of them fight to exist.” Get the complete trilogy in one volume and join the battle to keep the story alive.",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 804,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.2.2.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=HqvPEQAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=HqvPEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=HqvPEQAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=6&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=HqvPEQAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=HqvPEQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 13,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 13,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=HqvPEQAAQBAJ&rdid=book-HqvPEQAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 13000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 13000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Tales_of_the_Curse_Breaker_in_NY_Books_1-sample-epub.acsm?id=HqvPEQAAQBAJ&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Tales_of_the_Curse_Breaker_in_NY_Books_1-sample-pdf.acsm?id=HqvPEQAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=HqvPEQAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "They only exist when their scribe writes their story. In the Tales of the Curse Breaker in NY Books 1-3 omnibus edition, the boundary between the reality and fiction doesn’t just blur; it shatters."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "NFZYEAAAQBAJ",
+      "etag": "xB3PpPwlA90",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/NFZYEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Books 4-6",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "description": "Curse Breaker Books 4-6 is an epic fantasy adventure set in an immersive world of intrigue and adventure, featuring the following books: Curse Breaker Falls Sarn must face down a legendary evil with only a ragtag bunch of reluctant magical constructs at his side. If he fails, Shayari will fall, and the Adversary will add an unstoppable monster to his ranks. But doubts assail Sarn. He might not be the hero their world needs. In a world where magic is powered by belief, such doubts can have lethal consequences. One will rise, and one will fall. Curse Breaker Sundered Two conflicting promises bind Sarn, even though a monster’s chasing him and an evil entity wants his soul. Sarn must keep both promises or die trying because those promises won’t let him break them, not even to save the son he adores. With the mountain falling down around them and no exit in sight, can Sarn and his son prevail without magic to help them? Curse Breaker Hidden To defeat the ancient monster destroying his home, Sarn must regain the rest of his magic. But unlocking that power won’t be easy with a concussion and an evil entity on the prowl. The Devil wants his soul, and he'll cheat to get it. Even if Sarn beats the devil and gets his magic back, the rocks in the monster’s lair could kill him and his son unless he stops them from stealing their life force. But all his efforts won’t matter if a priestess destroys their queen and the enchanted forest that protects their home. A country can’t stand without its queen. How will it survive if its last mage falls? Find out in Curse Breaker Books 4-6. Scroll up to get it now if you like dragons, found family, monsters of unusual size, enchanted trees, mind-talking creatures, reluctant heroes, warrior angels, demons, magic, and humor. KEYWORDS: epic fantasy, fantasy adventure, sword & sorcery, boxed set, reluctant hero, mage, wizard, sorcerer, magic, enchanted forest, high fantasy, friendship, found family, single parent, journey, demon, ghost, magic lessons, apprentice, secrets, crush, happy for now, action-adventure, good vs evil, betrayal, strong women, dragon obsession, rangers, friends to enemies, indentured, enchantress, queens and royalty, nobility, monster fights, demon battle, kidnapped, left for dead, tricked, the monster awakes, hero's journey, rise of the villain, wrong place, wrong time, dark crystal, dark magic, conspiracy, haunted castle, demon summoners, crimes against magic, Young Adult, fantasy, full length novel, Dangerous, prophecy, chosen one, come into powers, YA epic fantasy, YA fantasy, teen fantasy, black humor, anger, dark, twisty, Adult fantasy, adult epic fantasy, omnibus, dark lord. Readers also enjoyed books by Robert Jordon, Mercedes Lackey, Nicholas Eames, Will Wight, Brandon Sanderson, Andrzej Sapkowski, J.R.R. Tolkien, Robin Hobb, Anne McCaffrey, Terry Brooks, Morgan Rice, Jonathan Moeller, Melissa Caruso, Terry Pratchet, N. K. Jemisin, Kevin J. Anderson, Jenn Lyons, David Gaider, Myke Cole, Brian McClellan, John Marco, Michael A. Stackpole, George R. R. Martin, Brent Weeks, A. K. Larkwood, Michelle Sagara",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 1194,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.11.9.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=NFZYEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=NFZYEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=NFZYEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=7&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=NFZYEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=NFZYEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 13,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 13,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=NFZYEAAAQBAJ&rdid=book-NFZYEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 13000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 13000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=NFZYEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Curse Breaker Books 4-6 is an epic fantasy adventure set in an immersive world of intrigue and adventure, featuring the following books: Curse Breaker Falls Sarn must face down a legendary evil with only a ragtag bunch of reluctant magical ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "eXJnEAAAQBAJ",
+      "etag": "ThumHLI/pFI",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/eXJnEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Books 1-6",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "description": "A reluctant hero must rise or fall to the darkness claiming his home, his soul, and his family in this six-book set. The dark lord is coming, but Sarn's not facing him alone. With his son by his side and an enchanted forest at his back, it'll take all his magic to defend them against monsters and an ancient evil entity that wants to enslave all. Start the epic adventure now! Curse Breaker Books 1-6 features: Curse Breaker Enchanted Sarn wants to be like everyone else, not a mage with a power he can barely control. But he must hide his magic in a country run by people who want to destroy all magic. But that magic comes in handy when he wakes up far from home with only his cloak to protect him from monsters and murderous trees. How will Sarn return home in time and unravel the dark conspiracy that’s destroying it before his son pays the ultimate price? Curse Breaker Darkens When a disembodied voice warns him that a demon is after his mage, Jerlo sets off to find the man who could summon it. He swore an unbreakable oath to protect Sarn, no matter the cost. In a country run by a group that wants to destroy all magic, mages and demons shouldn’t exist. But they do, and Jerlo’s in a fight, not just for his life but for his soul. Even if he risks both, how will he save Sarn without magic? Curse Breaker Faceted Sarn spies on the men responsible for his best friend's death with his young son in tow. And those men are hunting for magic-stealing rocks to fuel a zealot's quest. When their greed leads them into a forbidden cavern, they release an ancient monster, and it's hungry for a certain mage and his son. Who will survive the dark terror lurking under the mountain? Curse Breaker Falls Sarn must face down a legendary evil with only a ragtag bunch of reluctant magical constructs at his side. If he fails, Shayari will fall, and the Adversary will add an unstoppable monster to his ranks. But doubts assail Sarn. He might not be the hero their world needs. In a world where magic is powered by belief, such doubts can have lethal consequences. Will Sarn rise as a hero or fall into darkness, bound to the dark lord he’s fighting? Curse Breaker Sundered Two conflicting promises bind Sarn, even though a monster’s chasing him and an evil entity wants his soul. Sarn must keep both promises or die trying because those promises won’t let him break them, not even to save the son he adores. With the mountain falling down around them and no exit in sight, can Sarn and his son prevail without magic to help them? Curse Breaker Hidden To defeat the ancient monster destroying his home, Sarn must regain the rest of his magic. But unlocking that power won’t be easy with a concussion and an evil entity on the prowl. The dark lord wants his soul, and he'll cheat to get it. But that won’t matter if a priestess destroys their queen and the enchanted forest that protects their home. A country can’t stand without its queen. How will it survive if its last mage falls? Find out in Curse Breaker Books 1-6. Scroll up to get it now if you like dragons, found family, monsters of unusual size, enchanted trees, mind-talking creatures, reluctant heroes, warrior angels, demons, magic, and humor. Keywords: epic fantasy, fantasy adventure, sword & sorcery, boxed set, reluctant hero, mage, wizard, sorcerer, magic, enchanted forest, high fantasy, friendship, found family, single parent, journey, demon, ghost, magic lessons, apprentice, secrets, crush, happy for now, action adventure, good vs evil, betrayal, strong women, dragon obsession, rangers, friends to enemies, indentured, enchantress, queens and royalty, nobility, monster fights, demon battle, kidnapped, left for dead, tricked, the monster awakes, hero's journey, rise of the villain, wrong place, wrong time, dark crystal, dark magic, conspiracy, haunted castle, demon summoners, crimes against magic, Young Adult, fantasy, full length novel, Dangerous, prophecy, chosen one, come into powers, YA epic fantasy, YA fantasy, teen fantasy, black humor, anger, dark, twisty, Adult fantasy, adult epic fantasy, omnibus, dark lord. Readers also enjoyed books by Robert Jordon, Mercedes Lackey, Nicholas Eames, Will Wight, Brandon Sanderson, Andrzej Sapkowski, J.R.R. Tolkien, Robin Hobb, Anne McCaffrey, Terry Brooks, Morgan Rice, Jonathan Moeller, Melissa Caruso, Terry Pratchet, N. K. Jemisin, Kevin J. Anderson, Jenn Lyons, David Gaider, Myke Cole, Brian McClellan, John Marco, Michael A. Stackpole, George R. R. Martin, Brent Weeks, A. K. Larkwood, Michelle Sagara",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 2668,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.5.4.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=eXJnEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=eXJnEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=eXJnEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=8&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=eXJnEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=eXJnEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 11,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 11,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=eXJnEAAAQBAJ&rdid=book-eXJnEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 11000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 11000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=eXJnEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "A reluctant hero must rise or fall to the darkness claiming his home, his soul, and his family in this six-book set."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "5qtWEAAAQBAJ",
+      "etag": "+QbcLn4roo0",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/5qtWEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Falls",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "publishedDate": "2018-11-22",
+        "description": "Sarn faces an ancient monster with only a ragtag bunch of reluctant magical constructs at his side. If he fails, his home will fall. But doubts assail Sarn. He’s not sure he’s the hero their world needs. And if he became that man, would he still be the father his son needs? In a world where belief powers magic, how can Sarn prevail when his doubts undermine his magic? Find out who in Curse Breaker Falls, the action-packed sequel to Curse Breaker Faceted. Fans of Nicholas Eames, Julliet Marillier, Michael J. Sullivan, Mercedes Lackey, Margaret Weis, and Tracy Hickman will enjoy Sarn’s struggle against dark forces to save his son and himself. Get Curse Breaker Falls today! KEYWORDS: epic fantasy, fantasy adventure, sword & sorcery, boxed set, reluctant hero, mage, wizard, sorcerer, magic, enchanted forest, high fantasy, friendship, found family, single parent, journey, demon, ghost, magic lessons, apprentice, secrets, crush, happy for now, action-adventure, good vs evil, betrayal, strong women, dragon obsession, rangers, friends to enemies, indentured, enchantress, queens and royalty, nobility, monster fights, demon battle, kidnapped, left for dead, tricked, the monster awakes, hero's journey, rise of the villain, wrong place, wrong time, dark crystal, dark magic, conspiracy, haunted castle, demon summoners, crimes against magic, Young Adult, fantasy, full-length novel, Dangerous, prophecy, chosen one, come into powers, YA epic fantasy, YA fantasy, teen fantasy, black humor, anger, dark, twisty, Adult fantasy, adult epic fantasy Readers also enjoyed books by Robert Jordon, Mercedes Lackey, Nicholas Eames, Will Wight, Brandon Sanderson, Andrzej Sapkowski, J.R.R. Tolkien, Robin Hobb, Anne McCaffrey, Terry Brooks, Morgan Rice, Jonathan Moeller, Melissa Caruso, Terry Pratchet, N. K. Jemisin, Kevin J. Anderson, Jenn Lyons, David Gaider, Myke Cole, Brian McClellan, John Marco, Michael A. Stackpole, George R. R. Martin, Brent Weeks, A. K. Larkwood, Michelle Sagara",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 393,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.5.5.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=5qtWEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=5qtWEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=5qtWEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=9&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=5qtWEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=5qtWEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 4.3,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 4.3,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=5qtWEAAAQBAJ&rdid=book-5qtWEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 4300000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 4300000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=5qtWEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "In a world where belief powers magic, how can Sarn prevail when his doubts undermine his magic? Find out who in Curse Breaker Falls, the action-packed sequel to Curse Breaker Faceted."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "Dq1WEAAAQBAJ",
+      "etag": "yN+4r++nMtQ",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/Dq1WEAAAQBAJ",
+      "volumeInfo": {
+        "title": "Curse Breaker Hidden",
+        "authors": [
+          "Melinda Kucsera"
+        ],
+        "publisher": "Melinda Kucsera",
+        "publishedDate": "2020-03-10",
+        "description": "One mage will decide the fate of all. But he lost half his magic… To defeat the ancient monster destroying his home, Sarn must regain the rest of his magic. But unlocking that power won’t be easy with a concussion, and the dark lord on his trail. Sarn’s never needed allies this badly or a healer, but his friends are fighting their own battles. And the rocks in the monster’s lair will kill everyone unless Sarn stops them from stealing everyone’s life force. Will anyone survive if Sarn falls? Find out in Curse Breaker Hidden. Scroll up to get it now if you like dragons, monsters of unusual size, enchanted trees, mind-talking creatures, heroes to root for, warrior angels, demons, magic, and a little humor with your 462 pages of mayhem. Curse Breaker Hidden is an epic fantasy adventure, starring a loving father, his young son, and the people and magical creatures they’ve befriended. The book’s set in an immersive world of danger, intrigue, and dragons. Order Curse Breaker Hidden now. KEYWORDS: epic fantasy, fantasy adventure, sword & sorcery, boxed set, reluctant hero, mage, wizard, sorcerer, magic, enchanted forest, high fantasy, friendship, found family, single parent, journey, demon, ghost, magic lessons, apprentice, secrets, crush, happy for now, action-adventure, good vs evil, betrayal, strong women, dragon obsession, rangers, friends to enemies, indentured, enchantress, queens and royalty, nobility, monster fights, demon battle, kidnapped, left for dead, tricked, the monster awakes, hero's journey, rise of the villain, wrong place, wrong time, dark crystal, dark magic, conspiracy, haunted castle, demon summoners, crimes against magic, Young Adult, fantasy, full-length novel, Dangerous, prophecy, chosen one, come into powers, YA epic fantasy, YA fantasy, teen fantasy, black humor, anger, dark, twisty, Adult fantasy, adult epic fantasy, dark lord, dragons. Readers also enjoyed books by Robert Jordon, Mercedes Lackey, Nicholas Eames, Will Wight, Brandon Sanderson, Andrzej Sapkowski, J.R.R. Tolkien, Robin Hobb, Anne McCaffrey, Terry Brooks, Morgan Rice, Jonathan Moeller, Melissa Caruso, Terry Pratchet, N. K. Jemisin, Kevin J. Anderson, Jenn Lyons, David Gaider, Myke Cole, Brian McClellan, John Marco, Michael A. Stackpole, George R. R. Martin, Brent Weeks, A. K. Larkwood, Michelle Sagara",
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 590,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "1.6.5.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=Dq1WEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=Dq1WEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.ch/books?id=Dq1WEAAAQBAJ&printsec=frontcover&dq=intitle:curse+intitle:breaker+inauthor:kucsera&hl=&as_pt=BOOKS&cd=10&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=Dq1WEAAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=Dq1WEAAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 4.3,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 4.3,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=Dq1WEAAAQBAJ&rdid=book-Dq1WEAAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 4300000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 4300000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true
+        },
+        "pdf": {
+          "isAvailable": true
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=Dq1WEAAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "And the rocks in the monster’s lair will kill everyone unless Sarn stops them from stealing everyone’s life force. Will anyone survive if Sarn falls? Find out in Curse Breaker Hidden."
+      }
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 // Bücher nach Titel und/oder Autor suchen (wenn die ISBN fehlt oder nirgends erfasst ist).
-// DNB und Open Library werden gleichzeitig gefragt; die DNB-Treffer stehen zuerst.
+// DNB, Open Library und (mit Schlüssel) Google Books werden gleichzeitig gefragt; die DNB-Treffer stehen zuerst.
 
 import { normalizeIsbn } from '../domain/isbn';
 import { dnbRecordToBook, DNB_SRU_URL } from './dnb';
-import { failureResult, type FailureResult, type IsbnLookupOptions } from './lookup';
+import { failureResult, mergeBookData, type FailureResult, type IsbnLookupOptions } from './lookup';
+import { searchGoogleBooks } from './googleBooks';
 import { fieldsOf, parseMarcRecords, sub } from './marc';
 import type { BookData, LookupOptions } from './types';
 
@@ -91,7 +92,7 @@ export async function searchOpenLibrary(query: TitleQuery, options: LookupOption
     }));
 }
 
-/** Sucht bei beiden Quellen; doppelte ISBNs erscheinen nur einmal (der DNB-Treffer bleibt) */
+/** Sucht bei allen Quellen; doppelte ISBNs erscheinen nur einmal (der Treffer der vorderen Quelle bleibt) */
 export async function searchBooks(query: TitleQuery, options: IsbnLookupOptions = {}): Promise<SearchResult> {
   const online = options.online ?? navigator.onLine;
   if (!online) return { status: 'offline' };
@@ -101,16 +102,23 @@ export async function searchBooks(query: TitleQuery, options: IsbnLookupOptions 
   const sourceOptions = { fetch: options.fetch, signal: controller.signal };
 
   try {
-    const results = await Promise.allSettled([searchDnb(query, sourceOptions), searchOpenLibrary(query, sourceOptions)]);
-    const seen = new Set<string>();
-    const hits = results
-      .flatMap((r) => (r.status === 'fulfilled' ? r.value : []))
-      .filter((hit) => {
-        if (!hit.isbn13) return true;
-        if (seen.has(hit.isbn13)) return false;
-        seen.add(hit.isbn13);
-        return true;
-      });
+    const results = await Promise.allSettled([
+      searchDnb(query, sourceOptions),
+      searchOpenLibrary(query, sourceOptions),
+      searchGoogleBooks(query, sourceOptions),
+    ]);
+    // Gleiche ISBN aus mehreren Quellen: ein Treffer, spätere Quellen füllen nur dessen Lücken (z. B. die Serie)
+    const hits: SearchHit[] = [];
+    const byIsbn = new Map<string, number>();
+    for (const hit of results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []))) {
+      const index = hit.isbn13 ? byIsbn.get(hit.isbn13) : undefined;
+      if (index === undefined) {
+        if (hit.isbn13) byIsbn.set(hit.isbn13, hits.length);
+        hits.push(hit);
+      } else {
+        hits[index] = { ...mergeBookData(hits[index]!, hit)!.data, isbn13: hit.isbn13 };
+      }
+    }
     return hits.length > 0 ? { status: 'found', hits } : failureResult(results);
   } finally {
     clearTimeout(timer);

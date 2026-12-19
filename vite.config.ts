@@ -54,6 +54,8 @@ export default defineConfig({
     // Standard: Node. Komponententests wählen jsdom per Kommentar «// @vitest-environment jsdom».
     environment: 'node',
     setupFiles: ['src/test/setup.ts'],
+    // Tests laufen immer ohne echten Google-Schlüssel (auch im Workflow, wo er gesetzt ist)
+    env: { VITE_GOOGLE_BOOKS_KEY: '' },
     include: ['src/**/*.test.{ts,tsx}'],
     // Jeden Test einzeln ausgeben (Name + ✓/✗), nicht nur die Zusammenfassung
     reporters: ['verbose'],

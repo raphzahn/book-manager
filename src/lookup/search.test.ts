@@ -6,9 +6,10 @@ import { dnbSearchUrl, hasSearchTerms, openLibrarySearchUrl, searchBooks, search
 const fixture = (name: string) => readFileSync(resolve(import.meta.dirname, 'fixtures', name), 'utf8');
 
 type Reply = string | Error | number;
-function fakeFetch(dnb: Reply, ol: Reply) {
+function fakeFetch(dnb: Reply, ol: Reply, google: Reply = '{}') {
   return vi.fn(async (url: string | URL | Request) => {
-    const reply = String(url).includes('dnb.de') ? dnb : ol;
+    const address = String(url);
+    const reply = address.includes('dnb.de') ? dnb : address.includes('googleapis.com') ? google : ol;
     if (reply instanceof Error) throw reply;
     if (typeof reply === 'number') return new Response('', { status: reply });
     return new Response(reply, { status: 200 });
@@ -20,7 +21,10 @@ const OL_HITS = fixture('ol-search-curse-breaker.json');
 const DNB_NONE = fixture('dnb-notfound.xml');
 const OL_NONE = fixture('ol-search-notfound.json');
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllEnvs();
+});
 
 describe('Suchbegriffe', () => {
   it.each([
@@ -192,5 +196,60 @@ describe('searchBooks', () => {
     vi.stubGlobal('navigator', { onLine: false });
     expect(await searchBooks(query)).toEqual({ status: 'offline' });
     vi.unstubAllGlobals();
+  });
+});
+
+describe('searchBooks mit Google Books (echte Antworten)', () => {
+  const query = { title: 'x', author: '' };
+
+  it('fragt Google nur mit Schlüssel', async () => {
+    const without = fakeFetch(DNB_NONE, OL_NONE, fixture('google-search-wandering-inn.json'));
+    expect(await searchBooks(query, { online: true, fetch: without })).toEqual({ status: 'not-found' });
+    expect(without).toHaveBeenCalledTimes(2);
+  });
+
+  it('findet mit Schlüssel «The Wandering Inn», das DNB und Open Library nicht kennen', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    const result = await searchBooks(query, { online: true, fetch: fakeFetch(DNB_NONE, OL_NONE, fixture('google-search-wandering-inn.json')) });
+    if (result.status !== 'found') throw new Error(result.status);
+    expect(result.hits).toHaveLength(10);
+    expect(result.hits.every((h) => h.source === 'google')).toBe(true);
+  });
+
+  it('hängt Google hinten an und zeigt Ausgaben, die die DNB schon hat, nur einmal', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    const result = await searchBooks(query, {
+      online: true,
+      fetch: fakeFetch(DNB_HITS, OL_NONE, fixture('google-search-kinder-des-nebels.json')),
+    });
+    if (result.status !== 'found') throw new Error(result.status);
+    // 3 der 4 Google-Treffer hat die DNB schon; übrig bleibt «Des Nebels Kinder»
+    expect(result.hits).toHaveLength(9);
+    expect(result.hits.at(-1)).toMatchObject({ source: 'google', title: 'Des Nebels Kinder', isbn13: '9781477823200' });
+  });
+
+  it('ergänzt einen doppelten Treffer um Verlag und Serie aus Google, ohne seine Angaben zu ersetzen', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    const ol = JSON.stringify({ docs: [{ title: 'The Wandering Inn', author_name: ['pirateaba'], first_publish_year: 2016, isbn: ['9780008836245'] }] });
+    const result = await searchBooks(query, { online: true, fetch: fakeFetch(DNB_NONE, ol, fixture('google-search-wandering-inn.json')) });
+    if (result.status !== 'found') throw new Error(result.status);
+    expect(result.hits.filter((h) => h.isbn13 === '9780008836245')).toEqual([
+      {
+        source: 'openlibrary',
+        title: 'The Wandering Inn',
+        authors: ['pirateaba'],
+        year: 2016,
+        publisher: 'HarperCollins UK',
+        format: '',
+        series: [{ name: 'The Wandering Inn', volumeLabel: '1' }],
+        isbn13: '9780008836245',
+      },
+    ]);
+  });
+
+  it('nutzt die anderen Quellen, wenn das Google-Kontingent aufgebraucht ist', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    const result = await searchBooks(query, { online: true, fetch: fakeFetch(DNB_HITS, OL_NONE, 429) });
+    expect(result.status === 'found' && result.hits.length).toBe(8);
   });
 });

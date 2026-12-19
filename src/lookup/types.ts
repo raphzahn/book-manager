@@ -1,6 +1,6 @@
 // Gemeinsame Typen für das Nachschlagen von Buchdaten
 
-export type LookupSource = 'dnb' | 'openlibrary';
+export type LookupSource = 'dnb' | 'openlibrary' | 'google';
 
 /** Vorschlag für eine Serienzuordnung aus einer Datenquelle */
 export interface SeriesSuggestion {

@@ -25,6 +25,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Google-Books-Schlüssel (Repository-Secret). Er landet im App-Code und ist deshalb bei Google
+      # auf die Adresse der App und die Books API eingeschränkt. Fehlt er, läuft die App ohne Google Books.
+      VITE_GOOGLE_BOOKS_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
     steps:
       - uses: actions/checkout@v7
         with:

@@ -1,0 +1,305 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 4,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "8O89DwAAQBAJ",
+      "etag": "Z39yKJSAZ2U",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/8O89DwAAQBAJ",
+      "volumeInfo": {
+        "title": "Kinder des Nebels",
+        "subtitle": "Die Nebelgeborenen 1",
+        "authors": [
+          "Brandon Sanderson"
+        ],
+        "publisher": "Piper ebooks",
+        "publishedDate": "2018-03-01",
+        "description": "Fesselnd und magisch: der fulminante Auftakt zu einer atemberaubenden Fantasy-Saga von Brandon Sanderson Die Landschaft ist von Asche bedeckt, der Himmel blutrot. Nachts steigen geheimnisvolle Nebel vom Boden auf. Diese düstere Welt, das Letzte Reich, regiert der Oberste Herrscher schon seit über tausend Jahren mit eiserner Faust. Das Volk der Skaa hält der grausame Despot als Sklaven, die Oberschicht wird von sogenannten Obligatoren und Inquisitoren kontrolliert. Es scheint, als hätte das Böse endgültig die Oberhand über die Welt gewonnen. Doch dann taucht ein junger Mann namens Kelsier auf, ein Nebelgeborener. Er will den Obersten Herrscher endgültig vernichten – mithilfe der Skaa und seiner neuen Magie, der Allomantie: Nebelgeborene können mithilfe von Metallen magische Fähigkeiten entwickeln. Stoffe wie Eisen, Stahl, Zinn, Zink, Messing oder Bronze lassen ihre Sinne schärfer werden oder ihre Kräfte wachsen. Mit vereinten magischen Kräften wollen die Skaa um Kelsier und seine Schülerin Vin das Unvorstellbare wagen und den seit Urzeiten waltenden Alleinherrscher stürzen. Vielschichtig und fesselnd: High-Fantasy-Welten von Brandon Sanderson High Fantasy oder epische Fantasy bezeichnet Fantasy, die in einer magischen, uns völlig fremden Welt spielt. Wie J.R.R. Tolkien mit seinem Mittelerde oder Robert Jordan mit Rad der Zeit entwirft auch Brandon Sanderson mit beeindruckender Vorstellungskraft und Liebe zum Detail ebenso komplexe wie anschauliche Welten und magische Systeme. Einstieg in die Nebelgeborenen-Saga voller Magie und Metalle Nach seinem gefeierten Debütroman »Elantris« legt Fantasy-Autor Brandon Sanderson mit der Trilogie um die mit magischen Fähigkeiten kämpfenden Nebelgeborenen nach. »Die Kinder des Nebels« ist der gelungene, temporeiche Einstieg in die Welt des Letzten Reiches, in dem eine Gruppe Abtrünniger versucht, die Welt von ihrem grausamen Herrscher zu befreien. *** Weitere Bände der Reihe *** Erstes Zeitalter der Nebelgeborenen: Kinder des Nebels (Band 1) Krieger des Feuers (Band 2) Held aller Zeiten (Band 3) Zweites Zeitalter der Nebelgeborenen (»Wax & Wayne«-Reihe): Hüter des Gesetzes (Band 4) (vormals erschienen als: Jäger der Macht) Schatten über Elantel (Band 5) Bänder der Trauer (Band 6) Metall der Götter (Band 7)",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9783492990868"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "349299086X"
+          }
+        ],
+        "readingModes": {
+          "text": true,
+          "image": true
+        },
+        "pageCount": 892,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": true,
+        "contentVersion": "1.40.35.0.preview.3",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=8O89DwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=8O89DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "de",
+        "previewLink": "http://books.google.ch/books?id=8O89DwAAQBAJ&printsec=frontcover&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&cd=1&source=gbs_api",
+        "infoLink": "https://play.google.com/store/books/details?id=8O89DwAAQBAJ&source=gbs_api",
+        "canonicalVolumeLink": "https://play.google.com/store/books/details?id=8O89DwAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "FOR_SALE",
+        "isEbook": true,
+        "listPrice": {
+          "amount": 12,
+          "currencyCode": "CHF"
+        },
+        "retailPrice": {
+          "amount": 12,
+          "currencyCode": "CHF"
+        },
+        "buyLink": "https://play.google.com/store/books/details?id=8O89DwAAQBAJ&rdid=book-8O89DwAAQBAJ&rdot=1&source=gbs_api",
+        "offers": [
+          {
+            "finskyOfferType": 1,
+            "listPrice": {
+              "amountInMicros": 12000000,
+              "currencyCode": "CHF"
+            },
+            "retailPrice": {
+              "amountInMicros": 12000000,
+              "currencyCode": "CHF"
+            },
+            "giftable": true
+          }
+        ]
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Kinder_des_Nebels-sample-epub.acsm?id=8O89DwAAQBAJ&format=epub&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "pdf": {
+          "isAvailable": true,
+          "acsTokenLink": "http://books.google.ch/books/download/Kinder_des_Nebels-sample-pdf.acsm?id=8O89DwAAQBAJ&format=pdf&output=acs4_fulfillment_token&dl_type=sample&source=gbs_api"
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=8O89DwAAQBAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Einstieg in die Nebelgeborenen-Saga voller Magie und Metalle Nach seinem gefeierten Debütroman »Elantris« legt Fantasy-Autor Brandon Sanderson mit der Trilogie um die mit magischen Fähigkeiten kämpfenden Nebelgeborenen nach. »Die ..."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "DYF6tAEACAAJ",
+      "etag": "7mmWDQaF8Jg",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/DYF6tAEACAAJ",
+      "volumeInfo": {
+        "title": "Kinder des Nebels",
+        "subtitle": "Die Nebelgeborenen 1",
+        "authors": [
+          "Brandon Sanderson"
+        ],
+        "publishedDate": "2018-03",
+        "description": "uber 500.000 Exemplare verkauft!",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "3492704794"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9783492704793"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 896,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "language": "de",
+        "previewLink": "http://books.google.ch/books?id=DYF6tAEACAAJ&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&cd=2&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=DYF6tAEACAAJ&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Kinder_des_Nebels.html?hl=&id=DYF6tAEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=DYF6tAEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "NvFhzwEACAAJ",
+      "etag": "t4J090pFJJo",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/NvFhzwEACAAJ",
+      "volumeInfo": {
+        "title": "Kinder des Nebels: Roman",
+        "authors": [
+          "Brandon Sanderson"
+        ],
+        "publisher": "Heyne Verlag",
+        "publishedDate": "2009",
+        "description": "Vom Untergang eines magischen Reiches Seit über eintausend Jahren ist die Welt von Asche bedeckt. Seit über eintausend Jahren herrscht der unsterbliche Lord Ruler und versklavt das Volk der Skaa. Die Hoffnung scheint längst verloren, bis eines Tages ein junger Mann mächtige Fähigkeiten entwickelt und eine Schar von Rebellen versammelt. Sein Plan: Er will sie ebenfalls die Kontrolle über die magischen Kräfte lehren - und den allmächtigen Lord Ruler stürzen? Der atemberaubende Auftakt einer neuen grossen Saga. Brandon Sanderson, 1975 in Nebraska geboren, schreibt seit seiner Schulzeit phantastische Geschichten. Er studierte Englische Literatur und unterrichtet Kreatives Schreiben. Sein Debütroman \"Elantris\" avancierte in Amerika auf Anhieb zum Bestseller. Seit seinen Jugendbüchern um den jungen Helden Alcatraz und seiner grossen Saga um die \"Kinder des Nebels\" gilt der junge Autor auch in Deutschland als einer der neuen Stars der Fantasy. Er wurde auserwählt, Robert Jordans grossen Fantasy-Zyklus \"Das Rad der Zeit\" fortzuschreiben. Brandon Sanderson lebt mit seiner Familie in Provo, Utah.",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "3641074762"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9783641074760"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Courts and courtiers"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=NvFhzwEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=NvFhzwEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "de",
+        "previewLink": "http://books.google.ch/books?id=NvFhzwEACAAJ&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&cd=3&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=NvFhzwEACAAJ&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Kinder_des_Nebels_Roman.html?hl=&id=NvFhzwEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=NvFhzwEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "Er wurde auserwählt, Robert Jordans grossen Fantasy-Zyklus &quot;Das Rad der Zeit&quot; fortzuschreiben. Brandon Sanderson lebt mit seiner Familie in Provo, Utah."
+      }
+    },
+    {
+      "kind": "books#volume",
+      "id": "9JHHzQEACAAJ",
+      "etag": "UvnQX4cMLTw",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/9JHHzQEACAAJ",
+      "volumeInfo": {
+        "title": "Des Nebels Kinder",
+        "subtitle": "Thriller",
+        "authors": [
+          "Cheryl Kaye Tardif"
+        ],
+        "publishedDate": "2014",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "1477823204"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9781477823200"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "printType": "BOOK",
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "language": "de",
+        "previewLink": "http://books.google.ch/books?id=9JHHzQEACAAJ&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&cd=4&source=gbs_api",
+        "infoLink": "http://books.google.ch/books?id=9JHHzQEACAAJ&dq=intitle:kinder+intitle:des+intitle:nebels&hl=&as_pt=BOOKS&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Des_Nebels_Kinder.html?hl=&id=9JHHzQEACAAJ"
+      },
+      "saleInfo": {
+        "country": "CH",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "CH",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=9JHHzQEACAAJ&hl=&as_pt=BOOKS&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      }
+    }
+  ]
+}

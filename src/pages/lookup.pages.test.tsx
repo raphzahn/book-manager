@@ -202,7 +202,7 @@ describe('ISBN nachschlagen beim Erfassen', () => {
     const { user } = renderApp('/buecher/neu');
     await user.type(main().getByLabelText('ISBN'), '9783492704793');
     await user.click(main().getByRole('button', { name: 'Nachschlagen' }));
-    expect(await lookupStatus()).toHaveTextContent('Suche bei der Deutschen Nationalbibliothek und Open Library …');
+    expect(await lookupStatus()).toHaveTextContent('Suche in den Buchdatenbanken …');
     expect(main().getByRole('button', { name: 'Nachschlagen' })).toBeDisabled();
     await act(async () => answer(new Response(fixture('dnb-notfound.xml'))));
     expect(await lookupStatus()).toHaveTextContent('Zu dieser ISBN wurde nichts gefunden.');

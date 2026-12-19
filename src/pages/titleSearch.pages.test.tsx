@@ -14,9 +14,9 @@ const searchButton = () => main().getByRole('button', { name: 'Online nach Titel
 const results = () => screen.findByRole('region', { name: 'Suchergebnisse' });
 
 type Reply = string | Error | number | Promise<Response>;
-function stubFetch(dnb: Reply, ol: Reply) {
+function stubFetch(dnb: Reply, ol: Reply, google: Reply = '{}') {
   const fetch = vi.fn(async (url: string) => {
-    const reply = String(url).includes('dnb.de') ? dnb : ol;
+    const reply = String(url).includes('dnb.de') ? dnb : String(url).includes('googleapis.com') ? google : ol;
     if (reply instanceof Promise) return reply;
     if (reply instanceof Error) throw reply;
     if (typeof reply === 'number') return new Response('', { status: reply });
@@ -38,6 +38,7 @@ beforeEach(async () => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   setOnline(true);
 });
 
@@ -156,6 +157,24 @@ describe('Online nach Titel und Autor suchen', () => {
     await user.click(within(await results()).getByRole('button', { name: 'Schliessen' }));
     expect(screen.queryByRole('region', { name: 'Suchergebnisse' })).not.toBeInTheDocument();
     expect(main().getByLabelText(/Titel/)).toHaveValue('curse breaker');
+  });
+
+  it('findet mit Schlüssel «The Wandering Inn» bei Google Books, mit Serie, und speichert die Quelle', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    stubFetch(fixture('dnb-notfound.xml'), fixture('ol-search-notfound.json'), fixture('google-search-wandering-inn.json'));
+    const { user } = renderApp('/buecher/neu');
+    await user.type(main().getByLabelText(/Titel/), 'wandering inn');
+    await user.click(searchButton());
+    const list = within(await results());
+    expect(list.getByText('ISBN 9780008836245 · Google Books')).toBeInTheDocument();
+    await user.click(list.getByRole('button', { name: /9780008836245/ }));
+    expect(screen.getByRole('status', { name: 'Nachschlagen' })).toHaveTextContent('✓ Gefunden bei Google Books.');
+    expect(main().getByLabelText(/Titel/)).toHaveValue('The Wandering Inn');
+    expect(main().getByRole('group', { name: 'Serienvorschläge' })).toHaveTextContent('Zur Serie «The Wandering Inn» hinzufügen · Bd. 1');
+    await user.click(main().getByRole('button', { name: 'Buch speichern' }));
+    await screen.findByRole('heading', { level: 1, name: 'The Wandering Inn' });
+    expect((await db.editions.toArray())[0]!.source).toBe('google');
+    expect((await db.series.toArray()).map((x) => x.name)).toEqual(['The Wandering Inn']);
   });
 
   it('gibt es beim Bearbeiten nicht', async () => {

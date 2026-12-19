@@ -1,8 +1,9 @@
-// ISBN nachschlagen: DNB und Open Library gleichzeitig abfragen und zusammenführen.
-// Die DNB hat Vorrang (beste Abdeckung deutscher Ausgaben); Open Library füllt Lücken.
+// ISBN nachschlagen: DNB, Open Library und (mit Schlüssel) Google Books gleichzeitig abfragen und zusammenführen.
+// Die DNB hat Vorrang (beste Abdeckung deutscher Ausgaben); Open Library und Google Books füllen Lücken.
 
 import { lookupDnb } from './dnb';
 import { lookupOpenLibrary } from './openLibrary';
+import { lookupGoogleBooks } from './googleBooks';
 import type { BookData, LookupSource } from './types';
 
 export type LookupResult = { status: 'found'; data: BookData; sources: LookupSource[] } | FailureResult;
@@ -15,30 +16,30 @@ export interface IsbnLookupOptions {
   online?: boolean;
 }
 
-/** Führt die Daten zweier Quellen zusammen; die erste hat Vorrang */
-export function mergeBookData(primary: BookData | null, secondary: BookData | null): { data: BookData; sources: LookupSource[] } | null {
-  if (!primary && !secondary) return null;
-  if (!primary || !secondary) {
-    const only = (primary ?? secondary)!;
-    return { data: only, sources: [only.source] };
-  }
-  const data: BookData = {
-    source: primary.source,
-    title: primary.title || secondary.title,
-    authors: primary.authors.length > 0 ? primary.authors : secondary.authors,
-    year: primary.year ?? secondary.year,
-    publisher: primary.publisher || secondary.publisher,
-    format: primary.format || secondary.format,
-    series: primary.series.length > 0 ? primary.series : secondary.series,
+/**
+ * Führt die Daten mehrerer Quellen zusammen; die vorderen haben Vorrang, die hinteren füllen nur Lücken.
+ * «sources» nennt die Quellen, deren Angaben tatsächlich verwendet wurden.
+ */
+export function mergeBookData(...items: (BookData | null)[]): { data: BookData; sources: LookupSource[] } | null {
+  const present = items.filter((item): item is BookData => item !== null);
+  if (present.length === 0) return null;
+  const used = new Set<LookupSource>([present[0]!.source]);
+  const pick = <T,>(has: (d: BookData) => boolean, get: (d: BookData) => T, empty: T): T => {
+    const from = present.find(has);
+    if (!from) return empty;
+    used.add(from.source);
+    return get(from);
   };
-  const usedSecondary =
-    (!primary.title && !!secondary.title) ||
-    (primary.authors.length === 0 && secondary.authors.length > 0) ||
-    (primary.year === null && secondary.year !== null) ||
-    (!primary.publisher && !!secondary.publisher) ||
-    (!primary.format && !!secondary.format) ||
-    (primary.series.length === 0 && secondary.series.length > 0);
-  return { data, sources: usedSecondary ? [primary.source, secondary.source] : [primary.source] };
+  const data: BookData = {
+    source: present[0]!.source,
+    title: pick((d) => !!d.title, (d) => d.title, ''),
+    authors: pick((d) => d.authors.length > 0, (d) => d.authors, []),
+    year: pick((d) => d.year !== null, (d) => d.year, null),
+    publisher: pick((d) => !!d.publisher, (d) => d.publisher, ''),
+    format: pick((d) => !!d.format, (d) => d.format, ''),
+    series: pick((d) => d.series.length > 0, (d) => d.series, []),
+  };
+  return { data, sources: present.map((d) => d.source).filter((s) => used.has(s)) };
 }
 
 const isNetworkError = (reason: unknown) => reason instanceof TypeError;
@@ -65,14 +66,14 @@ export async function lookupIsbn(isbn13: string, options: IsbnLookupOptions = {}
   const sourceOptions = { fetch: options.fetch, signal: controller.signal };
 
   try {
-    const [dnb, ol] = await Promise.allSettled([lookupDnb(isbn13, sourceOptions), lookupOpenLibrary(isbn13, sourceOptions)]);
-    const merged = mergeBookData(
-      dnb.status === 'fulfilled' ? dnb.value : null,
-      ol.status === 'fulfilled' ? ol.value : null,
-    );
+    const results = await Promise.allSettled([
+      lookupDnb(isbn13, sourceOptions),
+      lookupOpenLibrary(isbn13, sourceOptions),
+      lookupGoogleBooks(isbn13, sourceOptions),
+    ]);
+    const merged = mergeBookData(...results.map((r) => (r.status === 'fulfilled' ? r.value : null)));
     if (merged) return { status: 'found', ...merged };
-
-    return failureResult([dnb, ol]);
+    return failureResult(results);
   } finally {
     clearTimeout(timer);
   }

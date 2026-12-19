@@ -8,9 +8,10 @@ const fixture = (name: string) => readFileSync(resolve(import.meta.dirname, 'fix
 
 /** Simuliert beide Quellen: DNB-Antwort und Open-Library-Antwort je als Text, Fehler oder Statuscode */
 type Reply = string | Error | number;
-function fakeFetch(dnb: Reply, ol: Reply) {
+function fakeFetch(dnb: Reply, ol: Reply, google: Reply = '{}') {
   return vi.fn(async (url: string | URL | Request) => {
-    const reply = String(url).includes('dnb.de') ? dnb : ol;
+    const address = String(url);
+    const reply = address.includes('dnb.de') ? dnb : address.includes('googleapis.com') ? google : ol;
     if (reply instanceof Error) throw reply;
     if (typeof reply === 'number') return new Response('', { status: reply });
     return new Response(reply, { status: 200 });
@@ -24,6 +25,23 @@ const data = (overrides: Partial<BookData>): BookData => ({
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+});
+
+describe('mergeBookData mit drei Quellen', () => {
+  it('füllt Lücken aus der dritten Quelle und nennt nur verwendete Quellen', () => {
+    const dnb = data({ title: 'Titel DNB' });
+    const ol = data({ source: 'openlibrary', title: 'Titel OL' });
+    const google = data({ source: 'google', title: 'Titel Google', authors: ['pirateaba'], year: 2017 });
+    expect(mergeBookData(dnb, ol, google)).toEqual({
+      data: { ...dnb, authors: ['pirateaba'], year: 2017 },
+      sources: ['dnb', 'google'],
+    });
+  });
+
+  it('nimmt Google allein, wenn die anderen nichts haben', () => {
+    const google = data({ source: 'google', title: 'X' });
+    expect(mergeBookData(null, null, google)).toEqual({ data: google, sources: ['google'] });
+  });
 });
 
 describe('mergeBookData', () => {
@@ -146,5 +164,25 @@ describe('lookupIsbn', () => {
     expect(settled).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
     expect((await pending).status).toBe('error');
+  });
+});
+
+describe('lookupIsbn mit Google Books', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('findet mit Schlüssel die E-Book-ISBN von «Curse Breaker», die nur Google kennt', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    const result = await lookupIsbn('9781949145281', {
+      online: true,
+      fetch: fakeFetch(fixture('dnb-notfound.xml'), '{}', fixture('google-isbn-9781949145281.json')),
+    });
+    expect(result).toMatchObject({ status: 'found', sources: ['google'], data: { title: 'Curse Breaker', authors: ['Melinda Kucsera'], year: 2026 } });
+  });
+
+  it('meldet «nichts gefunden», wenn auch Google nichts kennt', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    expect(await lookupIsbn('9781949145281', { online: true, fetch: fakeFetch(fixture('dnb-notfound.xml'), '{}', '{"totalItems":0}') })).toEqual({
+      status: 'not-found',
+    });
   });
 });

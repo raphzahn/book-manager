@@ -192,7 +192,8 @@ src/
     backup.ts           Backup-Format: erstellen, prüfen, lesen
   lookup/
     lookup.ts           lookupIsbn: beide Quellen abfragen und zusammenführen
-    search.ts           searchBooks: nach Titel und Autor suchen (DNB und Open Library)
+    search.ts           searchBooks: nach Titel und Autor suchen (alle Quellen)
+    googleBooks.ts      Google-Books-Abfrage (nur mit Schlüssel), Serie aus dem Titel
     dnb.ts              DNB-Abfrage, Auswertung der MARC-Datensätze
     openLibrary.ts      Open-Library-Abfrage
     marc.ts             Leser für MARC21-XML
@@ -282,12 +283,13 @@ Umgesetzt in [`src/domain/search.ts`](../src/domain/search.ts), genutzt auf der 
 
 ## 6. ISBN nachschlagen
 
-Umgesetzt in [`src/lookup/`](../src/lookup/). Beim Klick auf **Nachschlagen** fragt die App **gleichzeitig** zwei Quellen ab (schneller bei schlechtem Empfang) und führt die Antworten zusammen:
+Umgesetzt in [`src/lookup/`](../src/lookup/). Beim Klick auf **Nachschlagen** fragt die App **gleichzeitig** alle Quellen ab (schneller bei schlechtem Empfang) und führt die Antworten zusammen:
 
 | Quelle | Rolle | Liefert |
 |---|---|---|
 | Deutsche Nationalbibliothek (SRU, MARC21) | Vorrang | Titel, Autoren, Jahr, Verlag, Format, Serien |
 | Open Library | füllt Lücken | z. B. Serie bei Harry Potter, Format «Taschenbuch» |
+| Google Books | füllt weitere Lücken (nur mit Schlüssel, siehe unten) | Titel, Autoren, Jahr, Verlag, Serie aus dem Titel – kennt viele englische und Indie-Bücher, auch E-Books |
 
 **Was übernommen wird**: Titel, Autor(en), Jahr, Format und Verlag – aber nur in **leere** Felder. Was schon eingetippt ist, bleibt. Die Meldung nennt die Quelle(n) und die übernommenen Felder.
 
@@ -317,18 +319,31 @@ Fällt nur eine Quelle aus, werden die Daten der anderen verwendet.
 
 ### Suche nach Titel und Autor
 
-Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Beide Quellen werden gleichzeitig gefragt, je höchstens 10 Treffer:
+Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Alle Quellen werden gleichzeitig gefragt, je höchstens 10 Treffer:
 
 | Quelle | Abfrage | Liefert |
 |---|---|---|
 | DNB | wortweise, z. B. `tit=Kinder and tit=Nebels and per=Sanderson` (ganze Wörter, Gross-/Kleinschreibung egal) | jede Ausgabe einzeln (Hardcover, Taschenbuch, E-Book, Hörbuch …) mit ISBN, Format und Serien – stark bei deutschen Büchern |
 | Open Library | `search.json?title=…&author=…` | ein Eintrag pro Werk mit Autor, Jahr der Erstausgabe, Verlag und einer ISBN – findet auch englische Indie-Bücher (z. B. «Curse Breaker») |
+| Google Books | `intitle:… inauthor:…` (nur mit Schlüssel) | einzelne Ausgaben mit ISBN, Verlag, Jahr; Serie aus dem Titel – findet z. B. «The Wandering Inn» |
 
-- Die DNB-Treffer stehen zuerst. Kommt eine ISBN in beiden Quellen vor, erscheint sie nur einmal.
+- Reihenfolge: DNB, Open Library, Google Books. Kommt eine ISBN in mehreren Quellen vor, erscheint sie nur einmal; die späteren Quellen füllen nur Lücken (z. B. Verlag oder Serie).
 - **Was übernommen wird**: Titel und Autor werden ersetzt (sie waren nur Suchbegriffe). Jahr, Format, Verlag und ISBN kommen nur in **leere** Felder – eine schon eingetragene ISBN (z. B. die eines E-Books, das keine Quelle kennt) bleibt also stehen. Serienvorschläge wie beim Nachschlagen.
 - Findet das Nachschlagen eine ISBN nicht, weist die Meldung auf die Suche nach Titel und Autor hin.
 - Fehlerfälle wie beim Nachschlagen; bei keinem Treffer: «Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen …».
-- Nicht gefunden wird bisher z. B. «The Wandering Inn» (nur als E-Book und Hörbuch erschienen, in beiden Quellen nicht oder ohne Angaben erfasst).
+- Ohne Google-Schlüssel wird z. B. «The Wandering Inn» nicht gefunden (DNB und Open Library kennen es nicht oder ohne Angaben).
+
+### Google Books
+
+Umgesetzt in [`src/lookup/googleBooks.ts`](../src/lookup/googleBooks.ts). Google Books braucht einen eigenen API-Schlüssel. Ohne Schlüssel wird Google einfach übersprungen; alles andere funktioniert gleich.
+
+- **Schlüssel**: Umgebungsvariable `VITE_GOOGLE_BOOKS_KEY` beim Build. Lokal in `.env.local` (wird nicht committet), auf GitHub als Repository-Secret `GOOGLE_BOOKS_API_KEY` (der Workflow gibt es an beide Builds weiter).
+- **Der Schlüssel ist im App-Code lesbar** – wie bei jeder App, die nur im Browser läuft. Deshalb muss er in der Google Cloud Console eingeschränkt sein:
+  - Anwendungseinschränkung «Websites»: die Adresse der App (z. B. `https://<benutzer>.github.io/<repo>/*`) und für die Entwicklung `http://localhost:5173/*` und `http://localhost:4173/*`
+  - API-Einschränkung: nur «Books API»
+  - Kontingent: standardmässig 1000 Anfragen pro Tag; ist es aufgebraucht (HTTP 429), liefern DNB und Open Library weiter Ergebnisse.
+- **Serie im Titel**: Google hängt die Serie oft an («Fae and Fare (The Wandering Inn Series, Book 3)»). Sie wird abgetrennt und als Serienvorschlag angeboten.
+- **Datenschutz**: Mit Schlüssel gehen ISBN bzw. Suchbegriffe auch an Google.
 
 ---
 
@@ -446,6 +461,7 @@ npm run dev
 
 Hinweise:
 - `BASE_PATH` setzt den Unterpfad für GitHub Pages, z. B. `BASE_PATH=/book-manager/ npm run build`. Ohne Angabe gilt `/`.
+- `VITE_GOOGLE_BOOKS_KEY` (z. B. in `.env.local`) schaltet Google Books als dritte Quelle ein (siehe [Abschnitt 6](#6-isbn-nachschlagen)). Die Tests laufen immer ohne Schlüssel.
 - `APP_CHANNEL=beta` baut die Beta-Version, z. B. `BASE_PATH=/book-manager/beta/ APP_CHANNEL=beta npm run build` (siehe [Abschnitt 10](#10-beta-version)). Die Tests laufen immer als stabile Version; Beta-Verhalten prüft `ChannelSection.beta.test.tsx`.
 - ESLint ist vorerst nicht eingerichtet, weil typescript-eslint TypeScript 7 noch nicht offiziell unterstützt.
 
@@ -455,7 +471,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 741 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 772 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -487,6 +503,7 @@ Hinweise:
 | `src/lookup/seriesSuggestions.test.ts` | Bereinigung und Verlagsreihen-Filter |
 | `src/lookup/search.test.ts` | Suche nach Titel/Autor mit echten Antworten (DNB «Kinder des Nebels», Open Library «Curse Breaker»), Adressen, doppelte ISBNs, Fehler |
 | `src/pages/titleSearch.pages.test.tsx` | Suche im Formular: Treffer übernehmen und speichern, eigene ISBN bleibt, Meldungen, Schliessen |
+| `src/lookup/googleBooks.test.ts` | Google Books mit echten Antworten («The Wandering Inn», «Curse Breaker»): Schlüssel, Serie im Titel, ISBN-10/13, Kontingent aufgebraucht |
 | `src/lookup/lookup.test.ts` | Zusammenführen der Quellen, offline, Zeitüberschreitung, Fehler |
 | `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |
 | `src/components/ConfirmDialog.test.tsx` | Bestätigungs-Popup: Fokus, Esc, Tippen daneben, Tab bleibt im Popup |
@@ -507,7 +524,7 @@ Hinweise:
 Aufbau:
 - Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node.
 - IndexedDB wird mit fake-indexeddb nachgebildet; `resetDb()` leert die Datenbank vor jedem Test.
-- Das Nachschlagen und die Suche werden mit **echten, gespeicherten Antworten** von DNB und Open Library getestet (`src/lookup/fixtures/`); im Test geht keine Anfrage ins Internet.
+- Das Nachschlagen und die Suche werden mit **echten, gespeicherten Antworten** von DNB, Open Library und Google Books getestet (`src/lookup/fixtures/`); im Test geht keine Anfrage ins Internet.
 - `renderApp('/pfad')` rendert die ganze App mit einem Test-Router auf einer bestimmten Seite.
 - Der Reporter `verbose` listet jeden Test einzeln auf.
 
@@ -526,6 +543,7 @@ Schlägt ein Test oder die Service-Worker-Prüfung in einer der beiden Versionen
 
 Einmalig nötig:
 - Im Repository unter **Settings → Pages → Source** «GitHub Actions» wählen.
+- Optional für Google Books: **Settings → Secrets and variables → Actions → New repository secret** `GOOGLE_BOOKS_API_KEY` (Schlüssel eingeschränkt wie in [Abschnitt 6](#6-isbn-nachschlagen) beschrieben).
 - Damit auch ein Push auf `beta` veröffentlichen darf: **Settings → Environments → github-pages → Deployment branches and tags** zusätzlich den Branch `beta` erlauben.
 
 ---
