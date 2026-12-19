@@ -149,6 +149,28 @@ describe('Online nach Titel und Autor suchen', () => {
     expect(await results()).toHaveTextContent(message);
   });
 
+  it.each([
+    ['einer Quelle', 403 as Reply, 'Google Books antwortet gerade nicht. Es können Treffer fehlen.', fixture('dnb-notfound.xml') as Reply],
+    ['zwei Quellen', 403 as Reply, 'DNB und Google Books antworten gerade nicht. Es können Treffer fehlen.', 503 as Reply],
+  ])('zeigt die übrigen Treffer mit Hinweis beim Ausfall von %s', async (_, google, message, dnb) => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    stubFetch(dnb, fixture('ol-search-curse-breaker.json'), google);
+    const { user } = renderApp('/buecher/neu');
+    await user.type(main().getByLabelText(/Titel/), 'curse breaker');
+    await user.click(searchButton());
+    const list = within(await results());
+    expect(list.getByText(message)).toBeInTheDocument();
+    expect(list.getAllByRole('listitem')).toHaveLength(6);
+  });
+
+  it('zeigt keinen Hinweis, wenn alle Quellen antworten', async () => {
+    stubFetch(fixture('dnb-notfound.xml'), fixture('ol-search-curse-breaker.json'));
+    const { user } = renderApp('/buecher/neu');
+    await user.type(main().getByLabelText(/Titel/), 'curse breaker');
+    await user.click(searchButton());
+    expect(within(await results()).queryByText(/gerade nicht/)).not.toBeInTheDocument();
+  });
+
   it('schliesst die Trefferliste ohne etwas zu ändern', async () => {
     stubFetch(fixture('dnb-notfound.xml'), fixture('ol-search-curse-breaker.json'));
     const { user } = renderApp('/buecher/neu');

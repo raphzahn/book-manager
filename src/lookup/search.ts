@@ -3,7 +3,7 @@
 
 import { normalizeIsbn } from '../domain/isbn';
 import { dnbRecordToBook, DNB_SRU_URL } from './dnb';
-import { failureResult, mergeBookData, type FailureResult, type IsbnLookupOptions } from './lookup';
+import { failedSources, failureResult, mergeBookData, type FailureResult, type IsbnLookupOptions } from './lookup';
 import { searchGoogleBooks } from './googleBooks';
 import { fieldsOf, parseMarcRecords, sub } from './marc';
 import type { BookData, LookupOptions } from './types';
@@ -18,10 +18,11 @@ export interface SearchHit extends BookData {
   isbn13: string | null;
 }
 
-export type SearchResult = { status: 'found'; hits: SearchHit[] } | FailureResult;
+/** «failed»: Namen der Quellen, die nicht geantwortet haben (es können Treffer fehlen) */
+export type SearchResult = { status: 'found'; hits: SearchHit[]; failed: string[] } | FailureResult;
 
 /** Höchstzahl Treffer pro Quelle */
-export const MAX_HITS_PER_SOURCE = 10;
+export const MAX_HITS_PER_SOURCE = 20;
 
 /** Einzelne Wörter ohne Satzzeichen (die DNB sucht wortweise, Anführungszeichen würden die Abfrage stören) */
 export function words(text: string): string[] {
@@ -119,7 +120,7 @@ export async function searchBooks(query: TitleQuery, options: IsbnLookupOptions 
         hits[index] = { ...mergeBookData(hits[index]!, hit)!.data, isbn13: hit.isbn13 };
       }
     }
-    return hits.length > 0 ? { status: 'found', hits } : failureResult(results);
+    return hits.length > 0 ? { status: 'found', hits, failed: failedSources(results) } : failureResult(results);
   } finally {
     clearTimeout(timer);
   }

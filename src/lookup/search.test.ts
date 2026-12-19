@@ -49,7 +49,7 @@ describe('Adressen', () => {
   it('fragt die DNB wortweise nach Titel und Person', () => {
     const query = new URL(dnbSearchUrl({ title: 'Kinder des «Nebels»', author: 'Sanderson' })).searchParams;
     expect(query.get('query')).toBe('tit=Kinder and tit=des and tit=Nebels and per=Sanderson');
-    expect(query.get('maximumRecords')).toBe('10');
+    expect(query.get('maximumRecords')).toBe('20');
     expect(query.get('recordSchema')).toBe('MARC21-xml');
   });
 
@@ -61,7 +61,7 @@ describe('Adressen', () => {
     const both = new URL(openLibrarySearchUrl({ title: ' Curse Breaker ', author: 'Kucsera' })).searchParams;
     expect(both.get('title')).toBe('Curse Breaker');
     expect(both.get('author')).toBe('Kucsera');
-    expect(both.get('limit')).toBe('10');
+    expect(both.get('limit')).toBe('20');
     const titleOnly = new URL(openLibrarySearchUrl({ title: 'Momo', author: '  ' })).searchParams;
     expect(titleOnly.has('author')).toBe(false);
     const authorOnly = new URL(openLibrarySearchUrl({ title: '', author: 'Ende' })).searchParams;
@@ -134,6 +134,7 @@ describe('searchBooks', () => {
     expect(result.status).toBe('found');
     if (result.status !== 'found') return;
     expect(result.hits).toHaveLength(14);
+    expect(result.failed).toEqual([]);
     expect(result.hits.slice(0, 8).every((h) => h.source === 'dnb')).toBe(true);
     expect(result.hits.slice(8).every((h) => h.source === 'openlibrary')).toBe(true);
   });
@@ -150,6 +151,7 @@ describe('searchBooks', () => {
   it('nutzt die Treffer einer Quelle, wenn die andere ausfällt', async () => {
     const result = await searchBooks(query, { online: true, fetch: fakeFetch(new TypeError('Failed to fetch'), OL_HITS) });
     expect(result.status === 'found' && result.hits.length).toBe(6);
+    expect(result).toMatchObject({ failed: ['DNB'] });
   });
 
   it('meldet «nichts gefunden»', async () => {
@@ -251,5 +253,6 @@ describe('searchBooks mit Google Books (echte Antworten)', () => {
     vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
     const result = await searchBooks(query, { online: true, fetch: fakeFetch(DNB_HITS, OL_NONE, 429) });
     expect(result.status === 'found' && result.hits.length).toBe(8);
+    expect(result).toMatchObject({ failed: ['Google Books'] });
   });
 });

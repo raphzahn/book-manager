@@ -311,15 +311,16 @@ Umgesetzt in [`src/lookup/`](../src/lookup/). Beim Klick auf **Nachschlagen** fr
 |---|---|
 | Keine Quelle kennt die ISBN | «Zu dieser ISBN wurde nichts gefunden …» |
 | Gerät offline | Knopf gesperrt mit Hinweis; wird automatisch wieder aktiv, sobald das Netz zurück ist |
-| Netzwerkfehler bei beiden Quellen | «Keine Internetverbindung …» |
+| Netzwerkfehler bei allen Quellen | «Keine Internetverbindung …» |
+| Einzelne Quellen fallen aus, die übrigen finden nichts | «Nichts gefunden. Google Books antwortet gerade nicht. …» (mit den Namen der ausgefallenen Quellen) |
 | Keine Antwort nach 10 Sekunden | «Zeitüberschreitung …» |
-| Serverfehler | «Die Buchdatenbanken sind gerade nicht erreichbar …» |
+| Serverfehler bei allen Quellen | «Die Buchdatenbanken sind gerade nicht erreichbar …» |
 
 Fällt nur eine Quelle aus, werden die Daten der anderen verwendet.
 
 ### Suche nach Titel und Autor
 
-Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Alle Quellen werden gleichzeitig gefragt, je höchstens 10 Treffer:
+Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Alle Quellen werden gleichzeitig gefragt, je höchstens 20 Treffer:
 
 | Quelle | Abfrage | Liefert |
 |---|---|---|
@@ -330,6 +331,7 @@ Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Alle Quellen wer
 - Reihenfolge: DNB, Open Library, Google Books. Kommt eine ISBN in mehreren Quellen vor, erscheint sie nur einmal; die späteren Quellen füllen nur Lücken (z. B. Verlag oder Serie).
 - **Was übernommen wird**: Titel und Autor werden ersetzt (sie waren nur Suchbegriffe). Jahr, Format, Verlag und ISBN kommen nur in **leere** Felder – eine schon eingetragene ISBN (z. B. die eines E-Books, das keine Quelle kennt) bleibt also stehen. Serienvorschläge wie beim Nachschlagen.
 - Findet das Nachschlagen eine ISBN nicht, weist die Meldung auf die Suche nach Titel und Autor hin.
+- Fällt eine Quelle aus, erscheinen die Treffer der übrigen mit dem Hinweis «… antwortet gerade nicht. Es können Treffer fehlen.».
 - Fehlerfälle wie beim Nachschlagen; bei keinem Treffer: «Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen …».
 - Ohne Google-Schlüssel wird z. B. «The Wandering Inn» nicht gefunden (DNB und Open Library kennen es nicht oder ohne Angaben).
 
@@ -341,7 +343,7 @@ Umgesetzt in [`src/lookup/googleBooks.ts`](../src/lookup/googleBooks.ts). Google
 - **Der Schlüssel ist im App-Code lesbar** – wie bei jeder App, die nur im Browser läuft. Deshalb muss er in der Google Cloud Console eingeschränkt sein:
   - Anwendungseinschränkung «Websites»: die Domain der App **ohne Unterordner** (z. B. `https://<benutzer>.github.io/*`; Browser senden an Google nur die Domain, mit `/<repo>/*` antwortet Google deshalb mit HTTP 403) und für die Entwicklung `http://localhost:5173/*` und `http://localhost:4173/*`
   - API-Einschränkung: nur «Books API»
-  - Kontingent: standardmässig 1000 Anfragen pro Tag; ist es aufgebraucht (HTTP 429), liefern DNB und Open Library weiter Ergebnisse.
+  - Kontingent: standardmässig 1000 Anfragen pro Tag; ist es aufgebraucht (HTTP 429), liefern DNB und Open Library weiter Ergebnisse, und die Suche weist auf den Ausfall hin.
 - **Serie im Titel**: Google hängt die Serie oft an («Fae and Fare (The Wandering Inn Series, Book 3)»). Sie wird abgetrennt und als Serienvorschlag angeboten.
 - **Datenschutz**: Mit Schlüssel gehen ISBN bzw. Suchbegriffe auch an Google.
 
@@ -471,7 +473,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 772 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 779 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|

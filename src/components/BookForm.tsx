@@ -6,7 +6,7 @@ import { normalizeIsbn } from '../domain/isbn';
 import { formatVolume, parseVolumeNumber } from '../domain/seriesStatus';
 import { findBooksByIsbn } from '../db/books';
 import type { EditionSource } from '../db/types';
-import { lookupIsbn, type LookupResult } from '../lookup/lookup';
+import { lookupIsbn, noAnswerText, type LookupResult } from '../lookup/lookup';
 import { hasSearchTerms, searchBooks, type SearchHit, type SearchResult } from '../lookup/search';
 import type { BookData, SeriesSuggestion } from '../lookup/types';
 import { useOnline } from '../lib/useOnline';
@@ -419,6 +419,11 @@ function TitleSearchResults({ result, onChoose, onClose }: { result: SearchResul
           Schliessen
         </button>
       </div>
+      {result.status === 'found' && result.failed.length > 0 && (
+        <p className="mb-2 rounded-lg bg-amber-50 p-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          {noAnswerText(result.failed)}. Es können Treffer fehlen.
+        </p>
+      )}
       {result.status === 'found' ? (
         <ul className="divide-y divide-stone-200 dark:divide-stone-800">
           {result.hits.map((hit, index) => (

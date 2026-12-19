@@ -41,7 +41,7 @@ describe('Adressen', () => {
   it('hängt Abfrage, Anzahl, Buchtyp und Schlüssel an', () => {
     const url = new URL(googleBooksUrl('isbn:9780000000002', 'k'));
     expect(url.origin + url.pathname).toBe('https://www.googleapis.com/books/v1/volumes');
-    expect(Object.fromEntries(url.searchParams)).toEqual({ q: 'isbn:9780000000002', maxResults: '10', printType: 'books', key: 'k' });
+    expect(Object.fromEntries(url.searchParams)).toEqual({ q: 'isbn:9780000000002', maxResults: '20', printType: 'books', key: 'k' });
   });
 
   it('sucht Titel- und Autorwörter einzeln', () => {

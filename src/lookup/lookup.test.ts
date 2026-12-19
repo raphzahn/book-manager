@@ -134,6 +134,16 @@ describe('lookupIsbn', () => {
 
   it('meldet einen Fehler, wenn eine Quelle fehlschlägt und die andere nichts findet', async () => {
     const result = await lookupIsbn('9783492704793', { online: true, fetch: fakeFetch(500, '{}') });
+    expect(result).toEqual({ status: 'error', message: 'Nichts gefunden. DNB antwortet gerade nicht.' });
+  });
+
+  it('meldet nicht «offline», wenn nur eine Quelle wegen des Netzwerks ausfällt', async () => {
+    const result = await lookupIsbn('9783492704793', { online: true, fetch: fakeFetch(fixture('dnb-notfound.xml'), new TypeError('Failed to fetch')) });
+    expect(result).toEqual({ status: 'error', message: 'Nichts gefunden. Open Library antwortet gerade nicht.' });
+  });
+
+  it('meldet einen Fehler, wenn alle Quellen mit Serverfehlern antworten', async () => {
+    const result = await lookupIsbn('9783492704793', { online: true, fetch: fakeFetch(500, 503) });
     expect(result).toEqual({ status: 'error', message: 'Die Buchdatenbanken sind gerade nicht erreichbar.' });
   });
 
@@ -177,6 +187,24 @@ describe('lookupIsbn mit Google Books', () => {
       fetch: fakeFetch(fixture('dnb-notfound.xml'), '{}', fixture('google-isbn-9781949145281.json')),
     });
     expect(result).toMatchObject({ status: 'found', sources: ['google'], data: { title: 'Curse Breaker', authors: ['Melinda Kucsera'], year: 2026 } });
+  });
+
+  it('nennt Google, wenn nur Google ausfällt (z. B. Schlüssel abgelehnt)', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    expect(await lookupIsbn('9781949145281', { online: true, fetch: fakeFetch(fixture('dnb-notfound.xml'), '{}', 403) })).toEqual({
+      status: 'error',
+      message: 'Nichts gefunden. Google Books antwortet gerade nicht.',
+    });
+  });
+
+  it('meldet mit Schlüssel «offline» nur, wenn alle drei Quellen nicht erreichbar sind', async () => {
+    vi.stubEnv('VITE_GOOGLE_BOOKS_KEY', 'test-key');
+    const down = new TypeError('Failed to fetch');
+    expect(await lookupIsbn('9781949145281', { online: true, fetch: fakeFetch(down, down, down) })).toEqual({ status: 'offline' });
+    expect(await lookupIsbn('9781949145281', { online: true, fetch: fakeFetch(down, down, '{}') })).toEqual({
+      status: 'error',
+      message: 'Nichts gefunden. DNB und Open Library antworten gerade nicht.',
+    });
   });
 
   it('meldet «nichts gefunden», wenn auch Google nichts kennt', async () => {

@@ -3,11 +3,10 @@
 // bei Google auf die Adresse der App und die Books API eingeschränkt. Ohne Schlüssel wird Google übersprungen.
 
 import { normalizeIsbn } from '../domain/isbn';
-import { words, type SearchHit, type TitleQuery } from './search';
+import { MAX_HITS_PER_SOURCE, words, type SearchHit, type TitleQuery } from './search';
 import type { BookData, LookupOptions, SeriesSuggestion } from './types';
 
 export const GOOGLE_BOOKS_URL = 'https://www.googleapis.com/books/v1/volumes';
-const MAX_RESULTS = 10;
 
 /** Schlüssel aus der Umgebung beim Build; leer = Google Books wird nicht gefragt */
 export function googleBooksKey(): string {
@@ -15,7 +14,7 @@ export function googleBooksKey(): string {
 }
 
 export function googleBooksUrl(q: string, key: string): string {
-  const params = new URLSearchParams({ q, maxResults: String(MAX_RESULTS), printType: 'books', key });
+  const params = new URLSearchParams({ q, maxResults: String(MAX_HITS_PER_SOURCE), printType: 'books', key });
   return `${GOOGLE_BOOKS_URL}?${params}`;
 }
 
