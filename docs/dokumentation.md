@@ -69,7 +69,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Fehler erscheinen direkt am Feld, der Cursor springt ins erste fehlerhafte Feld.
 - **ISBN scannen**: Knopf neben der ISBN öffnet die Kamera; die erkannte ISBN wird eingetragen und sofort nachgeschlagen (offline nur eingetragen).
 - **Nachschlagen**: Knopf neben der ISBN, füllt leere Felder aus der Deutschen Nationalbibliothek und Open Library und schlägt Serien vor (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Kommt die ISBN aus der Flohmarkt-Suche, wird automatisch nachgeschlagen.
-- **Online nach Titel und Autor suchen**: Knopf unter dem Autor-Feld, sucht mit dem eingetippten Titel und/oder Autor bei der DNB und Open Library und zeigt eine Trefferliste. Ein Tipp auf einen Treffer übernimmt ihn (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Hilft bei Büchern, deren ISBN nirgends erfasst ist (z. B. viele E-Books von Indie-Autoren).
+- **Online nach Titel und Autor suchen**: Knopf unter dem Autor-Feld, sucht mit dem eingetippten Titel und/oder Autor in den Buchdatenbanken und zeigt die Treffer in einem Popup. Ein Tipp auf einen Treffer übernimmt ihn (Details in [Abschnitt 6](#6-isbn-nachschlagen)). Hilft bei Büchern, deren ISBN nirgends erfasst ist (z. B. viele E-Books von Indie-Autoren).
 - **Duplikat-Warnung**: Ist die ISBN schon erfasst, erscheint ein Hinweis mit Link zum vorhandenen Buch. Speichern bleibt möglich (z. B. Zweitexemplar). Beim Bearbeiten wird das Buch selbst nicht als Duplikat gemeldet.
 
 ### Detailansicht
@@ -203,6 +203,7 @@ src/
     barcode.ts          Barcode-Erkennung (eingebaut oder zxing-wasm)
     install.ts          App-Installation: Angebot des Browsers abfangen, Installationsdialog
     storage.ts          Speicherstatus des Browsers
+    useModal.ts         Verhalten der Popups: Fokus, Esc, Tab bleibt im Popup
     useOnline.ts        Online/Offline-Status als React-Hook
     useIsbnLookup.ts    Nachschlagen einer ISBN als React-Hook (verwirft veraltete Ergebnisse)
     backupFile.ts       Backup-Datei speichern und teilen, Datum des letzten Backups
@@ -331,6 +332,7 @@ Umgesetzt in [`src/lookup/search.ts`](../src/lookup/search.ts). Alle Quellen wer
 - Reihenfolge: DNB, Open Library, Google Books. Kommt eine ISBN in mehreren Quellen vor, erscheint sie nur einmal; die späteren Quellen füllen nur Lücken (z. B. Verlag oder Serie).
 - **Was übernommen wird**: Titel und Autor werden ersetzt (sie waren nur Suchbegriffe). Jahr, Format, Verlag und ISBN kommen nur in **leere** Felder – eine schon eingetragene ISBN (z. B. die eines E-Books, das keine Quelle kennt) bleibt also stehen. Serienvorschläge wie beim Nachschlagen.
 - Findet das Nachschlagen eine ISBN nicht, weist die Meldung auf die Suche nach Titel und Autor hin.
+- Die Treffer erscheinen als Popup über dem Formular. «Schliessen», Esc oder ein Tipp daneben schliesst es, ohne etwas zu ändern.
 - Fällt eine Quelle aus, erscheinen die Treffer der übrigen mit dem Hinweis «… antwortet gerade nicht. Es können Treffer fehlen.».
 - Fehlerfälle wie beim Nachschlagen; bei keinem Treffer: «Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen …».
 - Ohne Google-Schlüssel wird z. B. «The Wandering Inn» nicht gefunden (DNB und Open Library kennen es nicht oder ohne Angaben).
@@ -473,7 +475,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 779 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 782 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -504,7 +506,7 @@ Hinweise:
 | `src/lookup/openLibrary.test.ts` | Open-Library-Auswertung mit echten Antworten, Formate |
 | `src/lookup/seriesSuggestions.test.ts` | Bereinigung und Verlagsreihen-Filter |
 | `src/lookup/search.test.ts` | Suche nach Titel/Autor mit echten Antworten (DNB «Kinder des Nebels», Open Library «Curse Breaker»), Adressen, doppelte ISBNs, Fehler |
-| `src/pages/titleSearch.pages.test.tsx` | Suche im Formular: Treffer übernehmen und speichern, eigene ISBN bleibt, Meldungen, Schliessen |
+| `src/pages/titleSearch.pages.test.tsx` | Suche im Formular: Treffer übernehmen und speichern, eigene ISBN bleibt, Meldungen, Popup (Fokus, Schliessen) |
 | `src/lookup/googleBooks.test.ts` | Google Books mit echten Antworten («The Wandering Inn», «Curse Breaker»): Schlüssel, Serie im Titel, ISBN-10/13, Kontingent aufgebraucht |
 | `src/lookup/lookup.test.ts` | Zusammenführen der Quellen, offline, Zeitüberschreitung, Fehler |
 | `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |

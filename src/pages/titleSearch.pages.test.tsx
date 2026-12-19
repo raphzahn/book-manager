@@ -11,8 +11,9 @@ import { db } from '../db/db';
 const fixture = (name: string) => readFileSync(resolve(import.meta.dirname, '../lookup/fixtures', name), 'utf8');
 const main = () => within(screen.getByRole('main'));
 const searchButton = () => main().getByRole('button', { name: 'Online nach Titel und Autor suchen' });
-const results = () => screen.findByRole('region', { name: 'Suchergebnisse' });
+const results = () => screen.findByRole('dialog', { name: 'Suchergebnisse' });
 
+type User = ReturnType<typeof renderApp>['user'];
 type Reply = string | Error | number | Promise<Response>;
 function stubFetch(dnb: Reply, ol: Reply, google: Reply = '{}') {
   const fetch = vi.fn(async (url: string) => {
@@ -64,7 +65,7 @@ describe('Online nach Titel und Autor suchen', () => {
     expect(fetch.mock.calls.map(([url]) => String(url)).some((u) => u.includes('title=curse+breaker') && u.includes('author=kucsera'))).toBe(true);
 
     await user.click(list.getByRole('button', { name: /Curse Breaker Darkens/ }));
-    expect(screen.queryByRole('region', { name: 'Suchergebnisse' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Suchergebnisse' })).not.toBeInTheDocument();
     expect(main().getByLabelText(/Titel/)).toHaveValue('Curse Breaker Darkens');
     expect(main().getByLabelText('Autor(en)')).toHaveValue('Melinda Kucsera');
     expect(main().getByLabelText('ISBN')).toHaveValue('9781949145281');
@@ -171,14 +172,37 @@ describe('Online nach Titel und Autor suchen', () => {
     expect(within(await results()).queryByText(/gerade nicht/)).not.toBeInTheDocument();
   });
 
-  it('schliesst die Trefferliste ohne etwas zu ändern', async () => {
+  it.each([
+    ['«Schliessen»', async (user: User, dialog: HTMLElement) => user.click(within(dialog).getByRole('button', { name: 'Schliessen' }))],
+    ['Esc', async (user: User) => user.keyboard('{Escape}')],
+    ['Klick neben das Popup', async (user: User, dialog: HTMLElement) => user.click(dialog.parentElement!)],
+  ])('schliesst das Popup mit %s, ohne etwas zu ändern', async (_, close) => {
     stubFetch(fixture('dnb-notfound.xml'), fixture('ol-search-curse-breaker.json'));
     const { user } = renderApp('/buecher/neu');
     await user.type(main().getByLabelText(/Titel/), 'curse breaker');
     await user.click(searchButton());
-    await user.click(within(await results()).getByRole('button', { name: 'Schliessen' }));
-    expect(screen.queryByRole('region', { name: 'Suchergebnisse' })).not.toBeInTheDocument();
+    await close(user, await results());
+    expect(searchButton()).toHaveFocus();
+    expect(screen.queryByRole('dialog', { name: 'Suchergebnisse' })).not.toBeInTheDocument();
     expect(main().getByLabelText(/Titel/)).toHaveValue('curse breaker');
+  });
+
+  it('liegt als Popup über der Seite, hält den Fokus im Popup und bleibt bei Klicks hinein offen', async () => {
+    stubFetch(fixture('dnb-notfound.xml'), fixture('ol-search-curse-breaker.json'));
+    const { user } = renderApp('/buecher/neu');
+    await user.type(main().getByLabelText(/Titel/), 'curse breaker');
+    await user.click(searchButton());
+    const dialog = await results();
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('main')).not.toContainElement(dialog);
+    const close = within(dialog).getByRole('button', { name: 'Schliessen' });
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(within(dialog).getAllByRole('button').at(-1)).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.click(within(dialog).getByText(/6 Treffer/));
+    expect(dialog).toBeInTheDocument();
   });
 
   it('findet mit Schlüssel «The Wandering Inn» bei Google Books, mit Serie, und speichert die Quelle', async () => {

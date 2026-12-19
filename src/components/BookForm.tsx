@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { FORMATS, parseBookForm, type BookFormErrors, type BookFormValues, type BookInput } from '../domain/bookForm';
@@ -9,6 +10,7 @@ import type { EditionSource } from '../db/types';
 import { lookupIsbn, noAnswerText, type LookupResult } from '../lookup/lookup';
 import { hasSearchTerms, searchBooks, type SearchHit, type SearchResult } from '../lookup/search';
 import type { BookData, SeriesSuggestion } from '../lookup/types';
+import { useModal } from '../lib/useModal';
 import { useOnline } from '../lib/useOnline';
 import { buttonClass, inputClass } from './ui';
 import { BarcodeScanner } from './BarcodeScanner';
@@ -72,6 +74,7 @@ export function BookForm({
   const [suggestions, setSuggestions] = useState<{ series: SeriesSuggestion; selected: boolean }[]>([]);
   const [scannerOpen, setScannerOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const valuesRef = useRef(values);
   valuesRef.current = values;
   const autoLookupDone = useRef(false);
@@ -125,9 +128,15 @@ export function BookForm({
     setTitleSearch({ state: 'done', result });
   };
 
+  const closeTitleSearch = () => {
+    setTitleSearch({ state: 'idle' });
+    // Der Knopf war während der Suche gesperrt und hat dabei im Browser den Fokus verloren
+    searchButtonRef.current?.focus();
+  };
+
   const chooseHit = (hit: SearchHit) => {
     const filled = applyData(hit, ['title', 'authors']);
-    setTitleSearch({ state: 'idle' });
+    closeTitleSearch();
     setLookup({ state: 'done', result: { status: 'found', data: hit, sources: [hit.source] }, filled });
   };
 
@@ -198,6 +207,7 @@ export function BookForm({
 
       {enableLookup && (
         <button
+          ref={searchButtonRef}
           type="button"
           onClick={runTitleSearch}
           disabled={!online || titleSearch.state === 'loading' || !hasSearchTerms({ title: values.title, author: values.authors })}
@@ -208,7 +218,7 @@ export function BookForm({
       )}
 
       {enableLookup && titleSearch.state === 'done' && (
-        <TitleSearchResults result={titleSearch.result} onChoose={chooseHit} onClose={() => setTitleSearch({ state: 'idle' })} />
+        <TitleSearchResults result={titleSearch.result} onChoose={chooseHit} onClose={closeTitleSearch} />
       )}
 
       <div className="grid grid-cols-2 gap-3">
@@ -408,44 +418,59 @@ const SOURCE_SHORT: Record<SearchHit['source'], string> = { dnb: 'DNB', openlibr
 const hitDetails = (hit: SearchHit) =>
   [hit.authors.join(', '), hit.year, hit.format, hit.publisher].filter(Boolean).join(' · ');
 
+/** Trefferliste als Popup über dem Formular; nur die Liste scrollt, «Schliessen» bleibt sichtbar */
 function TitleSearchResults({ result, onChoose, onClose }: { result: SearchResult; onChoose: (hit: SearchHit) => void; onClose: () => void }) {
-  return (
-    <section aria-label="Suchergebnisse" className="rounded-xl border border-stone-200 bg-white p-3 text-sm dark:border-stone-800 dark:bg-stone-900">
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="font-semibold">
-          {result.status === 'found' ? `${result.hits.length} Treffer – tippe auf das passende Buch` : 'Suchergebnis'}
-        </p>
-        <button type="button" onClick={onClose} className="font-semibold underline">
-          Schliessen
-        </button>
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useModal(true, dialogRef, closeRef, onClose);
+
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:items-center" onClick={onClose}>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Suchergebnisse"
+        onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-2xl bg-white p-4 text-sm shadow-xl dark:bg-stone-900"
+      >
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <p className="font-semibold">
+            {result.status === 'found' ? `${result.hits.length} Treffer – tippe auf das passende Buch` : 'Suchergebnis'}
+          </p>
+          <button ref={closeRef} type="button" onClick={onClose} className="font-semibold underline">
+            Schliessen
+          </button>
+        </div>
+        {result.status === 'found' && result.failed.length > 0 && (
+          <p className="mb-2 rounded-lg bg-amber-50 p-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+            {noAnswerText(result.failed)}. Es können Treffer fehlen.
+          </p>
+        )}
+        {result.status === 'found' ? (
+          <ul className="overflow-y-auto overscroll-contain divide-y divide-stone-200 dark:divide-stone-800">
+            {result.hits.map((hit, index) => (
+              <li key={`${hit.source}-${hit.isbn13 ?? index}-${index}`}>
+                <button type="button" onClick={() => onChoose(hit)} className="w-full py-2 text-left">
+                  <span className="block font-medium">{hit.title}</span>
+                  <span className="block text-stone-500 dark:text-stone-400">{hitDetails(hit) || 'keine weiteren Angaben'}</span>
+                  <span className="block text-xs text-stone-400">
+                    {hit.isbn13 ? `ISBN ${hit.isbn13}` : 'ohne ISBN'} · {SOURCE_SHORT[hit.source]}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            {result.status === 'not-found' && 'Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen – oder die Angaben von Hand eintragen.'}
+            {result.status === 'offline' && 'Keine Internetverbindung.'}
+            {result.status === 'error' && `${result.message} Bitte später erneut versuchen.`}
+          </p>
+        )}
       </div>
-      {result.status === 'found' && result.failed.length > 0 && (
-        <p className="mb-2 rounded-lg bg-amber-50 p-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          {noAnswerText(result.failed)}. Es können Treffer fehlen.
-        </p>
-      )}
-      {result.status === 'found' ? (
-        <ul className="divide-y divide-stone-200 dark:divide-stone-800">
-          {result.hits.map((hit, index) => (
-            <li key={`${hit.source}-${hit.isbn13 ?? index}-${index}`}>
-              <button type="button" onClick={() => onChoose(hit)} className="w-full py-2 text-left">
-                <span className="block font-medium">{hit.title}</span>
-                <span className="block text-stone-500 dark:text-stone-400">{hitDetails(hit) || 'keine weiteren Angaben'}</span>
-                <span className="block text-xs text-stone-400">
-                  {hit.isbn13 ? `ISBN ${hit.isbn13}` : 'ohne ISBN'} · {SOURCE_SHORT[hit.source]}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>
-          {result.status === 'not-found' && 'Nichts gefunden. Weniger Wörter oder nur den Nachnamen versuchen – oder die Angaben von Hand eintragen.'}
-          {result.status === 'offline' && 'Keine Internetverbindung.'}
-          {result.status === 'error' && `${result.message} Bitte später erneut versuchen.`}
-        </p>
-      )}
-    </section>
+    </div>,
+    document.body,
   );
 }
 
