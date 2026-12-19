@@ -18,6 +18,8 @@ export interface BookSummary {
   notes: string;
   /** Mindestens ein aktives Exemplar vorhanden */
   owned: boolean;
+  /** Zeitpunkt der Erfassung (für «zuletzt erfasst») */
+  createdAt: string;
 }
 
 const now = () => new Date().toISOString();
@@ -38,6 +40,7 @@ function summarize(work: Work, editions: Edition[], copies: Copy[]): BookSummary
     format: main?.format ?? '',
     notes: work.notes,
     owned: copies.some((c) => editionIds.has(c.editionId)),
+    createdAt: work.createdAt,
   };
 }
 

@@ -36,6 +36,7 @@ describe('createBook', () => {
       format: 'Taschenbuch',
       notes: '',
       owned: true,
+      createdAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
     });
   });
 

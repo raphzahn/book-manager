@@ -128,6 +128,10 @@ function BetaControls({ urls, navigate, currentBooks, currentSeries }: BetaContr
       <p className="mb-3 text-sm text-stone-500 dark:text-stone-400">
         Du nutzt die Beta-Version mit eigenen Daten. Die stabile Version und ihre Daten bleiben unverändert.
       </p>
+      <p className="mb-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        Was du in der Beta erfasst oder änderst, bleibt beim Zurückwechseln hier. Zum Mitnehmen: oben ein Backup speichern und
+        es in der stabilen Version wiederherstellen.
+      </p>
 
       {message && (
         <p

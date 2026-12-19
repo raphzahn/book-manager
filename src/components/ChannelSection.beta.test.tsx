@@ -193,6 +193,11 @@ function renderSection(currentBooks = 0, currentSeries = 0) {
 }
 
 describe('Einstellungen der Beta', () => {
+  it('weist vor dem Zurückwechseln darauf hin, dass Änderungen in der Beta bleiben', () => {
+    renderSection();
+    expect(screen.getByText(/bleibt beim Zurückwechseln hier/)).toHaveTextContent(/Backup speichern und es in der stabilen Version wiederherstellen/);
+  });
+
   it('wechselt zurück zur stabilen Version und vergisst die Wahl der Beta', async () => {
     localStorage.setItem(CHANNEL_PREFERENCE_KEY, 'beta');
     const { navigate, user } = renderSection();

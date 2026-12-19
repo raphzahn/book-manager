@@ -48,9 +48,12 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Hinweis **«Als App installieren»** mit Knopf, solange die App noch nicht installiert ist und der Browser die Installation anbietet; lässt sich mit ✕ dauerhaft ausblenden.
 
 ### Bücher
-- Liste aller erfassten Bücher, alphabetisch, mit Autor, Jahr und Besitz-Status
+- Liste aller erfassten Bücher mit Autor, Jahr und Besitz-Status
 - Zähler «X Bücher erfasst, Y vorhanden»
 - Suchfeld als Filter (gleiche Suche wie auf dem Flohmarkt)
+- **Filter** «Alle», «Vorhanden» (mit Exemplar) und «Gesucht» (ohne Exemplar), jeweils mit Anzahl passend zur aktuellen Suche
+- **Sortieren** nach Titel (Voreinstellung), Autor (Nachname = letztes Wort des ersten Autors), Jahr (neueste zuerst) oder «Zuletzt erfasst». Titel werden wie im Deutschen verglichen (Umlaute, Gross-/Kleinschreibung egal, «Band 2» vor «Band 10»); Bücher ohne Autor bzw. Jahr stehen am Ende, gleiche Werte nach Titel.
+- Sortierung und Filter bleiben gespeichert, bis man sie ändert (pro Version, die Beta merkt sich ihre eigene Wahl)
 
 ### Buch erfassen und bearbeiten
 | Feld | Pflicht | Prüfung |
@@ -79,7 +82,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Anzahl Bücher, Serien, Ausgaben und Exemplare (ohne gelöschte Einträge)
 - **Backup** (siehe [Abschnitt 8](#8-backup)): als Datei speichern, teilen, wiederherstellen; Anzeige des letzten Backups mit Erinnerung nach 30 Tagen
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Die Daten liegen nur im Speicher des Browsers auf dem Gerät. Ohne diese Freigabe darf der Browser sie von selbst löschen, etwa wenn der Gerätespeicher knapp wird oder die Seite lange nicht genutzt wurde; mit der Freigabe löscht er sie nie automatisch. Empfohlen: nach der Installation einmal antippen (bei installierten Apps erteilt Chrome die Freigabe meist ohne Rückfrage). Gegen Deinstallation oder das Löschen der Browserdaten schützt nur ein Backup.
-- **Beta-Version** (siehe [Abschnitt 10](#10-beta-version)): zur Beta wechseln bzw. in der Beta zurück zur stabilen Version; in der Beta zusätzlich «Sammlung erneut übernehmen …»
+- **Beta-Version** (siehe [Abschnitt 10](#10-beta-version)): zur Beta wechseln bzw. in der Beta zurück zur stabilen Version, mit dem Hinweis, dass Änderungen in der Beta bleiben; in der Beta zusätzlich «Sammlung erneut übernehmen …»
 - **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Vorher erscheint ein **Popup** mit der Anzahl betroffener Bücher und Serien, das mit «Alles löschen» bestätigt werden muss; «Abbrechen», Esc oder ein Tipp neben das Popup brechen ab. Bei leerer Datenbank ist der Knopf gesperrt.
 - **Version** der App (in der Beta mit dem Zusatz «(Beta)»)
 
@@ -180,6 +183,7 @@ src/
   domain/
     isbn.ts             normalizeIsbn, Prüfziffern, ISBN-10 → 13
     search.ts           matchesQuery, filterBooks
+    bookList.ts         Bücherliste sortieren (Titel, Autor, Jahr, zuletzt erfasst) und nach Besitz filtern
     bookForm.ts         parseBookForm, toFormValues, Formate
     seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
     seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
@@ -199,6 +203,7 @@ src/
     useOnline.ts        Online/Offline-Status als React-Hook
     useIsbnLookup.ts    Nachschlagen einer ISBN als React-Hook (verwirft veraltete Ergebnisse)
     backupFile.ts       Backup-Datei speichern und teilen, Datum des letzten Backups
+    bookListPrefs.ts    Gewählte Sortierung und Filter der Bücherliste merken
     channel.ts          Kanal (stabil/Beta): Datenbank-Name, Adressen, gewählter Kanal, Weiterleitung
   test/                 Test-Setup und Helfer (renderApp, resetDb)
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
@@ -433,7 +438,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 645 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 703 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -449,6 +454,9 @@ Hinweise:
 | `src/lib/backupFile.test.ts` | Datei speichern und teilen, Datum des letzten Backups |
 | `src/pages/backup.pages.test.tsx` | Backup in den Einstellungen: speichern, teilen, wiederherstellen mit Popup, Erinnerung |
 | `src/components/BackupSection.test.tsx` | Ladezustand und Fehler beim Wiederherstellen |
+| `src/domain/bookList.test.ts` | Sortieren nach Titel, Autor, Jahr, Erfassung; leere Werte am Ende; Filter vorhanden/gesucht |
+| `src/lib/bookListPrefs.test.ts` | Wahl merken, kaputte oder unbekannte Werte, ohne Speicher |
+| `src/pages/bookList.pages.test.tsx` | Bücherliste: Sortieren, Filter mit Anzahl, zusammen mit der Suche, Hinweise, Wahl bleibt erhalten |
 | `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
 | `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
