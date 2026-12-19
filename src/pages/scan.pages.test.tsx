@@ -46,13 +46,14 @@ describe('Scannen auf dem Flohmarkt', () => {
     await user.click(screen.getByRole('button', { name: 'Barcode scannen' }));
     expect(await main().findByText('✓ vorhanden')).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Barcode scannen' })).not.toBeInTheDocument();
-    expect(screen.getByRole('searchbox')).toHaveValue('9783492704793');
+    expect(main().getByText('ISBN 9783492704793')).toBeInTheDocument();
   });
 
   it('bietet bei unbekanntem Buch das Erfassen an – mit automatischem Nachschlagen', async () => {
     const { user } = renderApp('/');
     await user.click(screen.getByRole('button', { name: 'Barcode scannen' }));
     expect(await main().findByText('✗ Nicht in deiner Sammlung')).toBeInTheDocument();
+    expect(main().getByText('Kein Buch mit der ISBN 9783492704793.')).toBeInTheDocument();
     await user.click(main().getByRole('link', { name: 'Als neues Buch erfassen' }));
     expect(await main().findByText('✓ Gefunden')).toBeInTheDocument();
     expect(main().getByLabelText(/Titel/)).toHaveValue('Kinder des Nebels');
@@ -65,7 +66,7 @@ describe('Scannen auf dem Flohmarkt', () => {
     expect(await screen.findByText(/das ist keine ISBN/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Schliessen' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('searchbox')).toHaveValue('');
+    expect(main().getByText(/Scanne den Barcode/)).toBeInTheDocument();
   });
 });
 

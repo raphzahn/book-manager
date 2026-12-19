@@ -22,15 +22,11 @@ export function SearchField({
   onChange,
   label,
   placeholder,
-  autoFocus,
-  large,
 }: {
   value: string;
   onChange: (value: string) => void;
   label: string;
   placeholder: string;
-  autoFocus?: boolean;
-  large?: boolean;
 }) {
   return (
     <label className="relative block">
@@ -43,10 +39,9 @@ export function SearchField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        autoFocus={autoFocus}
         enterKeyHint="search"
         autoComplete="off"
-        className={`${large ? 'h-14 text-lg' : 'h-12 text-base'} w-full rounded-2xl border border-stone-300 bg-white pr-4 pl-12 placeholder:text-stone-400 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none dark:border-stone-700 dark:bg-stone-900`}
+        className="h-12 w-full rounded-2xl border border-stone-300 bg-white pr-4 pl-12 text-base placeholder:text-stone-400 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none dark:border-stone-700 dark:bg-stone-900"
       />
     </label>
   );

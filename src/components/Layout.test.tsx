@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import { createBook } from '../db/books';
 import { renderApp, resetDb } from '../test/render';
 
 beforeEach(resetDb);
@@ -32,14 +33,14 @@ describe('Navigation', () => {
   });
 
   it('scrollt beim Seitenwechsel nach oben, aber nicht beim Tippen in die Suche', async () => {
+    await createBook({ title: 'Momo', authors: [], year: null, isbn: null, publisher: '', format: '', owned: true, notes: '' });
     const scrollTo = vi.mocked(window.scrollTo);
     const { user } = renderApp();
     scrollTo.mockClear();
     await user.click(screen.getByRole('link', { name: 'Bücher' }));
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
-    await user.click(screen.getByRole('link', { name: 'Flohmarkt' }));
     scrollTo.mockClear();
-    await user.type(screen.getByRole('searchbox'), 'abc');
+    await user.type(await screen.findByRole('searchbox'), 'abc');
     expect(scrollTo).not.toHaveBeenCalled();
   });
 

@@ -37,8 +37,8 @@ async function sandersonCollection() {
   nebelId = await createSeries({ name: 'Die Nebelgeborenen', authors: ['Brandon Sanderson'], totalVolumes: 6, status: 'completed', notes: '' });
   waxId = await createSeries({ name: 'Wax und Wayne', authors: ['Brandon Sanderson'], totalVolumes: 4, status: 'completed', notes: '' });
   await addToSeries(nebelId, await createBook(book('Kinder des Nebels', true, '9780000000019')), '1');
-  await addToSeries(nebelId, await createBook(book('Krieger des Feuers', false)), '2');
-  const hueter = await createBook(book('Hüter des Gesetzes'));
+  await addToSeries(nebelId, await createBook(book('Krieger des Feuers', false, '9780000000026')), '2');
+  const hueter = await createBook(book('Hüter des Gesetzes', true, '9780000000040'));
   await addToSeries(nebelId, hueter, '4');
   await addToSeries(waxId, hueter, '1');
 }
@@ -56,7 +56,7 @@ afterEach(() => {
 describe('Treffer mit Serie', () => {
   it('zeigt Serie, Band, Bandleiste und fehlende Bände', async () => {
     await sandersonCollection();
-    renderApp('/?q=kinder');
+    renderApp('/?q=9780000000019');
     const seriesLink = await main().findByRole('link', { name: 'Die Nebelgeborenen · Bd. 1' });
     expect(seriesLink).toHaveAttribute('href', `/serien/${nebelId}`);
     const strip = main().getByRole('list', { name: 'Bände der Serie' });
@@ -75,14 +75,14 @@ describe('Treffer mit Serie', () => {
 
   it('hebt einen gesuchten Band hervor (erfasst, aber nicht vorhanden)', async () => {
     await sandersonCollection();
-    renderApp('/?q=krieger');
+    renderApp('/?q=9780000000026');
     expect(await main().findByText('★ Gesucht – dieser Band fehlt dir noch')).toBeInTheDocument();
     expect(main().getByText('✗ nicht vorhanden')).toBeInTheDocument();
   });
 
   it('zeigt alle Serien eines Buchs', async () => {
     await sandersonCollection();
-    renderApp('/?q=hüter');
+    renderApp('/?q=9780000000040');
     expect(await main().findByRole('link', { name: 'Die Nebelgeborenen · Bd. 4' })).toBeInTheDocument();
     expect(main().getByRole('link', { name: 'Wax und Wayne · Bd. 1' })).toBeInTheDocument();
     expect(main().getByText('1/4 vorhanden · Es fehlen: 2, 3, 4')).toBeInTheDocument();
@@ -90,56 +90,26 @@ describe('Treffer mit Serie', () => {
 
   it('meldet eine vollständige Serie', async () => {
     const id = await createSeries({ name: 'Zweiteiler', authors: [], totalVolumes: 2, status: 'completed', notes: '' });
-    await addToSeries(id, await createBook(book('Teil Eins')), '1');
+    await addToSeries(id, await createBook(book('Teil Eins', true, '9780000000019')), '1');
     await addToSeries(id, await createBook(book('Teil Zwei')), '2');
-    renderApp('/?q=teil eins');
+    renderApp('/?q=9780000000019');
     expect(await main().findByText('2/2 vorhanden · Serie vollständig ✓')).toBeInTheDocument();
   });
 
   it('zeigt Bände ohne Nummer mit Strich in der Bandleiste', async () => {
     const id = await createSeries({ name: 'Begleitbände', authors: [], totalVolumes: null, status: 'unknown', notes: '' });
-    await addToSeries(id, await createBook(book('Der Atlas')), '');
-    renderApp('/?q=atlas');
+    await addToSeries(id, await createBook(book('Der Atlas', true, '9780000000019')), '');
+    renderApp('/?q=9780000000019');
     const strip = await main().findByRole('list', { name: 'Bände der Serie' });
     expect(within(strip).getByLabelText('ohne Nr.: vorhanden (dieses Buch)')).toHaveTextContent('–✓');
   });
 
   it('zeigt bei Büchern ohne Serie keine Bandleiste und kein «Gesucht»', async () => {
-    await createBook(book('Der Marsianer', false));
-    renderApp('/?q=marsianer');
+    await createBook(book('Der Marsianer', false, '9780000000019'));
+    renderApp('/?q=9780000000019');
     expect(await main().findByText('Der Marsianer')).toBeInTheDocument();
     expect(main().queryByRole('list', { name: 'Bände der Serie' })).not.toBeInTheDocument();
     expect(main().queryByText(/Gesucht/)).not.toBeInTheDocument();
-  });
-});
-
-describe('Serien in der Suche', () => {
-  it('findet Serien mit Fortschritt und fehlenden Bänden', async () => {
-    await sandersonCollection();
-    renderApp('/?q=wax');
-    const section = await main().findByRole('region', { name: 'Serien' });
-    expect(within(section).getByRole('link', { name: 'Wax und Wayne' })).toHaveAttribute('href', `/serien/${waxId}`);
-    expect(within(section).getByRole('progressbar', { name: 'Fortschritt Wax und Wayne' })).toHaveAttribute('aria-valuenow', '1');
-    expect(within(section).getByText('Es fehlen: 2, 3, 4')).toBeInTheDocument();
-    // Eine passende Serie zählt als Treffer: keine «Nicht in deiner Sammlung»-Meldung
-    expect(main().queryByText('✗ Nicht in deiner Sammlung')).not.toBeInTheDocument();
-  });
-
-  it('zeigt Bücher und Serien gemeinsam', async () => {
-    await sandersonCollection();
-    renderApp('/?q=nebel');
-    expect(await main().findByRole('region', { name: 'Bücher' })).toHaveTextContent('Kinder des Nebels');
-    expect(main().getByRole('region', { name: 'Serien' })).toHaveTextContent('Die Nebelgeborenen');
-  });
-
-  it('meldet vollständige und leere Serien', async () => {
-    const full = await createSeries({ name: 'Fertige Reihe', authors: [], totalVolumes: 1, status: 'completed', notes: '' });
-    await addToSeries(full, await createBook(book('Einzig')), '1');
-    await createSeries({ name: 'Leere Reihe', authors: [], totalVolumes: null, status: 'unknown', notes: '' });
-    renderApp('/?q=reihe');
-    const section = await main().findByRole('region', { name: 'Serien' });
-    expect(within(section).getByText('Serie vollständig ✓')).toBeInTheDocument();
-    expect(within(section).getByText('Noch keine Bände erfasst')).toBeInTheDocument();
   });
 });
 
@@ -212,13 +182,11 @@ describe('Unbekannte ISBN nachschlagen', () => {
     expect(main().getByRole('link', { name: 'Als neues Buch erfassen' })).toBeInTheDocument();
   });
 
-  it('schlägt nicht nach, wenn das Buch schon erfasst ist oder die Suche keine ISBN ist', async () => {
+  it('schlägt nicht nach, wenn das Buch schon erfasst ist', async () => {
     const fetch = stubLookup(fixture('dnb-9783492704793.xml'));
     await createBook(book('Kinder des Nebels', true, '9783492704793'));
     renderApp('/?q=9783492704793');
     expect(await main().findByText('✓ vorhanden')).toBeInTheDocument();
-    renderApp('/?q=unbekannter titel');
-    expect(await screen.findAllByText('✗ Nicht in deiner Sammlung')).toHaveLength(1);
     expect(fetch).not.toHaveBeenCalled();
   });
 });

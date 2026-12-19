@@ -1,7 +1,6 @@
 // Flohmarkt-Logik: Serien-Kontext zu Treffern und Abgleich unbekannter Bücher mit den eigenen Serien.
 // Reine Funktionen ohne Datenbank.
 
-import { matchesQuery } from './search';
 import { formatVolume, parseVolumeNumber, type SeriesSlot, type SeriesStatus, type SlotState } from './seriesStatus';
 
 /** Eine eigene Serie mit Fortschritt (passt zu SeriesOverview aus der Datenbank) */
@@ -38,11 +37,6 @@ export function seriesContextByBook(seriesList: OwnSeries[]): Map<string, BookSe
     }
   }
   return result;
-}
-
-/** Serien, deren Name oder Autor zur Suche passt (gleiche Regeln wie bei Büchern) */
-export function filterSeries<T extends OwnSeries>(seriesList: T[], query: string): T[] {
-  return seriesList.filter((s) => matchesQuery({ title: s.name, authors: s.authors, isbns: [] }, query));
 }
 
 /**

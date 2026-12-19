@@ -11,7 +11,7 @@ import { normalizeIsbn } from '../domain/isbn';
 
 /**
  * Neues Buch erfassen. Über die Adresse vorbelegbar:
- * - ?q=…            aus der Flohmarkt-Suche (ISBN → ISBN-Feld, sonst Titel)
+ * - ?q=…            vom Flohmarkt (gescannte ISBN → ISBN-Feld, anderer Text → Titel)
  * - ?serie=ID&band=N direkt einer Serie zuordnen (Autoren der Serie werden übernommen)
  * Ist eine gültige ISBN vorbelegt, wird sie sofort nachgeschlagen.
  */

@@ -25,16 +25,14 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 ## 1. Funktionen
 
 ### Flohmarkt (Startseite)
-- Grosses Suchfeld für Titel, Autor, Serie oder ISBN, beim Öffnen direkt aktiv
-- **Barcode scannen** (Knopf neben dem Suchfeld): Kamera auf den Barcode der Buchrückseite halten; die erkannte ISBN landet im Suchfeld und zeigt sofort ✓ / ✗. Details in [Abschnitt 7](#7-barcode-scan).
-- Jeder Treffer zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**. Gehört das Buch zu Serien, steht darunter pro Serie:
+- **Barcode scannen**: Kamera auf den Barcode der Buchrückseite halten; zur erkannten ISBN erscheint sofort ✓ / ✗. Nach Titel, Autor oder eingetippter ISBN sucht man unter «Bücher». Details in [Abschnitt 7](#7-barcode-scan).
+- Das gefundene Buch zeigt deutlich **✓ vorhanden** oder **✗ nicht vorhanden**. Gehört das Buch zu Serien, steht darunter pro Serie:
   - Name und Band, z. B. «Die Nebelgeborenen · Bd. 4» (Link zur Serie)
   - eine **Bandleiste** mit einem Kästchen pro Band (✓ vorhanden, ✗ fehlt, ? unbekannt); der Band dieses Buchs ist hervorgehoben
   - «3/7 vorhanden · Es fehlen: 3, 5, 6, 7» bzw. «Serie vollständig ✓»
 - Ein erfasstes, aber nicht vorhandenes Buch einer Serie wird als **«★ Gesucht – dieser Band fehlt dir noch»** hervorgehoben.
-- **Serien** werden ebenfalls gefunden (Name oder Autor): mit Fortschrittsbalken, Bandleiste und fehlenden Bänden.
-- Kein Treffer: «✗ Nicht in deiner Sammlung» mit Knopf **Als neues Buch erfassen**. Der Suchbegriff wird übernommen: eine ISBN ins ISBN-Feld, sonst in den Titel.
-- **Unbekannte ISBN** (z. B. gescannt): Die App schlägt sie im Internet nach, zeigt Titel und Autor und vergleicht die Serie mit deinen Serien:
+- ISBN nicht erfasst: «✗ Nicht in deiner Sammlung» mit Knopf **Als neues Buch erfassen**; die ISBN wird ins Formular übernommen.
+- **Unbekannte ISBN**: Die App schlägt sie im Internet nach, zeigt Titel und Autor und vergleicht die Serie mit deinen Serien:
 
   | Meldung | Bedeutung |
   |---|---|
@@ -44,13 +42,13 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
   | Teil der Serie «…» | Serie, die du nicht sammelst |
 
   Offline erscheint stattdessen ein Hinweis; die Prüfung der eigenen Sammlung funktioniert immer.
-- Die Suche steht in der Adresse (`#/?q=…`) und bleibt erhalten, wenn man ein Buch öffnet und zurückgeht.
+- Die gescannte ISBN steht in der Adresse (`#/?q=…`) und bleibt erhalten, wenn man ein Buch öffnet und zurückgeht.
 - Hinweis **«Als App installieren»** mit Knopf, solange die App noch nicht installiert ist und der Browser die Installation anbietet; lässt sich mit ✕ dauerhaft ausblenden.
 
 ### Bücher
 - Liste aller erfassten Bücher mit Autor, Jahr und Besitz-Status
 - Zähler «X Bücher erfasst, Y vorhanden»
-- Suchfeld als Filter (gleiche Suche wie auf dem Flohmarkt)
+- Suchfeld als Filter nach Titel, Autor oder ISBN (Details in [Abschnitt 5](#5-suche))
 - **Filter** «Alle», «Vorhanden» (mit Exemplar) und «Gesucht» (ohne Exemplar), jeweils mit Anzahl passend zur aktuellen Suche
 - **Sortieren** nach Titel (Voreinstellung), Autor (Nachname = letztes Wort des ersten Autors), Jahr (neueste zuerst) oder «Zuletzt erfasst». Titel werden wie im Deutschen verglichen (Umlaute, Gross-/Kleinschreibung egal, «Band 2» vor «Band 10»); Bücher ohne Autor bzw. Jahr stehen am Ende, gleiche Werte nach Titel.
 - Sortierung und Filter bleiben gespeichert, bis man sie ändert (pro Version, die Beta merkt sich ihre eigene Wahl)
@@ -188,7 +186,7 @@ src/
     bookForm.ts         parseBookForm, toFormValues, Formate
     seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
     seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
-    fleaMarket.ts       Serien-Kontext zu Treffern, Seriensuche, Abgleich mit eigenen Serien
+    fleaMarket.ts       Serien-Kontext zu Treffern, Abgleich mit eigenen Serien
     backup.ts           Backup-Format: erstellen, prüfen, lesen
   lookup/
     lookup.ts           lookupIsbn: beide Quellen abfragen und zusammenführen
@@ -223,7 +221,7 @@ start.md                Ursprüngliche Projektbeschreibung
 
 | Adresse | Seite |
 |---|---|
-| `#/` (optional `?q=…`) | Flohmarkt |
+| `#/` (optional `?q=<ISBN>`) | Flohmarkt |
 | `#/buecher` (optional `?q=…`) | Bücherliste |
 | `#/buecher/neu` (optional `?q=…` zum Vorbelegen) | Buch erfassen |
 | `#/buecher/:id` | Detailansicht |
@@ -268,7 +266,7 @@ Regeln:
 
 ## 5. Suche
 
-Umgesetzt in [`src/domain/search.ts`](../src/domain/search.ts), genutzt auf der Flohmarkt- und der Bücher-Seite.
+Umgesetzt in [`src/domain/search.ts`](../src/domain/search.ts), genutzt auf der Bücher-Seite.
 
 | Eingabe | Verhalten | Beispiel |
 |---|---|---|
@@ -278,7 +276,7 @@ Umgesetzt in [`src/domain/search.ts`](../src/domain/search.ts), genutzt auf der 
 
 - **Umlaute**: «hüter», «huter» und «hueter» finden dasselbe. ß wird wie «ss» behandelt, Akzente werden ignoriert (é → e).
 - **Gross-/Kleinschreibung und Satzzeichen** spielen keine Rolle.
-- **Wortteile** werden gefunden: «geborenen» findet «Nebelgeborenen». Dafür findet «der» auch «Sanderson». Das ist gewollt: Auf dem Flohmarkt ist ein Treffer zu viel harmloser als ein übersehenes Buch.
+- **Wortteile** werden gefunden: «geborenen» findet «Nebelgeborenen». Dafür findet «der» auch «Sanderson». Das ist gewollt: Ein Treffer zu viel ist harmloser als ein übersehenes Buch.
 
 ---
 
@@ -355,12 +353,12 @@ Umgesetzt in [`src/lookup/googleBooks.ts`](../src/lookup/googleBooks.ts). Google
 
 Umgesetzt in [`src/components/BarcodeScanner.tsx`](../src/components/BarcodeScanner.tsx) und [`src/lib/barcode.ts`](../src/lib/barcode.ts).
 
-- **Wo**: Knopf neben dem Suchfeld auf der Flohmarkt-Seite und neben dem ISBN-Feld beim Erfassen.
+- **Wo**: Knopf auf der Flohmarkt-Seite und neben dem ISBN-Feld beim Erfassen.
 - **Ablauf**: Vollbild-Kamera (Rückkamera) mit Zielrahmen. Sobald ein Buch-Barcode erkannt ist, vibriert das Handy kurz, die Kamera geht aus und die ISBN wird übernommen.
 - **Nur ISBNs**: Bücher tragen einen EAN-13-Barcode, der mit 978 oder 979 beginnt. Andere Barcodes (z. B. Preisetiketten) werden angezeigt («das ist keine ISBN»), der Scanner sucht weiter.
 - **Licht**: Bietet das Handy eine Taschenlampe an, erscheint ein Knopf «Licht an/aus» – hilfreich bei schlechtem Licht.
 - **Erkennung**: bevorzugt die im Browser eingebaute Barcode-Erkennung (Chrome auf Android). Fehlt sie (z. B. Firefox), übernimmt die Bibliothek zxing-wasm. Deren Erkennungsdatei (ca. 950 KB) wird **mit der App ausgeliefert** und offline vorgespeichert; es gehen keine Anfragen an fremde Server.
-- **Fehlerfälle**: verständliche Meldungen, wenn der Kamerazugriff verweigert wurde, keine Kamera vorhanden ist, die Kamera belegt ist oder der Browser keinen Kamerazugriff kennt. Die ISBN lässt sich dann von Hand eintippen.
+- **Fehlerfälle**: verständliche Meldungen, wenn der Kamerazugriff verweigert wurde, keine Kamera vorhanden ist, die Kamera belegt ist oder der Browser keinen Kamerazugriff kennt. Die ISBN lässt sich dann unter «Bücher» eintippen.
 - **Datenschutz**: Das Kamerabild wird nur auf dem Gerät ausgewertet und nirgends gespeichert oder übertragen.
 - Die Kamera funktioniert nur über HTTPS oder `localhost` (Vorgabe der Browser).
 
@@ -475,7 +473,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 782 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 774 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -483,9 +481,9 @@ Hinweise:
 | `src/lib/barcode.test.ts` | Auswahl der Barcode-Erkennung, Erkennungsdatei von der App statt von fremden Servern |
 | `src/components/BarcodeScanner.test.tsx` | Scanner: Treffer, andere Barcodes, Kamerafehler, Licht, Schliessen in jedem Moment |
 | `src/pages/scan.pages.test.tsx` | Scannen auf dem Flohmarkt und beim Erfassen, offline |
-| `src/domain/fleaMarket.test.ts` | Serien-Kontext, Seriensuche, Abgleich unbekannter Bücher mit eigenen Serien |
+| `src/domain/fleaMarket.test.ts` | Serien-Kontext, Abgleich unbekannter Bücher mit eigenen Serien |
 | `src/lib/useIsbnLookup.test.ts` | Nachschlagen im Hintergrund, veraltete Ergebnisse verwerfen |
-| `src/pages/fleamarket.pages.test.tsx` | Flohmarkt: Bandleiste, gesuchte Bände, Seriensuche, «fehlt dir noch» |
+| `src/pages/fleamarket.pages.test.tsx` | Flohmarkt: Bandleiste, gesuchte Bände, «fehlt dir noch» |
 | `src/domain/backup.test.ts` | Backup-Format: erstellen, verlustfrei lesen, fremde und beschädigte Dateien ablehnen |
 | `src/db/backup.test.ts` | Alle Daten exportieren und ersetzen; bei Fehlern bleibt der alte Stand erhalten |
 | `src/lib/backupFile.test.ts` | Datei speichern und teilen, Datum des letzten Backups |
@@ -517,7 +515,7 @@ Hinweise:
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
-| `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt-Suche |
+| `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt nur per Scan |
 | `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Bestätigungs-Popup |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 | `src/lib/channel.test.ts` | Kanal, Adressen beider Versionen, gewählter Kanal, Weiterleitung zur Beta (auch offline), Notausgang |

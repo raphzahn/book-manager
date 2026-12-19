@@ -199,6 +199,9 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - **1.5.0 Lesestatus & Statistik**: Lesestatus pro Buch (ungelesen, am Lesen, gelesen) und ein Genre aus einer festen Liste mit eigenen Ergänzungen (die DNB liefert nur grobe Sachgruppen). Hauptgrafik: ein Kästchen pro vorhandenem Buch, Farbe nach Genre, gelesen ausgefüllt, ungelesen umrandet («am Lesen» zählt als ungelesen); Ansichten «Alle», «Nach Serie», «Nach Genre». Dazu Kennzahlen, Lesestatus-Ring und Auswertungen nach Genre und Autor. Fehlende Bände erscheinen nicht in den Kästchen, sondern wie bisher in der Serienansicht.
 - Die Reihenfolge stellt die Suche vor die Statistik, weil sie ein bestehendes Problem löst und 2.0.0 dieselben Quellen für die Autorensuche nutzt.
 
+**Flohmarkt nur per Scan** (1.3.0, entschieden am 19.12.2026)
+- Die Flohmarkt-Seite prüft nur noch gescannte Barcodes, das Suchfeld für Titel, Autor und Serie entfällt. Die Suche nach Text gibt es unter «Bücher».
+
 **1.4.0 Seriendaten online** (entschieden am 19.12.2026)
 - Die Serienansicht schlägt fehlende Bände mit Nummer und Titel vor. Quellen sind Inventaire und die dort eingebundenen Daten von Wikidata. Lesestatus & Statistik rückt auf 1.5.0.
 - ✔ Test mit 13 Serien aus dem Browser (beide Quellen ohne Schlüssel erreichbar): 11 unter dem deutschen Namen gefunden, meist mit deutschen Titeln. Die Sturmlicht-Chroniken gibt es nur unter dem englischen Namen, «Curse Breaker» gar nicht, bei «The Wandering Inn» fehlen Band 6–11.

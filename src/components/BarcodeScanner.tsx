@@ -7,11 +7,11 @@ import { buttonClass } from './ui';
 type ScanError = 'unsupported' | 'denied' | 'no-camera' | 'failed' | 'no-detector';
 
 const ERROR_TEXT: Record<ScanError, string> = {
-  unsupported: 'Dieser Browser kann nicht auf die Kamera zugreifen. Bitte die ISBN von Hand eintippen.',
+  unsupported: 'Dieser Browser kann nicht auf die Kamera zugreifen. Die ISBN lässt sich unter «Bücher» eintippen.',
   denied: 'Der Zugriff auf die Kamera wurde verweigert. Erlaube ihn in den Browser-Einstellungen für diese Seite und versuche es erneut.',
   'no-camera': 'Es wurde keine Kamera gefunden.',
   failed: 'Die Kamera konnte nicht gestartet werden. Ist sie vielleicht in einer anderen App geöffnet?',
-  'no-detector': 'Die Barcode-Erkennung konnte nicht geladen werden. Bitte die ISBN von Hand eintippen.',
+  'no-detector': 'Die Barcode-Erkennung konnte nicht geladen werden. Die ISBN lässt sich unter «Bücher» eintippen.',
 };
 
 /** Zeitabstand zwischen zwei Erkennungsversuchen in Millisekunden */

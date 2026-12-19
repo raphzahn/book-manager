@@ -3,14 +3,12 @@ import { Link, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { listBooks, type BookSummary } from '../db/books';
 import { listSeries, type SeriesOverview } from '../db/series';
-import { filterBooks, queryTokens } from '../domain/search';
 import { normalizeIsbn } from '../domain/isbn';
-import { filterSeries, matchOwnSeries, seriesContextByBook, type BookSeriesContext, type SeriesMatch } from '../domain/fleaMarket';
+import { matchOwnSeries, seriesContextByBook, type BookSeriesContext, type SeriesMatch } from '../domain/fleaMarket';
 import { useIsbnLookup } from '../lib/useIsbnLookup';
 import { PageHeader } from '../components/PageHeader';
-import { ProgressBar } from '../components/ProgressBar';
 import { SeriesStrip } from '../components/SeriesStrip';
-import { OwnedBadge, SearchField, buttonClass } from '../components/ui';
+import { OwnedBadge, buttonClass } from '../components/ui';
 import { InstallHint } from '../components/InstallApp';
 import { BarcodeScanner } from '../components/BarcodeScanner';
 import { ScanIcon } from '../components/Icons';
@@ -22,19 +20,14 @@ export function FleaMarketPage() {
   const series = useLiveQuery(listSeries, []);
   const [params, setParams] = useSearchParams();
   const [scannerOpen, setScannerOpen] = useState(false);
-  const query = params.get('q') ?? '';
-  const hasQuery = queryTokens(query).length > 0;
+  const isbn = normalizeIsbn(params.get('q') ?? '');
   const ready = books !== undefined && series !== undefined;
 
-  const results = ready && hasQuery ? filterBooks(books, query) : [];
-  const seriesHits = ready && hasQuery ? filterSeries(series, query) : [];
+  const results = ready && isbn ? books.filter((b) => b.isbns.includes(isbn)) : [];
   const contexts = series ? seriesContextByBook(series) : new Map<string, BookSeriesContext[]>();
 
   // Unbekannte ISBN: im Internet nachschlagen und mit den eigenen Serien vergleichen
-  const isbn = normalizeIsbn(query);
   const lookup = useIsbnLookup(ready && isbn && results.length === 0 ? isbn : null);
-
-  const setQuery = (q: string) => setParams(q ? { q } : {}, { replace: true });
 
   return (
     <>
@@ -42,42 +35,33 @@ export function FleaMarketPage() {
 
       <InstallHint />
 
-      <div className="flex gap-2">
-        <div className="min-w-0 flex-1">
-          <SearchField value={query} onChange={setQuery} label="Titel, Autor oder ISBN suchen" placeholder="Titel, Autor oder ISBN" large autoFocus />
-        </div>
-        <button
-          type="button"
-          onClick={() => setScannerOpen(true)}
-          aria-label="Barcode scannen"
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-stone-950 hover:bg-accent-strong"
-        >
-          <ScanIcon />
-        </button>
-      </div>
+      <button type="button" onClick={() => setScannerOpen(true)} className={`${buttonClass.primary} flex h-16 w-full items-center justify-center gap-3 text-lg`}>
+        <ScanIcon />
+        Barcode scannen
+      </button>
 
       <BarcodeScanner
         open={scannerOpen}
         onClose={() => setScannerOpen(false)}
         onDetected={(scanned) => {
           setScannerOpen(false);
-          setQuery(scanned);
+          setParams({ q: scanned }, { replace: true });
         }}
       />
 
       <div className="mt-4 space-y-4" aria-live="polite">
-        {!hasQuery && (
+        {!isbn && (
           <p className="text-sm text-stone-500 dark:text-stone-400">
-            Tippe einen Titel, Autor, eine Serie oder ISBN ein oder scanne den Barcode auf der Buchrückseite.
+            Scanne den Barcode auf der Buchrückseite. Nach Titel oder Autor suchst du unter «Bücher».
           </p>
         )}
 
-        {hasQuery && ready && results.length === 0 && seriesHits.length === 0 && (
+        {isbn && ready && results.length === 0 && (
           <div className="rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950">
             <p className="text-lg font-semibold text-red-800 dark:text-red-300">✗ Nicht in deiner Sammlung</p>
-            <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">Kein Buch passt zu «{query}».</p>
-            {isbn && <LookupInfo lookup={lookup} series={series} />}
-            <Link to={`/buecher/neu?q=${encodeURIComponent(query.trim())}`} className={`${buttonClass.secondary} mt-3 w-full`}>
+            <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">Kein Buch mit der ISBN {isbn}.</p>
+            <LookupInfo lookup={lookup} series={series} />
+            <Link to={`/buecher/neu?q=${isbn}`} className={`${buttonClass.secondary} mt-3 w-full`}>
               Als neues Buch erfassen
             </Link>
           </div>
@@ -85,21 +69,10 @@ export function FleaMarketPage() {
 
         {results.length > 0 && (
           <section aria-label="Bücher">
-            <p className="mb-1 text-sm text-stone-500 dark:text-stone-400">{results.length} Treffer</p>
+            <p className="mb-1 text-sm text-stone-500 dark:text-stone-400">ISBN {isbn}</p>
             <ul className="divide-y divide-stone-200 dark:divide-stone-800">
               {results.map((book) => (
                 <BookResult key={book.id} book={book} contexts={contexts.get(book.id) ?? []} />
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {seriesHits.length > 0 && (
-          <section aria-label="Serien">
-            <h2 className="mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">Serien</h2>
-            <ul className="space-y-3">
-              {seriesHits.map((s) => (
-                <SeriesResult key={s.id} series={s} />
               ))}
             </ul>
           </section>
@@ -139,27 +112,6 @@ function BookResult({ book, contexts }: { book: BookSummary; contexts: BookSerie
           </p>
         </div>
       ))}
-    </li>
-  );
-}
-
-/** Eine Serie als Treffer der Suche */
-function SeriesResult({ series }: { series: SeriesOverview }) {
-  const { progress } = series;
-  return (
-    <li className="rounded-2xl border border-stone-200 bg-white p-3 dark:border-stone-800 dark:bg-stone-900">
-      <Link to={`/serien/${series.id}`} className="font-medium hover:underline">
-        {series.name}
-      </Link>
-      <div className="mt-2">
-        <ProgressBar owned={progress.owned} total={progress.total} label={`Fortschritt ${series.name}`} />
-      </div>
-      <div className="mt-2">
-        <SeriesStrip slots={progress.slots} />
-      </div>
-      <p className="mt-1 text-sm">
-        {progress.missingNumbers.length > 0 ? `Es fehlen: ${missingText(progress.missingNumbers)}` : progress.total > 0 ? 'Serie vollständig ✓' : 'Noch keine Bände erfasst'}
-      </p>
     </li>
   );
 }

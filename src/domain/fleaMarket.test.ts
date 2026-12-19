@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterSeries, matchOwnSeries, seriesContextByBook, seriesKey, type OwnSeries } from './fleaMarket';
+import { matchOwnSeries, seriesContextByBook, seriesKey, type OwnSeries } from './fleaMarket';
 import { computeSeriesStatus, type SeriesVolume } from './seriesStatus';
 
 let n = 0;
@@ -40,18 +40,6 @@ describe('seriesContextByBook', () => {
 
   it('liefert für keine Serien eine leere Zuordnung', () => {
     expect(seriesContextByBook([]).size).toBe(0);
-  });
-});
-
-describe('filterSeries', () => {
-  it('findet Serien über Name oder Autor, tolerant bei Umlauten und Wortteilen', () => {
-    expect(filterSeries([nebel, wax], 'nebel').map((s) => s.id)).toEqual(['s1']);
-    expect(filterSeries([nebel, wax], 'sanderson').map((s) => s.id)).toEqual(['s1', 's2']);
-    expect(filterSeries([nebel, wax], 'tolkien')).toEqual([]);
-  });
-
-  it('findet bei einer ISBN-Suche keine Serien', () => {
-    expect(filterSeries([nebel], '9783492704793')).toEqual([]);
   });
 });
 

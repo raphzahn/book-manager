@@ -330,61 +330,35 @@ describe('Buch bearbeiten', () => {
 });
 
 describe('Flohmarkt-Seite', () => {
-  it('zeigt ein fokussiertes Suchfeld und einen Hinweis', async () => {
+  it('bietet nur das Scannen an, kein Suchfeld', () => {
     renderApp('/');
-    const search = screen.getByRole('searchbox', { name: 'Titel, Autor oder ISBN suchen' });
-    expect(search).toBeEnabled();
-    expect(search).toHaveFocus();
-    expect(main().getByText(/Tippe einen Titel, Autor, eine Serie oder ISBN ein/)).toBeInTheDocument();
+    expect(main().getByRole('button', { name: 'Barcode scannen' })).toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(main().getByText(/Scanne den Barcode auf der Buchrückseite/)).toBeInTheDocument();
   });
 
-  it('zeigt vorhandene Bücher mit ✓ und die Trefferzahl', async () => {
-    await createBook(book({ title: 'Kinder des Nebels' }));
+  it('zeigt zu einer ISBN nur das passende Buch, auch beim Zurückkehren über die Adresse', async () => {
+    await createBook(book({ title: 'Hüter des Gesetzes', isbn: '9783492706643' }));
     await createBook(book({ title: 'Krieger des Feuers', isbn: '9783492705042' }));
-    const { user } = renderApp('/');
-    await user.type(screen.getByRole('searchbox'), 'sanderson');
-    expect(await main().findByText('2 Treffer')).toBeInTheDocument();
-    expect(main().getAllByText('✓ vorhanden')).toHaveLength(2);
+    renderApp('/?q=9783492706643');
+    expect(await main().findByText('Hüter des Gesetzes')).toBeInTheDocument();
+    expect(main().getByText('ISBN 9783492706643')).toBeInTheDocument();
+    expect(main().getAllByText('✓ vorhanden')).toHaveLength(1);
+    expect(main().queryByText('Krieger des Feuers')).not.toBeInTheDocument();
   });
 
   it('zeigt erfasste, aber nicht vorhandene Bücher mit ✗', async () => {
-    await createBook(book({ title: 'Bänder der Trauer', owned: false }));
-    const { user } = renderApp('/');
-    await user.type(screen.getByRole('searchbox'), 'bänder');
+    await createBook(book({ title: 'Bänder der Trauer', owned: false, isbn: '9783492706643' }));
+    renderApp('/?q=9783492706643');
     expect(await main().findByText('✗ nicht vorhanden')).toBeInTheDocument();
   });
 
-  it('findet Bücher per ISBN mit Bindestrichen und tolerant bei Umlauten', async () => {
-    await createBook(book({ title: 'Hüter des Gesetzes', isbn: '9783492706643' }));
-    const { user } = renderApp('/');
-    const search = screen.getByRole('searchbox');
-    await user.type(search, '978-3-492-70664-3');
-    expect(await main().findByText('Hüter des Gesetzes')).toBeInTheDocument();
-    await user.clear(search);
-    await user.type(search, 'hueter');
-    expect(await main().findByText('Hüter des Gesetzes')).toBeInTheDocument();
-  });
-
-  it('meldet «Nicht in deiner Sammlung» und bietet das Erfassen mit vorbelegtem Titel an', async () => {
-    await createBook(book());
-    const { user } = renderApp('/');
-    await user.type(screen.getByRole('searchbox'), 'Der Marsianer');
-    expect(await main().findByText('✗ Nicht in deiner Sammlung')).toBeInTheDocument();
-    expect(main().getByText('Kein Buch passt zu «Der Marsianer».')).toBeInTheDocument();
-    await user.click(main().getByRole('link', { name: 'Als neues Buch erfassen' }));
-    expect(await screen.findByLabelText(/Titel/)).toHaveValue('Der Marsianer');
-  });
-
-  it('übernimmt die Suche aus der Adresse (z. B. beim Zurückkehren)', async () => {
-    await createBook(book({ title: 'Der Hobbit', isbn: null }));
+  it('sucht nicht nach Text aus einer alten Adresse', async () => {
+    await createBook(book({ title: 'Der Hobbit' }));
     renderApp('/?q=hobbit');
-    expect(screen.getByRole('searchbox')).toHaveValue('hobbit');
-    expect(await main().findByText('Der Hobbit')).toBeInTheDocument();
-  });
-
-  it('zeigt wieder den Hinweis, wenn die Suche geleert wird', async () => {
-    const { user } = renderApp('/?q=xyz');
-    await user.clear(screen.getByRole('searchbox'));
-    expect(main().getByText(/Tippe einen Titel/)).toBeInTheDocument();
+    expect(main().getByText(/Scanne den Barcode/)).toBeInTheDocument();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(main().queryByText('Der Hobbit')).not.toBeInTheDocument();
+    expect(main().queryByText('✗ Nicht in deiner Sammlung')).not.toBeInTheDocument();
   });
 });

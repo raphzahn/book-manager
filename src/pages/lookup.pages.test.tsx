@@ -233,7 +233,7 @@ describe('ISBN nachschlagen beim Erfassen', () => {
     expect(main().queryByText(/Offline:/)).not.toBeInTheDocument();
   });
 
-  it('schlägt automatisch nach, wenn eine ISBN aus der Flohmarkt-Suche übernommen wird', async () => {
+  it('schlägt automatisch nach, wenn eine auf dem Flohmarkt gescannte ISBN übernommen wird', async () => {
     const fetch = stubFetch(fixture('dnb-9783453316911.xml'));
     renderApp('/buecher/neu?q=978-3-453-31691-1');
     expect(await main().findByText('✓ Gefunden')).toBeInTheDocument();
