@@ -339,7 +339,7 @@ Umgesetzt in [`src/lookup/googleBooks.ts`](../src/lookup/googleBooks.ts). Google
 
 - **Schlüssel**: Umgebungsvariable `VITE_GOOGLE_BOOKS_KEY` beim Build. Lokal in `.env.local` (wird nicht committet), auf GitHub als Repository-Secret `GOOGLE_BOOKS_API_KEY` (der Workflow gibt es an beide Builds weiter).
 - **Der Schlüssel ist im App-Code lesbar** – wie bei jeder App, die nur im Browser läuft. Deshalb muss er in der Google Cloud Console eingeschränkt sein:
-  - Anwendungseinschränkung «Websites»: die Adresse der App (z. B. `https://<benutzer>.github.io/<repo>/*`) und für die Entwicklung `http://localhost:5173/*` und `http://localhost:4173/*`
+  - Anwendungseinschränkung «Websites»: die Domain der App **ohne Unterordner** (z. B. `https://<benutzer>.github.io/*`; Browser senden an Google nur die Domain, mit `/<repo>/*` antwortet Google deshalb mit HTTP 403) und für die Entwicklung `http://localhost:5173/*` und `http://localhost:4173/*`
   - API-Einschränkung: nur «Books API»
   - Kontingent: standardmässig 1000 Anfragen pro Tag; ist es aufgebraucht (HTTP 429), liefern DNB und Open Library weiter Ergebnisse.
 - **Serie im Titel**: Google hängt die Serie oft an («Fae and Fare (The Wandering Inn Series, Book 3)»). Sie wird abgetrennt und als Serienvorschlag angeboten.
