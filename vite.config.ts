@@ -6,11 +6,14 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // BASE_PATH wird beim Deploy auf GitHub Pages gesetzt (z. B. "/book-manager/")
 const base = process.env.BASE_PATH ?? '/';
+// APP_CHANNEL=beta baut die Beta-Version (eigener Name, eigenes Icon, eigene Daten)
+const beta = process.env.APP_CHANNEL === 'beta';
 
 export default defineConfig({
   base,
   define: {
     __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? 'dev'),
+    __APP_CHANNEL__: JSON.stringify(beta ? 'beta' : 'stable'),
   },
   plugins: [
     react(),
@@ -19,8 +22,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       pwaAssets: { config: true, overrideManifestIcons: true },
       manifest: {
-        name: 'Book Manager',
-        short_name: 'Bücher',
+        name: beta ? 'Book Manager Beta' : 'Book Manager',
+        short_name: beta ? 'Bücher Beta' : 'Bücher',
         description: 'Persönliche Buchdatenbank & Serienverwaltung',
         lang: 'de',
         start_url: '.',
@@ -37,6 +40,13 @@ export default defineConfig({
         // wasm: Ersatz-Barcode-Erkennung (zxing), damit der Scan auch offline in Browsern ohne eingebaute Erkennung geht
         globPatterns: ['**/*.{js,css,html,svg,png,ico,wasm}'],
         navigateFallback: 'index.html',
+        // Die Beta liegt im Unterordner «beta/» und damit im Bereich des stabilen Service Workers.
+        // Dieser darf Beta-Seiten nicht mit seiner eigenen index.html beantworten …
+        navigateFallbackDenylist: beta ? [] : [new RegExp(`^${base}beta/`)],
+        // … und beim Aktualisieren nicht den Offline-Speicher der Beta löschen: Workbox räumt sonst alle
+        // Caches weg, deren Name die eigene Adresse enthält – und die Adresse der Beta beginnt genauso.
+        // Veraltete Dateien im eigenen Cache entfernt Workbox trotzdem bei jedem Update.
+        cleanupOutdatedCaches: false,
       },
     }),
   ],

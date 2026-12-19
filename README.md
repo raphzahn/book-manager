@@ -8,7 +8,9 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 1.0.0** · Die erste vollständige Version. Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar. Als Nächstes kommt ein Beta-Kanal, in dem neue Funktionen zuerst getestet werden.
+**Version 1.1.0** · Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen oder suchen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
+
+Neu gibt es eine **[Beta-Version](https://raphzahn.github.io/book-manager/beta/)**, in der neue Funktionen zuerst erscheinen. Sie hat eigene Daten, übernimmt auf Wunsch eine Kopie deiner Sammlung und lässt sich in den Einstellungen ein- und ausschalten. Als Nächstes kommt Sortieren & Filtern der Bücherliste.
 
 Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 
@@ -17,7 +19,7 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 | | Version | Inhalt |
 |---|---|---|
 | ✅ | 0.1.0 – 1.0.0 | Erste vollständige Version: Bücher und Serien erfassen, Suche, ISBN-Nachschlagen, Barcode-Scan, Flohmarkt-Modus, Backup ([Details](CHANGELOG.md)) |
-| ⏳ | 1.1.0 | **Beta-Kanal**: neue Funktionen zuerst in einer Beta-Version testen; Beta mit eigenen Daten und separat installierbar |
+| ✅ | 1.1.0 | **Beta-Kanal**: neue Funktionen zuerst in einer Beta-Version testen; Beta mit eigenen Daten und separat installierbar |
 | ⏳ | 1.2.0 | **Sortieren & Filtern** der Bücherliste |
 | ⏳ | 1.3.0 | **Bessere Suche**: Bücher online nach Titel und Autor finden, weitere Buchquellen auch für Indie-Bücher |
 | ⏳ | 1.4.0 | **Lesestatus & Statistik**: gelesen/ungelesen und Genre pro Buch, Übersicht als farbige Kästchen, Auswertungen nach Genre und Autor |

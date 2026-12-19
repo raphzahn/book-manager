@@ -4,6 +4,8 @@
 //  - doppelte URLs in der Precache-Liste (Workbox bricht dann beim Start ab)
 //  - fehlende Pflichtdateien (index.html, JS, CSS, Manifest)
 //  - Dateien in der Liste, die im Build gar nicht existieren
+//  - Aufräumen fremder Caches (würde den Offline-Speicher der Beta löschen)
+//  - stabile Version: Beta-Seiten dürfen nicht mit der stabilen index.html beantwortet werden
 // Aufruf nach dem Build: node scripts/check-sw.mjs
 
 import { readFile, access } from 'node:fs/promises';
@@ -37,8 +39,16 @@ for (const url of seen) {
   }
 }
 
+if (/cleanupOutdatedCaches\s*\(/.test(sw)) {
+  errors.push('Der Service Worker räumt fremde Caches auf (cleanupOutdatedCaches) und würde damit den Offline-Speicher der Beta löschen.');
+}
+const beta = process.env.APP_CHANNEL === 'beta';
+if (!beta && !/denylist:\s*\[[^\]]*beta/.test(sw)) {
+  errors.push('Der stabile Service Worker schliesst die Beta nicht aus (navigateFallbackDenylist für «beta/» fehlt).');
+}
+
 if (errors.length) fail(errors.join('\n'));
-console.log(`✓ Service Worker ok: ${urls.length} Dateien vorgespeichert, keine Duplikate.`);
+console.log(`✓ Service Worker ok (${beta ? 'Beta' : 'stabil'}): ${urls.length} Dateien vorgespeichert, keine Duplikate.`);
 
 function fail(message) {
   console.error(`✗ Service-Worker-Prüfung fehlgeschlagen:\n${message}`);

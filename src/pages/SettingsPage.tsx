@@ -4,6 +4,8 @@ import { db, isActive } from '../db/db';
 import { ClearDatabase } from '../components/ClearDatabase';
 import { InstallSection } from '../components/InstallApp';
 import { BackupSection } from '../components/BackupSection';
+import { ChannelSection } from '../components/ChannelSection';
+import { CHANNEL } from '../lib/channel';
 import { PageHeader } from '../components/PageHeader';
 import { formatBytes, getStorageInfo, requestPersistentStorage, type StorageInfo } from '../lib/storage';
 
@@ -108,9 +110,13 @@ export function SettingsPage() {
         {active && <ClearDatabase books={active.works} series={active.series} />}
       </Card>
 
+      <Card title="Beta-Version">
+        {active && <ChannelSection currentBooks={active.works} currentSeries={active.series} />}
+      </Card>
+
       <Card title="Über">
         <dl>
-          <Row label="Version" value={__APP_VERSION__} />
+          <Row label="Version" value={CHANNEL === 'beta' ? `${__APP_VERSION__} (Beta)` : __APP_VERSION__} />
         </dl>
       </Card>
     </>

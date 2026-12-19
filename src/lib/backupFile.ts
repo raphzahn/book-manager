@@ -1,6 +1,8 @@
 // Backup-Datei speichern (Download), teilen (z. B. Google Drive) und das Datum des letzten Backups merken
 
-const LAST_BACKUP_KEY = 'last-backup-at';
+import { CHANNEL, storageKey } from './channel';
+
+const LAST_BACKUP_KEY = storageKey('last-backup-at', CHANNEL);
 
 export function makeBackupFile(text: string, fileName: string): File {
   return new File([text], fileName, { type: 'application/json' });

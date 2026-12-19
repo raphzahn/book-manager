@@ -13,11 +13,12 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 7. [Barcode-Scan](#7-barcode-scan)
 8. [Backup](#8-backup)
 9. [Offline und PWA](#9-offline-und-pwa)
-10. [Entwicklung](#10-entwicklung)
-11. [Tests](#11-tests)
-12. [Deployment](#12-deployment)
-13. [Auf dem Handy testen](#13-auf-dem-handy-testen)
-14. [Buchdatenquellen und Spike-Skripte](#14-buchdatenquellen-und-spike-skripte)
+10. [Beta-Version](#10-beta-version)
+11. [Entwicklung](#11-entwicklung)
+12. [Tests](#12-tests)
+13. [Deployment](#13-deployment)
+14. [Auf dem Handy testen](#14-auf-dem-handy-testen)
+15. [Buchdatenquellen und Spike-Skripte](#15-buchdatenquellen-und-spike-skripte)
 
 ---
 
@@ -78,8 +79,9 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 - Anzahl Bücher, Serien, Ausgaben und Exemplare (ohne gelöschte Einträge)
 - **Backup** (siehe [Abschnitt 8](#8-backup)): als Datei speichern, teilen, wiederherstellen; Anzeige des letzten Backups mit Erinnerung nach 30 Tagen
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Die Daten liegen nur im Speicher des Browsers auf dem Gerät. Ohne diese Freigabe darf der Browser sie von selbst löschen, etwa wenn der Gerätespeicher knapp wird oder die Seite lange nicht genutzt wurde; mit der Freigabe löscht er sie nie automatisch. Empfohlen: nach der Installation einmal antippen (bei installierten Apps erteilt Chrome die Freigabe meist ohne Rückfrage). Gegen Deinstallation oder das Löschen der Browserdaten schützt nur ein Backup.
+- **Beta-Version** (siehe [Abschnitt 10](#10-beta-version)): zur Beta wechseln bzw. in der Beta zurück zur stabilen Version; in der Beta zusätzlich «Sammlung erneut übernehmen …»
 - **Datenbank leeren**: löscht alle Bücher, Serien, Ausgaben und Exemplare endgültig. Vorher erscheint ein **Popup** mit der Anzahl betroffener Bücher und Serien, das mit «Alles löschen» bestätigt werden muss; «Abbrechen», Esc oder ein Tipp neben das Popup brechen ab. Bei leerer Datenbank ist der Knopf gesperrt.
-- **Version** der App
+- **Version** der App (in der Beta mit dem Zusatz «(Beta)»)
 
 ### Serien
 - **Übersicht**: alle Serien alphabetisch mit Autoren und Fortschrittsbalken («4/6»). Ist eine Serie vollständig, wird der Balken grün.
@@ -159,6 +161,7 @@ src/
     ConfirmDialog.tsx   Bestätigungs-Popup
     BarcodeScanner.tsx  Kamera-Scanner für ISBN-Barcodes
     InstallApp.tsx      Installations-Hinweis (Startseite) und -Bereich (Einstellungen)
+    ChannelSection.tsx  Beta: Wechsel, Übernahme beim ersten Start, BETA-Schild
     BackupSection.tsx   Backup speichern, teilen, wiederherstellen
     ProgressBar.tsx     Fortschrittsbalken
     SeriesStrip.tsx     Bandleiste (ein Kästchen pro Band)
@@ -171,6 +174,7 @@ src/
     db.ts               Dexie-Schema, createEntity(), isActive(), clearAllData()
     books.ts            listBooks, getBook, createBook, updateBook, setOwned, deleteBook, findBooksByIsbn
     backup.ts           exportAllData, replaceAllData (Backup)
+    channelCopy.ts      Beta: Sammlung der stabilen Version lesen und kopieren
     series.ts           listSeries, getSeries, createSeries, updateSeries, deleteSeries,
                         addToSeries, removeFromSeries, getSeriesOfBook, findOrCreateSeries
   domain/
@@ -195,8 +199,10 @@ src/
     useOnline.ts        Online/Offline-Status als React-Hook
     useIsbnLookup.ts    Nachschlagen einer ISBN als React-Hook (verwirft veraltete Ergebnisse)
     backupFile.ts       Backup-Datei speichern und teilen, Datum des letzten Backups
+    channel.ts          Kanal (stabil/Beta): Datenbank-Name, Adressen, gewählter Kanal, Weiterleitung
   test/                 Test-Setup und Helfer (renderApp, resetDb)
 public/icon.svg         App-Icon (Quelle für alle PWA-Icons)
+public/icon-beta.svg    Icon der Beta-Version
 scripts/
   check-sw.mjs          Prüft den gebauten Service Worker
   spike/                Etappe-0-Skripte (Quellen-Vergleich, Barcode-Test)
@@ -359,7 +365,40 @@ Alle Daten liegen nur auf dem Gerät. Ein Backup schützt vor Verlust (Handy kap
 
 ---
 
-## 10. Entwicklung
+## 10. Beta-Version
+
+Neue Funktionen erscheinen zuerst in einer Beta-Version. Sie läuft neben der stabilen Version:
+
+| | Stabile Version | Beta-Version |
+|---|---|---|
+| Adresse | `https://<benutzer>.github.io/<repo>/` | `https://<benutzer>.github.io/<repo>/beta/` |
+| Branch | `main` | `beta` |
+| Name beim Installieren | «Bücher» | «Bücher Beta» (eigenes, violettes Icon) |
+| Datenbank (IndexedDB) | `book-manager` | `book-manager-beta` |
+| Erkennungsmerkmal | – | Schild «BETA · Version …» oben auf jeder Seite, Version in den Einstellungen mit «(Beta)» |
+
+**Wechseln**
+- In den Einstellungen der stabilen Version: **«Zur Beta-Version wechseln»**. Die Wahl wird gespeichert: Wer danach die stabile Adresse oder die installierte stabile App öffnet, landet direkt in der Beta. Offline geschieht das nur, wenn die Beta schon einmal geladen wurde und offline verfügbar ist; sonst öffnet die stabile Version.
+- In den Einstellungen der Beta: **«Zurück zur stabilen Version»** hebt die Wahl wieder auf.
+- Notausgang: `…/<repo>/?kanal=stabil` öffnet immer die stabile Version und hebt die Wahl der Beta auf.
+- Beide Versionen lassen sich auch getrennt als App installieren.
+
+**Daten**
+- Die Beta hat **eigene Daten**. Ändert eine Beta den Aufbau der Datenbank, bleibt die stabile Version davon unberührt.
+- Beim **ersten Start** fragt die Beta per Popup, ob die Sammlung der stabilen Version kopiert werden soll («Übernehmen» oder «Leer starten»). Das Angebot erscheint nur, wenn die Beta leer ist und die stabile Version Bücher oder Serien hat, und nur einmal.
+- Später ersetzt **«Sammlung erneut übernehmen …»** in den Einstellungen der Beta deren Daten durch eine frische Kopie, nach Bestätigung im Popup.
+- Die Kopie läuft über dieselbe Prüfung wie ein Backup und wird in einem Schritt eingespielt; scheitert sie, bleiben die Daten der Beta unverändert. Die stabile Datenbank wird dabei nur gelesen, ohne ihr Schema zu verändern ([`src/db/channelCopy.ts`](../src/db/channelCopy.ts)).
+- Änderungen in der Beta fliessen **nicht** zurück in die stabile Version. Gespeicherte Einstellungen wie das Datum des letzten Backups oder der ausgeblendete Installationshinweis gelten pro Version.
+
+**Technik**
+- Der Kanal wird beim Build festgelegt: `APP_CHANNEL=beta` (sonst stabil). Davon hängen Datenbank-Name, Speicher-Schlüssel, Manifest (Name, Icon aus `public/icon-beta.svg`) und das Beta-Schild ab ([`src/lib/channel.ts`](../src/lib/channel.ts)).
+- Beide Versionen liegen unter derselben Adresse und damit im selben Browser-Speicher. Deshalb gelten für die Service Worker zwei Regeln, die `scripts/check-sw.mjs` nach jedem Build prüft:
+  - Der stabile Service Worker beantwortet Seiten unter `beta/` nicht mit seiner eigenen `index.html` (`navigateFallbackDenylist`).
+  - Kein Service Worker räumt fremde Caches auf (`cleanupOutdatedCaches: false`). Workbox würde sonst bei jedem Update der stabilen Version auch den Offline-Speicher der Beta löschen, weil deren Adresse mit der stabilen beginnt. Veraltete Dateien im eigenen Speicher entfernt Workbox trotzdem.
+
+---
+
+## 11. Entwicklung
 
 Voraussetzung: **Node.js ≥ 22.22**, empfohlen Node 26 LTS. Mit nvm: `nvm use` (liest `.nvmrc`).
 
@@ -381,19 +420,20 @@ npm run dev
 | `npm run build` | Produktions-Build nach `dist/`, danach Service-Worker-Prüfung |
 | `npm run check:sw` | Service-Worker-Prüfung für einen bestehenden Build |
 | `npm run preview` | Build lokal ansehen |
-| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 14) |
+| `npm run spike:lookup` | Buchdatenquellen vergleichen (siehe Abschnitt 15) |
 
 Hinweise:
 - `BASE_PATH` setzt den Unterpfad für GitHub Pages, z. B. `BASE_PATH=/book-manager/ npm run build`. Ohne Angabe gilt `/`.
+- `APP_CHANNEL=beta` baut die Beta-Version, z. B. `BASE_PATH=/book-manager/beta/ APP_CHANNEL=beta npm run build` (siehe [Abschnitt 10](#10-beta-version)). Die Tests laufen immer als stabile Version; Beta-Verhalten prüft `ChannelSection.beta.test.tsx`.
 - ESLint ist vorerst nicht eingerichtet, weil typescript-eslint TypeScript 7 noch nicht offiziell unterstützt.
 
 ---
 
-## 11. Tests
+## 12. Tests
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 567 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 645 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -432,6 +472,10 @@ Hinweise:
 | `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt-Suche |
 | `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Bestätigungs-Popup |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
+| `src/lib/channel.test.ts` | Kanal, Adressen beider Versionen, gewählter Kanal, Weiterleitung zur Beta (auch offline), Notausgang |
+| `src/db/channelCopy.test.ts` | Sammlung kopieren: vollständig, ersetzt die Beta, stabile Daten und Schema bleiben unverändert, beschädigte Daten |
+| `src/components/ChannelSection.test.tsx` | Stabile Version: Wechsel zur Beta, offline, kein Beta-Schild |
+| `src/components/ChannelSection.beta.test.tsx` | Beta-Version: eigene Datenbank und Schlüssel, Übernahme beim ersten Start, Rückweg, erneute Übernahme mit Popup, Fehler |
 
 Aufbau:
 - Komponententests laufen in jsdom (Kommentar `// @vitest-environment jsdom` am Dateianfang), alle anderen in Node.
@@ -442,23 +486,24 @@ Aufbau:
 
 ---
 
-## 12. Deployment
+## 13. Deployment
 
 
-Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main`:
+Der Workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Push auf `main` oder `beta` und baut immer **beide** Versionen:
 
-1. Abhängigkeiten installieren (`npm ci`)
-2. Alle Tests (`npm test`)
-3. Build mit Service-Worker-Prüfung (`npm run build`, `BASE_PATH` = Repository-Name)
-4. Veröffentlichen auf GitHub Pages: `https://<benutzer>.github.io/<repo>/`
+1. Branch `main`: Abhängigkeiten installieren (`npm ci`), alle Tests (`npm test`), Build mit Service-Worker-Prüfung (`BASE_PATH=/<repo>/`)
+2. Branch `beta` (gibt es ihn nicht, nochmals `main`): Tests und Build mit `APP_CHANNEL=beta` und `BASE_PATH=/<repo>/beta/`, Ergebnis in den Unterordner `beta/`
+3. Beides zusammen veröffentlichen auf GitHub Pages: `https://<benutzer>.github.io/<repo>/` und `…/<repo>/beta/`
 
-Schlägt ein Test oder die Service-Worker-Prüfung fehl, wird nichts veröffentlicht.
+Schlägt ein Test oder die Service-Worker-Prüfung in einer der beiden Versionen fehl, wird nichts veröffentlicht.
 
-Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub Actions» wählen.
+Einmalig nötig:
+- Im Repository unter **Settings → Pages → Source** «GitHub Actions» wählen.
+- Damit auch ein Push auf `beta` veröffentlichen darf: **Settings → Environments → github-pages → Deployment branches and tags** zusätzlich den Branch `beta` erlauben.
 
 ---
 
-## 13. Auf dem Handy testen
+## 14. Auf dem Handy testen
 
 **Über GitHub Pages** (einfachster Weg):
 1. Seite in Chrome auf Android öffnen und kurz warten, bis sie geladen ist.
@@ -474,7 +519,7 @@ Einmalig nötig: Im Repository unter **Settings → Pages → Source** «GitHub 
 
 ---
 
-## 14. Buchdatenquellen und Spike-Skripte
+## 15. Buchdatenquellen und Spike-Skripte
 
 Ergebnis des Vergleichs (Details und Begründung in [entscheidungen.md](entscheidungen.md)):
 - **Deutsche Nationalbibliothek (SRU)**: Hauptquelle. Beste Abdeckung deutscher Ausgaben, Daten unter CC0, kein Schlüssel nötig, direkt aus dem Browser abrufbar.

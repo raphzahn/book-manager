@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { promptInstall, useInstall } from '../lib/install';
 import { buttonClass } from './ui';
+import { CHANNEL, storageKey } from '../lib/channel';
 
-const DISMISS_KEY = 'install-hint-dismissed';
+const DISMISS_KEY = storageKey('install-hint-dismissed', CHANNEL);
 
 function readDismissed(): boolean {
   try {

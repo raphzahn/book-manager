@@ -1,10 +1,16 @@
 # Baut die App, führt die Tests aus und veröffentlicht sie auf GitHub Pages.
 # Einmalig nötig: Repository → Settings → Pages → Source: «GitHub Actions».
+#
+# Es werden immer beide Versionen gebaut und zusammen veröffentlicht:
+#   stabile Version (Branch main) → /<repo>/
+#   Beta-Version    (Branch beta) → /<repo>/beta/   (gibt es den Branch nicht, wird main als Beta gebaut)
+# Damit auch ein Push auf «beta» veröffentlichen darf: Settings → Environments → github-pages →
+# Deployment branches and tags → zusätzlich den Branch «beta» erlauben.
 name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
   workflow_dispatch:
 
 permissions:
@@ -21,15 +27,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
+
+      - name: Stabile Version testen und bauen
+        run: |
+          npm ci
+          npm test
+          npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Beta-Version testen und bauen
+        run: |
+          if git rev-parse --verify --quiet origin/beta; then
+            git worktree add ../beta origin/beta
+          else
+            echo "Kein Branch «beta»: main wird als Beta gebaut."
+            git worktree add ../beta HEAD
+          fi
+          cd ../beta
+          npm ci
+          npm test
+          APP_CHANNEL=beta npm run build
+          mkdir -p "$GITHUB_WORKSPACE/dist/beta"
+          cp -R dist/. "$GITHUB_WORKSPACE/dist/beta/"
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/beta/
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -2,6 +2,18 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [1.1.0] – 2026-12-19 · Beta-Kanal
+
+### Neu
+- **Beta-Version** unter `…/book-manager/beta/`: Neue Funktionen erscheinen zuerst dort
+- In den Einstellungen **zur Beta wechseln** und zurück; die Wahl wird gespeichert, die App öffnet dann direkt die Beta
+- Die Beta hat **eigene Daten**: Beim ersten Start bietet sie an, die Sammlung der stabilen Version zu kopieren; später lässt sich die Kopie in den Einstellungen erneuern
+- Die Beta ist **separat installierbar** als «Bücher Beta» mit eigenem Icon und zeigt oben ein Schild «BETA · Version …»
+- Notausgang: `…/book-manager/?kanal=stabil` öffnet immer die stabile Version
+
+### Geändert
+- Datum des letzten Backups und ausgeblendeter Installationshinweis werden pro Version gespeichert
+
 ## [1.0.0] – 2026-11-29 · Erste vollständige Version
 
 ### Neu

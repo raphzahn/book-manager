@@ -1,4 +1,5 @@
 import { Dexie, type EntityTable } from 'dexie';
+import { CHANNEL, STABLE_DB_NAME, dbNameFor } from '../lib/channel';
 import type { BaseEntity, Copy, Edition, Series, SeriesEntry, Work } from './types';
 
 export class BookDatabase extends Dexie {
@@ -8,7 +9,7 @@ export class BookDatabase extends Dexie {
   editions!: EntityTable<Edition, 'id'>;
   copies!: EntityTable<Copy, 'id'>;
 
-  constructor(name = 'book-manager') {
+  constructor(name = STABLE_DB_NAME) {
     super(name);
 
     // Schema v1. Nur indizierte Felder stehen hier, alle anderen werden trotzdem gespeichert.
@@ -31,7 +32,8 @@ export class BookDatabase extends Dexie {
   }
 }
 
-export const db = new BookDatabase();
+// Die Beta hat ihre eigene Datenbank, damit sie die Daten der stabilen Version nie verändert
+export const db = new BookDatabase(dbNameFor(CHANNEL));
 
 type NewEntity<T extends BaseEntity> = Omit<T, keyof BaseEntity>;
 

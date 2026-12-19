@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
+import { BetaBadge, BetaWelcome } from './ChannelSection';
 import { BookIcon, SearchIcon, SeriesIcon, SettingsIcon } from './Icons';
 
 const tabs: { to: string; label: string; icon: ReactNode }[] = [
@@ -20,6 +21,8 @@ export function Layout() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <main className="flex-1 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-24">
+        <BetaBadge />
+        <BetaWelcome />
         <Outlet />
       </main>
 
