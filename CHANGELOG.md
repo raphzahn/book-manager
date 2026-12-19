@@ -2,6 +2,16 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [1.2.0] – 2026-12-19 · Sortieren & Filtern
+
+### Neu
+- **Bücherliste sortieren** nach Titel, Autor (Nachname), Jahr (neueste zuerst) oder «Zuletzt erfasst»
+- **Filter** «Alle», «Vorhanden» und «Gesucht», jeweils mit Anzahl; kombinierbar mit der Suche
+- Sortierung und Filter bleiben gespeichert
+
+### Geändert
+- Beta: Vor dem Zurückwechseln zur stabilen Version weist ein Hinweis darauf hin, dass Änderungen in der Beta bleiben, und wie man sie per Backup mitnimmt
+
 ## [1.1.0] – 2026-12-19 · Beta-Kanal
 
 ### Neu
