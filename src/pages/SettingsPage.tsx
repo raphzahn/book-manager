@@ -4,6 +4,7 @@ import { db, isActive } from '../db/db';
 import { ClearDatabase } from '../components/ClearDatabase';
 import { InstallSection } from '../components/InstallApp';
 import { BackupSection } from '../components/BackupSection';
+import { GenreSection } from '../components/GenreSection';
 import { ChannelSection } from '../components/ChannelSection';
 import { CHANNEL } from '../lib/channel';
 import { PageHeader } from '../components/PageHeader';
@@ -100,6 +101,10 @@ export function SettingsPage() {
             )}
           </>
         )}
+      </Card>
+
+      <Card title="Genres">
+        <GenreSection />
       </Card>
 
       <Card title="Backup">

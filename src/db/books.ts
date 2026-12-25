@@ -135,6 +135,15 @@ export async function setReadingStatus(id: string, readingStatus: ReadingStatus)
   await db.works.update(id, { readingStatus });
 }
 
+/**
+ * Ändert das Genre aller Bücher von «from» auf «to»; leer = Genre entfernen. Gleicher Name wie ein
+ * anderes Genre legt beide zusammen. Gibt die Anzahl geänderter Bücher zurück.
+ */
+export async function renameGenre(from: string, to: string): Promise<number> {
+  const genre = to.trim().replace(/\s+/g, ' ');
+  return db.works.filter((w) => isActive(w) && w.genre === from).modify({ genre });
+}
+
 /** Setzt «besitze ich»: legt ein Exemplar an oder markiert alle Exemplare als gelöscht */
 export async function setOwned(id: string, owned: boolean): Promise<void> {
   await db.transaction('rw', db.editions, db.copies, async () => {

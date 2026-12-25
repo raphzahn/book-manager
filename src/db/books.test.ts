@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createEntity, db } from './db';
-import { createBook, deleteBook, findBooksByIsbn, getBook, listBooks, setOwned, setReadingStatus, updateBook } from './books';
+import { createBook, deleteBook, findBooksByIsbn, getBook, listBooks, renameGenre, setOwned, setReadingStatus, updateBook } from './books';
 import type { BookInput } from '../domain/bookForm';
 import type { Edition, Series, SeriesEntry, Work } from './types';
 
@@ -267,5 +267,30 @@ describe('Lesestatus und Genre', () => {
     const id = await createBook(input({ genre: 'Roman' }));
     await setReadingStatus(id, 'read');
     expect(await getBook(id)).toMatchObject({ readingStatus: 'read', genre: 'Roman', title: 'Kinder des Nebels', owned: true });
+  });
+});
+
+describe('renameGenre', () => {
+  it('benennt das Genre bei allen passenden Büchern um, bereinigt den Namen und zählt', async () => {
+    const a = await createBook(input({ title: 'A', isbn: null, genre: 'Fantsy' }));
+    const b = await createBook(input({ title: 'B', isbn: null, genre: 'Fantsy' }));
+    const c = await createBook(input({ title: 'C', isbn: null, genre: 'Roman' }));
+    expect(await renameGenre('Fantsy', '  High   Fantasy ')).toBe(2);
+    expect((await getBook(a))!.genre).toBe('High Fantasy');
+    expect((await getBook(b))!.genre).toBe('High Fantasy');
+    expect((await getBook(c))!.genre).toBe('Roman');
+  });
+
+  it('entfernt das Genre mit leerem Namen und lässt gelöschte Bücher unberührt', async () => {
+    const a = await createBook(input({ title: 'A', isbn: null, genre: 'Roman' }));
+    const gone = await createBook(input({ title: 'Weg', isbn: null, genre: 'Roman' }));
+    await deleteBook(gone);
+    expect(await renameGenre('Roman', '')).toBe(1);
+    expect((await getBook(a))!.genre).toBe('');
+    expect((await db.works.get(gone))!.genre).toBe('Roman');
+  });
+
+  it('ändert nichts, wenn kein Buch das Genre hat', async () => {
+    expect(await renameGenre('Gibt es nicht', 'X')).toBe(0);
   });
 });

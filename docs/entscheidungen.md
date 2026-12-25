@@ -217,6 +217,7 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 **1.5.0 in drei Schritten** (entschieden am 26.12.2026)
 - Die Beta kommt in drei Teilen: zuerst Lesestatus und Genre pro Buch, dann die Statistik-Seite, zuletzt der Lese-Modus. So lässt sich jeder Teil einzeln testen.
 - **Kurze Genre-Liste**: Fantasy, Science-Fiction, Krimi & Thriller, Roman, Sachbuch, Kinder & Jugend. Eigene Genres lassen sich eintippen und werden danach ebenfalls vorgeschlagen. Wenige Genres halten die Farben der Kästchen-Grafik unterscheidbar.
+- **Genre-Verwaltung in den Einstellungen** (26.12.2026, Wunsch nach dem Test von beta.1): Genres umbenennen, zusammenlegen und entfernen, jeweils für alle Bücher auf einmal. Die Genres bleiben Text am Buch, eine eigene Genre-Tabelle ist nicht nötig.
 - Lesestatus und Genre sind optionale Felder am Buch: ältere Daten und Backups bleiben gültig (fehlt = ungelesen, kein Genre), ein neuer Datenbank-Stand ist nicht nötig.
 
 **Lese-Modus** (1.5.0, entschieden am 25.12.2026)

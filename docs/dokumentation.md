@@ -82,6 +82,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 ### Einstellungen
 - **App installieren**: Knopf, der den Installationsdialog des Browsers öffnet. Ist die App schon installiert, steht dort «✓ Die App ist installiert». Bietet der Browser keinen Knopf an (z. B. Samsung Internet, Firefox, Safari), erscheint eine Anleitung für die Installation über das Browsermenü.
 - Anzahl Bücher, Serien, Ausgaben und Exemplare (ohne gelöschte Einträge)
+- **Genres**: alle Genres, die Bücher haben, alphabetisch mit Anzahl Bücher. **Umbenennen** ändert das Genre bei allen Büchern auf einmal; heisst das neue Genre wie ein vorhandenes, werden beide zusammengelegt (das Popup weist darauf hin). **Entfernen** nimmt das Genre allen Büchern weg, die Bücher bleiben. Beides erst nach Bestätigung im Popup. Die sechs festen Vorschläge bleiben im Formular immer auswählbar.
 - **Backup** (siehe [Abschnitt 8](#8-backup)): als Datei speichern, teilen, wiederherstellen; Anzeige des letzten Backups mit Erinnerung nach 30 Tagen
 - Speicherstatus (belegt, verfügbar, dauerhaft) und Knopf **Dauerhaften Speicher anfordern**. Die Daten liegen nur im Speicher des Browsers auf dem Gerät. Ohne diese Freigabe darf der Browser sie von selbst löschen, etwa wenn der Gerätespeicher knapp wird oder die Seite lange nicht genutzt wurde; mit der Freigabe löscht er sie nie automatisch. Empfohlen: nach der Installation einmal antippen (bei installierten Apps erteilt Chrome die Freigabe meist ohne Rückfrage). Gegen Deinstallation oder das Löschen der Browserdaten schützt nur ein Backup.
 - **Beta-Version** (siehe [Abschnitt 10](#10-beta-version)): zur Beta wechseln bzw. in der Beta zurück zur stabilen Version, mit dem Hinweis, dass Änderungen in der Beta bleiben; in der Beta zusätzlich «Sammlung erneut übernehmen …»
@@ -164,6 +165,7 @@ src/
     BookSeriesSection.tsx  Serien eines Buchs (Detailansicht)
     SeriesForm.tsx      Formular für Serien
     ClearDatabase.tsx   «Datenbank leeren» mit Sicherheitsabfrage
+    GenreSection.tsx    Genres umbenennen, zusammenlegen, entfernen (Einstellungen)
     ConfirmDialog.tsx   Bestätigungs-Popup
     Modal.tsx           Popup mit Titelzeile und «Schliessen» (Suchergebnisse, Seriendaten)
     SeriesImport.tsx    Popup «Fehlende Bände online suchen»
@@ -497,7 +499,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 835 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 847 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -519,7 +521,7 @@ Hinweise:
 | `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
 | `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste, Genre und Lesestatus |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
-| `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz und Lesestatus umschalten, ältere Daten ohne Lesestatus, Duplikate per ISBN |
+| `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz und Lesestatus umschalten, Genre umbenennen, ältere Daten ohne Lesestatus, Duplikate per ISBN |
 | `src/domain/seriesStatus.test.ts` | Bandnummern lesen, Lücken, Zwischenbände, mehrere Ausgaben, Fortschritt |
 | `src/domain/seriesForm.test.ts` | Pflichtfeld Name, Anzahl Bände 1–999 |
 | `src/db/series.test.ts` | Serien anlegen, ändern, löschen, Zuordnungen, Buch in zwei Serien, Bände übernehmen (alles oder nichts) |
@@ -537,13 +539,14 @@ Hinweise:
 | `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |
 | `src/components/ConfirmDialog.test.tsx` | Bestätigungs-Popup: Fokus, Esc, Tippen daneben, Tab bleibt im Popup |
 | `src/components/ClearDatabase.test.tsx` | Ladezustand beim Leeren der Datenbank |
+| `src/components/GenreSection.test.tsx` | Genres mit Anzahl, umbenennen, zusammenlegen, entfernen, abbrechen |
 | `src/pages/series.pages.test.tsx` | Ganze Abläufe: Serie anlegen, Bände zuordnen und erfassen, Serien im Buch |
 | `src/lib/install.test.tsx` | App installieren: Angebot des Browsers, Dialog, Hinweis ausblenden, Anleitung |
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
 | `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Genre und Lesestatus, Flohmarkt nur per Scan |
-| `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Bestätigungs-Popup |
+| `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite mit Genres, Datenbank leeren mit Bestätigungs-Popup |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 | `src/lib/channel.test.ts` | Kanal, Adressen beider Versionen, gewählter Kanal, Weiterleitung zur Beta (auch offline), Notausgang |
 | `src/db/channelCopy.test.ts` | Sammlung kopieren: vollständig, ersetzt die Beta, stabile Daten und Schema bleiben unverändert, beschädigte Daten |

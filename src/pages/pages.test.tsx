@@ -121,6 +121,16 @@ describe('Einstellungen-Seite', () => {
   });
 });
 
+describe('Einstellungen – Genres', () => {
+  it('zeigt den Bereich «Genres» mit den Genres der Bücher', async () => {
+    await db.works.add(createEntity<Work>({ title: 'Mit Genre', authors: [], year: null, notes: '', genre: 'Fantasy' }));
+    renderApp('/einstellungen');
+    const card = (await screen.findByRole('heading', { name: 'Genres' })).closest('section')!;
+    expect(await within(card).findByText('Fantasy')).toBeInTheDocument();
+    expect(within(card).getByRole('button', { name: '«Fantasy» umbenennen' })).toBeInTheDocument();
+  });
+});
+
 describe('Einstellungen – Datenbank leeren', () => {
   const addData = async (books: number, seriesCount: number) => {
     for (let i = 0; i < books; i++) await db.works.add(work(`Buch ${i}`));
