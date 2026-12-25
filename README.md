@@ -8,9 +8,9 @@ Die App läuft im Browser, lässt sich wie eine normale App installieren (PWA) u
 
 ## Aktueller Stand
 
-**Version 1.3.0** · Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
+**Version 1.4.0** · Die App verwaltet Bücher und Serien und ist für den Flohmarkt gemacht: Barcode scannen, und du siehst sofort, ob du das Buch hast – samt Serie und fehlenden Bänden. Bei einem unbekannten Buch schlägt die App im Internet nach und meldet z. B. «Bd. 5 deiner Serie fehlt dir noch!». Alle Daten bleiben auf dem Gerät und lassen sich als Backup-Datei sichern, z. B. in der Cloud. Die App ist installierbar und offline nutzbar.
 
-Neu gibt es eine **[Beta-Version](https://raphzahn.github.io/book-manager/beta/)**, in der neue Funktionen zuerst erscheinen. Sie hat eigene Daten, übernimmt auf Wunsch eine Kopie deiner Sammlung und lässt sich in den Einstellungen ein- und ausschalten. Die Bücherliste lässt sich sortieren und filtern. Neu findest du Bücher beim Erfassen auch online nach Titel und Autor, mit Google Books als weiterer Quelle für englische und Indie-Bücher. Als Nächstes kommen Seriendaten online: fehlende Bände einer Serie mit Titel vorschlagen lassen.
+Neu gibt es eine **[Beta-Version](https://raphzahn.github.io/book-manager/beta/)**, in der neue Funktionen zuerst erscheinen. Sie hat eigene Daten, übernimmt auf Wunsch eine Kopie deiner Sammlung und lässt sich in den Einstellungen ein- und ausschalten. Die Bücherliste lässt sich sortieren und filtern. Bücher findest du beim Erfassen auch online nach Titel und Autor, mit Google Books als weiterer Quelle für englische und Indie-Bücher. Neu schlägt die App fehlende Bände einer Serie mit Nummer und Titel vor. Als Nächstes kommen Lesestatus und Statistik.
 
 Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 
@@ -22,7 +22,7 @@ Alle Änderungen pro Version: [CHANGELOG](CHANGELOG.md)
 | ✅ | 1.1.0 | **Beta-Kanal**: neue Funktionen zuerst in einer Beta-Version testen; Beta mit eigenen Daten und separat installierbar |
 | ✅ | 1.2.0 | **Sortieren & Filtern** der Bücherliste |
 | ✅ | 1.3.0 | **Bessere Suche**: Bücher online nach Titel und Autor finden, weitere Buchquellen auch für Indie-Bücher |
-| ⏳ | 1.4.0 | **Seriendaten online**: fehlende Bände einer Serie mit Titel und Nummer vorschlagen lassen |
+| ✅ | 1.4.0 | **Seriendaten online**: fehlende Bände einer Serie mit Titel und Nummer vorschlagen lassen |
 | ⏳ | 1.5.0 | **Lesestatus & Statistik**: gelesen/ungelesen und Genre pro Buch, Übersicht als farbige Kästchen, Auswertungen nach Genre und Autor; dazu ein Lese-Modus mit Lesetimer |
 | ⏳ | 2.0.0 | **Lieblingsautoren & Neuerscheinungen**: neue Bücher deiner Lieblingsautoren beim Öffnen der App; dazu ein Umschalter für helle und dunkle Darstellung |
 

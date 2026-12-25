@@ -2,6 +2,17 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [1.4.0] – 2026-12-26 · Seriendaten online
+
+### Neu
+- **Fehlende Bände online suchen** in der Serienansicht: Die App sucht die Serie bei Inventaire und zeigt ihre Bände mit Nummer, Titel und Erscheinungsjahr
+- Vorschau vor dem Übernehmen: vorausgewählt sind nur erschienene, nummerierte Bände, die noch fehlen; vorhandene Nummern sind gesperrt, noch nicht erschienene Bände und Bände ohne Nummer lassen sich von Hand dazunehmen
+- Übernommene Bände erscheinen als gesuchte Bücher («fehlt»); eigene Bücher und Zuordnungen bleiben unverändert
+- Fehlende Bandnummern werden bei Wikidata ergänzt
+
+### Geändert
+- Im Popup der Suchergebnisse bleibt die Tab-Taste auch bei Eingabefeldern im Popup
+
 ## [1.3.0] – 2026-12-25 · Bessere Suche
 
 ### Neu
