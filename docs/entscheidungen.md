@@ -176,7 +176,7 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 | 1.2.0 | Sortieren & Filtern |
 | 1.3.0 | Bessere Suche (geändert am 19.12.2026) |
 | 1.4.0 | Seriendaten online (neu am 19.12.2026) |
-| 1.5.0 | Lesestatus & Statistik (geändert am 19.12.2026) |
+| 1.5.0 | Lesestatus & Statistik, Lese-Modus (ergänzt am 25.12.2026) |
 | 2.0.0 | Lieblingsautoren & Neuerscheinungen, Umschalter Hell/Dunkel (ergänzt am 19.12.2026) |
 
 **Beta-Kanal**
@@ -211,6 +211,11 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 
 **Umschalter Hell/Dunkel** (2.0.0, entschieden am 19.12.2026)
 - Die App folgt bisher nur der Einstellung des Geräts. In 2.0.0 kommt ein Umschalter dazu, mit dem man die Darstellung in der App selbst wählt.
+
+**Lese-Modus** (1.5.0, entschieden am 25.12.2026)
+- Ruhige Vollbild-Ansicht für das Buch, das man gerade liest: Bildschirm bleibt an, Lesetimer, die Lesezeit pro Buch fliesst in die Statistik.
+- **Benachrichtigungen werden nicht unterdrückt**: Eine Web-App darf das nicht. Beim Start erinnert die App daran, «Nicht stören» am Handy einzuschalten. Echtes Blockieren wäre erst mit einer nativen App möglich.
+- ? Vor dem Bau zu prüfen: Hält das Handy den Bildschirm an (Screen Wake Lock), auch als installierte App?
 
 ## 10. Noch offen
 
