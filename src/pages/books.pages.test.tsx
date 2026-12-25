@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { renderApp, resetDb } from '../test/render';
 import { createBook, deleteBook, getBook, listBooks } from '../db/books';
 import type { BookInput } from '../domain/bookForm';
@@ -255,6 +255,27 @@ describe('Detailansicht', () => {
     expect((await getBook(id))!.owned).toBe(true);
   });
 
+  it('zeigt das Genre und schaltet den Lesestatus per Knopf um', async () => {
+    const id = await createBook(book({ genre: 'Fantasy' }));
+    const { user } = renderApp(`/buecher/${id}`);
+    await screen.findByRole('heading', { level: 1, name: 'Kinder des Nebels' });
+    expect(main().getByText('Genre').nextElementSibling?.textContent).toBe('Fantasy');
+    const group = within(main().getByRole('group', { name: 'Lesestatus' }));
+    expect(group.getByRole('button', { name: 'Ungelesen' })).toHaveAttribute('aria-pressed', 'true');
+
+    await user.click(group.getByRole('button', { name: 'Gelesen' }));
+    expect(await group.findByRole('button', { name: 'Gelesen', pressed: true })).toBeInTheDocument();
+    expect(group.getByRole('button', { name: 'Ungelesen' })).toHaveAttribute('aria-pressed', 'false');
+    expect((await getBook(id))!.readingStatus).toBe('read');
+  });
+
+  it('blendet das Genre aus, wenn keines gesetzt ist', async () => {
+    const id = await createBook(book());
+    renderApp(`/buecher/${id}`);
+    await screen.findByRole('heading', { level: 1, name: 'Kinder des Nebels' });
+    expect(main().queryByText('Genre')).not.toBeInTheDocument();
+  });
+
   it('löscht erst nach Bestätigung und kehrt zur Liste zurück', async () => {
     const id = await createBook(book());
     const { user } = renderApp(`/buecher/${id}`);
@@ -304,6 +325,38 @@ describe('Buch bearbeiten', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Kinder des Nebels – Neuausgabe' })).toBeInTheDocument();
     expect((await getBook(id))!.year).toBeNull();
+  });
+
+  it('ändert Genre und Lesestatus im Formular; schlägt feste und eigene Genres vor', async () => {
+    await createBook(book({ title: 'Anderes Buch', isbn: null, genre: 'Cosy Crime' }));
+    const id = await createBook(book({ genre: 'Fantasy', readingStatus: 'reading' }));
+    const { user } = renderApp(`/buecher/${id}/bearbeiten`);
+
+    const genre = await screen.findByLabelText('Genre');
+    expect(genre).toHaveValue('Fantasy');
+    expect(screen.getByLabelText('Lesestatus')).toHaveValue('reading');
+    const suggestions = () => [...document.getElementById(genre.getAttribute('list')!)!.querySelectorAll('option')].map((o) => o.value);
+    await waitFor(() =>
+      expect(suggestions()).toEqual(['Fantasy', 'Science-Fiction', 'Krimi & Thriller', 'Roman', 'Sachbuch', 'Kinder & Jugend', 'Cosy Crime']),
+    );
+
+    await user.clear(genre);
+    await user.type(genre, '  Science   Fantasy ');
+    await user.selectOptions(screen.getByLabelText('Lesestatus'), 'Gelesen');
+    await user.click(screen.getByRole('button', { name: 'Änderungen speichern' }));
+
+    await screen.findByRole('heading', { level: 1, name: 'Kinder des Nebels' });
+    expect(await getBook(id)).toMatchObject({ genre: 'Science Fantasy', readingStatus: 'read' });
+  });
+
+  it('erfasst ein neues Buch als ungelesen ohne Genre', async () => {
+    const { user } = renderApp('/buecher/neu');
+    expect(await screen.findByLabelText('Lesestatus')).toHaveValue('unread');
+    expect(screen.getByLabelText('Genre')).toHaveValue('');
+    await user.type(screen.getByLabelText(/Titel/), 'Neu');
+    await user.click(screen.getByRole('button', { name: 'Buch speichern' }));
+    await screen.findByRole('heading', { level: 1, name: 'Neu' });
+    expect((await listBooks())[0]).toMatchObject({ readingStatus: 'unread', genre: '' });
   });
 
   it('warnt beim Bearbeiten nur vor anderen Büchern, nicht vor dem eigenen', async () => {

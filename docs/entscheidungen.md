@@ -214,6 +214,11 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 **Umschalter Hell/Dunkel** (2.0.0, entschieden am 19.12.2026)
 - Die App folgt bisher nur der Einstellung des Geräts. In 2.0.0 kommt ein Umschalter dazu, mit dem man die Darstellung in der App selbst wählt.
 
+**1.5.0 in drei Schritten** (entschieden am 26.12.2026)
+- Die Beta kommt in drei Teilen: zuerst Lesestatus und Genre pro Buch, dann die Statistik-Seite, zuletzt der Lese-Modus. So lässt sich jeder Teil einzeln testen.
+- **Kurze Genre-Liste**: Fantasy, Science-Fiction, Krimi & Thriller, Roman, Sachbuch, Kinder & Jugend. Eigene Genres lassen sich eintippen und werden danach ebenfalls vorgeschlagen. Wenige Genres halten die Farben der Kästchen-Grafik unterscheidbar.
+- Lesestatus und Genre sind optionale Felder am Buch: ältere Daten und Backups bleiben gültig (fehlt = ungelesen, kein Genre), ein neuer Datenbank-Stand ist nicht nötig.
+
 **Lese-Modus** (1.5.0, entschieden am 25.12.2026)
 - Ruhige Vollbild-Ansicht für das Buch, das man gerade liest: Bildschirm bleibt an, Lesetimer, die Lesezeit pro Buch fliesst in die Statistik.
 - **Benachrichtigungen werden nicht unterdrückt**: Eine Web-App darf das nicht. Beim Start erinnert die App daran, «Nicht stören» am Handy einzuschalten. Echtes Blockieren wäre erst mit einer nativen App möglich.

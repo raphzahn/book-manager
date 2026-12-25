@@ -62,6 +62,8 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 | Format | – | Auswahl: Hardcover, Taschenbuch, Paperback, Broschur, Hörbuch, E-Book, Comic |
 | ISBN | – | 10 oder 13 Stellen, Bindestriche und Leerzeichen egal, Prüfziffer wird geprüft; ISBN-10 wird in ISBN-13 umgewandelt |
 | Verlag, Notizen | – | – |
+| Genre | – | Vorschläge: Fantasy, Science-Fiction, Krimi & Thriller, Roman, Sachbuch, Kinder & Jugend sowie alle schon verwendeten Genres; eigene Genres frei eintippbar |
+| Lesestatus | – | Ungelesen (vorausgewählt), Am Lesen, Gelesen |
 | Ich besitze dieses Buch | – | vorausgewählt |
 
 - Fehler erscheinen direkt am Feld, der Cursor springt ins erste fehlerhafte Feld.
@@ -72,6 +74,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 
 ### Detailansicht
 - Alle ausgefüllten Angaben (leere werden ausgeblendet), ISBN lesbar als `978-3492704793`
+- **Lesestatus** direkt umschalten: Ungelesen, Am Lesen, Gelesen
 - «Als vorhanden / nicht vorhanden markieren»
 - Bearbeiten
 - Löschen mit Bestätigung im Popup
@@ -254,7 +257,7 @@ Series ──< SeriesEntry >── Work ──< Edition ──< Copy
 | Tabelle | Bedeutung | Wichtige Felder |
 |---|---|---|
 | `series` | Serie, z. B. «Die Nebelgeborenen» | `name`, `authors`, `totalVolumes`, `status` |
-| `works` | Buch, unabhängig von der Ausgabe | `title`, `authors`, `year`, `notes` |
+| `works` | Buch, unabhängig von der Ausgabe | `title`, `authors`, `year`, `notes`, `readingStatus` (unread, reading, read; fehlt bei älteren Daten = unread), `genre` (leer = kein Genre) |
 | `seriesEntries` | Zuordnung Buch ↔ Serie (n:m) | `seriesId`, `workId`, `volumeNumber` (auch 2.5), `volumeLabel` |
 | `editions` | Konkrete Ausgabe | `workId`, `isbn13`, `publisher`, `format`, `year`, `source` (manual, dnb, openlibrary, google, inventaire) |
 | `copies` | Eigenes Exemplar | `editionId`, `acquiredAt`, `price`, `condition` |
@@ -494,7 +497,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 824 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 835 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -514,9 +517,9 @@ Hinweise:
 | `src/lib/bookListPrefs.test.ts` | Wahl merken, kaputte oder unbekannte Werte, ohne Speicher |
 | `src/pages/bookList.pages.test.tsx` | Bücherliste: Sortieren, Filter mit Anzahl, zusammen mit der Suche, Hinweise, Wahl bleibt erhalten |
 | `src/domain/search.test.ts` | Umlaute, Wortteile, ganze und teilweise ISBN |
-| `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste |
+| `src/domain/bookForm.test.ts` | Pflichtfeld Titel, Jahresgrenzen, ISBN-Meldungen, Autoren-Liste, Genre und Lesestatus |
 | `src/db/db.test.ts` | UUIDs, Zeitstempel, Buch in mehreren Serien, Sortierung nach Bandnummer |
-| `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz umschalten, Duplikate per ISBN |
+| `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz und Lesestatus umschalten, ältere Daten ohne Lesestatus, Duplikate per ISBN |
 | `src/domain/seriesStatus.test.ts` | Bandnummern lesen, Lücken, Zwischenbände, mehrere Ausgaben, Fortschritt |
 | `src/domain/seriesForm.test.ts` | Pflichtfeld Name, Anzahl Bände 1–999 |
 | `src/db/series.test.ts` | Serien anlegen, ändern, löschen, Zuordnungen, Buch in zwei Serien, Bände übernehmen (alles oder nichts) |
@@ -539,7 +542,7 @@ Hinweise:
 | `src/lib/storage.test.ts` | Speicherstatus, auch ohne Browser-Unterstützung |
 | `src/components/Layout.test.tsx` | Navigation, aktive Seite, Scrollen, Umleitung |
 | `src/components/BookForm.test.tsx` | Formate, Speichern-Zustand, Hinweise und Fehler |
-| `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Flohmarkt nur per Scan |
+| `src/pages/books.pages.test.tsx` | Ganze Abläufe: Erfassen, Bearbeiten, Löschen, Genre und Lesestatus, Flohmarkt nur per Scan |
 | `src/pages/pages.test.tsx` | Serienliste (Grundfälle), Einstellungen-Seite, Datenbank leeren mit Bestätigungs-Popup |
 | `src/App.test.tsx` | Start der App mit Hash-Routing |
 | `src/lib/channel.test.ts` | Kanal, Adressen beider Versionen, gewählter Kanal, Weiterleitung zur Beta (auch offline), Notausgang |

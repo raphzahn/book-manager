@@ -1,6 +1,7 @@
 // Prüfung und Umwandlung der Formulareingaben für ein Buch (reine Funktionen)
 
 import { cleanIsbn, normalizeIsbn } from './isbn';
+import type { ReadingStatus } from '../db/types';
 
 /** Rohwerte aus dem Formular, wie der Benutzer sie eingegeben hat */
 export interface BookFormValues {
@@ -12,6 +13,8 @@ export interface BookFormValues {
   format: string;
   owned: boolean;
   notes: string;
+  readingStatus: ReadingStatus;
+  genre: string;
 }
 
 /** Geprüfte, bereinigte Werte zum Speichern */
@@ -25,6 +28,9 @@ export interface BookInput {
   format: string;
   owned: boolean;
   notes: string;
+  /** Fehlt = ungelesen (z. B. bei Bänden aus Online-Quellen) */
+  readingStatus?: ReadingStatus;
+  genre?: string;
 }
 
 export type BookFormErrors = Partial<Record<'title' | 'year' | 'isbn', string>>;
@@ -32,6 +38,11 @@ export type BookFormErrors = Partial<Record<'title' | 'year' | 'isbn', string>>;
 export type ParseResult = { ok: true; value: BookInput } | { ok: false; errors: BookFormErrors };
 
 export const FORMATS = ['Hardcover', 'Taschenbuch', 'Paperback', 'Broschur', 'Hörbuch', 'E-Book', 'Comic'] as const;
+
+/** Feste Genre-Vorschläge; eigene Genres sind erlaubt */
+export const GENRES = ['Fantasy', 'Science-Fiction', 'Krimi & Thriller', 'Roman', 'Sachbuch', 'Kinder & Jugend'] as const;
+
+export const READING_STATUS_LABELS: Record<ReadingStatus, string> = { unread: 'Ungelesen', reading: 'Am Lesen', read: 'Gelesen' };
 
 export const EMPTY_FORM: BookFormValues = {
   title: '',
@@ -42,6 +53,8 @@ export const EMPTY_FORM: BookFormValues = {
   format: '',
   owned: true,
   notes: '',
+  readingStatus: 'unread',
+  genre: '',
 };
 
 /** Füllt das Formular mit den Werten eines gespeicherten Buchs (zum Bearbeiten) */
@@ -54,6 +67,8 @@ export function toFormValues(book: {
   format: string;
   owned: boolean;
   notes: string;
+  readingStatus: ReadingStatus;
+  genre: string;
 }): BookFormValues {
   return {
     title: book.title,
@@ -64,6 +79,8 @@ export function toFormValues(book: {
     format: book.format,
     owned: book.owned,
     notes: book.notes,
+    readingStatus: book.readingStatus,
+    genre: book.genre,
   };
 }
 
@@ -121,6 +138,8 @@ export function parseBookForm(values: BookFormValues, currentYear = new Date().g
       format: values.format.trim(),
       owned: values.owned,
       notes: values.notes.trim(),
+      readingStatus: values.readingStatus,
+      genre: values.genre.trim().replace(/\s+/g, ' '),
     },
   };
 }

@@ -2,7 +2,7 @@
 // Im MVP hat jedes Buch genau eine Ausgabe (die «Hauptausgabe»); das Modell erlaubt später mehrere.
 
 import { createEntity, db, isActive } from './db';
-import type { Copy, Edition, EditionSource, Work } from './types';
+import type { Copy, Edition, EditionSource, ReadingStatus, Work } from './types';
 import type { BookInput } from '../domain/bookForm';
 
 /** Ein Buch, wie es die Oberfläche anzeigt */
@@ -20,6 +20,9 @@ export interface BookSummary {
   owned: boolean;
   /** Zeitpunkt der Erfassung (für «zuletzt erfasst») */
   createdAt: string;
+  readingStatus: ReadingStatus;
+  /** Leer = kein Genre */
+  genre: string;
 }
 
 const now = () => new Date().toISOString();
@@ -41,6 +44,8 @@ function summarize(work: Work, editions: Edition[], copies: Copy[]): BookSummary
     notes: work.notes,
     owned: copies.some((c) => editionIds.has(c.editionId)),
     createdAt: work.createdAt,
+    readingStatus: work.readingStatus ?? 'unread',
+    genre: work.genre ?? '',
   };
 }
 
@@ -87,7 +92,7 @@ export async function findBooksByIsbn(isbn13: string, excludeId?: string): Promi
  * source hält fest, woher die Daten stammen (von Hand oder nachgeschlagen).
  */
 export async function createBook(input: BookInput, source: EditionSource = 'manual'): Promise<string> {
-  const work = createEntity<Work>({ title: input.title, authors: input.authors, year: input.year, notes: input.notes });
+  const work = createEntity<Work>({ title: input.title, authors: input.authors, year: input.year, notes: input.notes, ...readingFields(input) });
   const edition = createEntity<Edition>({
     workId: work.id,
     isbn13: input.isbn,
@@ -110,7 +115,7 @@ export async function updateBook(id: string, input: BookInput): Promise<void> {
   await db.transaction('rw', db.works, db.editions, db.copies, async () => {
     const work = await db.works.get(id);
     if (!work || !isActive(work)) throw new Error(`Buch ${id} nicht gefunden`);
-    await db.works.update(id, { title: input.title, authors: input.authors, year: input.year, notes: input.notes });
+    await db.works.update(id, { title: input.title, authors: input.authors, year: input.year, notes: input.notes, ...readingFields(input) });
 
     const [main] = await activeEditionsOf(id);
     const editionData = { isbn13: input.isbn, publisher: input.publisher, year: input.year, format: input.format };
@@ -121,6 +126,13 @@ export async function updateBook(id: string, input: BookInput): Promise<void> {
     }
     await setOwned(id, input.owned);
   });
+}
+
+const readingFields = (input: BookInput) => ({ readingStatus: input.readingStatus ?? 'unread', genre: input.genre ?? '' });
+
+/** Ändert nur den Lesestatus (Schnellumschalter in der Detailansicht) */
+export async function setReadingStatus(id: string, readingStatus: ReadingStatus): Promise<void> {
+  await db.works.update(id, { readingStatus });
 }
 
 /** Setzt «besitze ich»: legt ein Exemplar an oder markiert alle Exemplare als gelöscht */

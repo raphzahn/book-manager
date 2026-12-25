@@ -4,7 +4,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/PageHeader';
 import { BackLink, OwnedBadge, buttonClass } from '../components/ui';
-import { deleteBook, getBook, setOwned } from '../db/books';
+import { deleteBook, getBook, setOwned, setReadingStatus } from '../db/books';
+import type { ReadingStatus } from '../db/types';
+import { READING_STATUS_LABELS } from '../domain/bookForm';
 import { BookSeriesSection } from '../components/BookSeriesSection';
 
 /** ISBN-13 lesbar mit Bindestrichen nach dem Präfix: 978-3492704793 */
@@ -34,6 +36,7 @@ export function BookDetailPage() {
     ['ISBN', book.isbns.map(formatIsbn).join(', ')],
     ['Verlag', book.publisher],
     ['Format', book.format],
+    ['Genre', book.genre],
     ['Notizen', book.notes],
   ];
 
@@ -46,6 +49,20 @@ export function BookDetailPage() {
           <OwnedBadge owned={book.owned} large />
         </div>
       </header>
+
+      <div role="group" aria-label="Lesestatus" className="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-stone-200 p-1 dark:bg-stone-800">
+        {(Object.entries(READING_STATUS_LABELS) as [ReadingStatus, string][]).map(([status, label]) => (
+          <button
+            key={status}
+            type="button"
+            aria-pressed={book.readingStatus === status}
+            onClick={() => setReadingStatus(book.id, status)}
+            className={`min-h-11 rounded-lg text-sm font-semibold ${book.readingStatus === status ? 'bg-white shadow-sm dark:bg-stone-950' : 'text-stone-600 dark:text-stone-400'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       <dl className="mb-6 divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white px-4 dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900">
         {details

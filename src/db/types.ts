@@ -21,12 +21,18 @@ export interface Series extends BaseEntity {
   notes: string;
 }
 
+export type ReadingStatus = 'unread' | 'reading' | 'read';
+
 /** Buch bzw. Werk, unabhängig von der Ausgabe */
 export interface Work extends BaseEntity {
   title: string;
   authors: string[];
   year: number | null;
   notes: string;
+  /** Seit 1.5.0; fehlt bei älteren Daten = ungelesen */
+  readingStatus?: ReadingStatus;
+  /** Seit 1.5.0; leer oder fehlend = kein Genre */
+  genre?: string;
 }
 
 /**

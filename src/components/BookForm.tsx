@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { FORMATS, parseBookForm, type BookFormErrors, type BookFormValues, type BookInput } from '../domain/bookForm';
+import { FORMATS, GENRES, READING_STATUS_LABELS, parseBookForm, type BookFormErrors, type BookFormValues, type BookInput } from '../domain/bookForm';
 import { normalizeIsbn } from '../domain/isbn';
 import { formatVolume, parseVolumeNumber } from '../domain/seriesStatus';
-import { findBooksByIsbn } from '../db/books';
-import type { EditionSource } from '../db/types';
+import { findBooksByIsbn, listBooks } from '../db/books';
+import type { EditionSource, ReadingStatus } from '../db/types';
 import { lookupIsbn, noAnswerText, type LookupResult } from '../lookup/lookup';
 import { hasSearchTerms, searchBooks, type SearchHit, type SearchResult } from '../lookup/search';
 import type { BookData, SeriesSuggestion } from '../lookup/types';
@@ -83,6 +83,8 @@ export function BookForm({
 
   const isbn = normalizeIsbn(values.isbn);
   const duplicates = useLiveQuery(() => (isbn ? findBooksByIsbn(isbn, bookId) : []), [isbn, bookId]);
+  // Vorschläge: feste Genres plus die schon in der Sammlung verwendeten
+  const genres = useLiveQuery(async () => [...new Set([...GENRES, ...(await listBooks()).map((b) => b.genre).filter(Boolean)])], [], [...GENRES]);
 
   /**
    * Übernimmt gefundene Buchdaten ins Formular. Leere Felder werden gefüllt, bereits Getipptes bleibt stehen –
@@ -356,6 +358,40 @@ export function BookForm({
           autoComplete="off"
         />
       </Field>
+
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Genre" htmlFor={`${id}-genre`} hint="Auswählen oder eigenes eintippen">
+          <input
+            id={`${id}-genre`}
+            name="genre"
+            list={`${id}-genres`}
+            value={values.genre}
+            onChange={(e) => set('genre', e.target.value)}
+            className={inputClass}
+            autoComplete="off"
+          />
+          <datalist id={`${id}-genres`}>
+            {genres.map((g) => (
+              <option key={g} value={g} />
+            ))}
+          </datalist>
+        </Field>
+        <Field label="Lesestatus" htmlFor={`${id}-reading`}>
+          <select
+            id={`${id}-reading`}
+            name="readingStatus"
+            value={values.readingStatus}
+            onChange={(e) => set('readingStatus', e.target.value as ReadingStatus)}
+            className={inputClass}
+          >
+            {Object.entries(READING_STATUS_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
 
       <Field label="Notizen" htmlFor={`${id}-notes`}>
         <textarea

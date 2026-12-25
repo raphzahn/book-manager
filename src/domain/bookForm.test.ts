@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_FORM, parseAuthors, parseBookForm, type BookFormValues } from './bookForm';
+import { EMPTY_FORM, GENRES, READING_STATUS_LABELS, parseAuthors, parseBookForm, toFormValues, type BookFormValues } from './bookForm';
 
 const form = (overrides: Partial<BookFormValues>): BookFormValues => ({ ...EMPTY_FORM, ...overrides });
 
@@ -34,6 +34,8 @@ describe('parseBookForm – gültige Eingaben', () => {
         format: 'Taschenbuch',
         owned: true,
         notes: ' vom Flohmarkt ',
+        readingStatus: 'reading',
+        genre: '  Science   Fantasy ',
       }),
     );
     expect(result).toEqual({
@@ -47,6 +49,8 @@ describe('parseBookForm – gültige Eingaben', () => {
         format: 'Taschenbuch',
         owned: true,
         notes: 'vom Flohmarkt',
+        readingStatus: 'reading',
+        genre: 'Science Fantasy',
       },
     });
   });
@@ -55,7 +59,7 @@ describe('parseBookForm – gültige Eingaben', () => {
     const result = parseBookForm(form({ title: 'Der Hobbit', owned: false }));
     expect(result).toEqual({
       ok: true,
-      value: { title: 'Der Hobbit', authors: [], year: null, isbn: null, publisher: '', format: '', owned: false, notes: '' },
+      value: { title: 'Der Hobbit', authors: [], year: null, isbn: null, publisher: '', format: '', owned: false, notes: '', readingStatus: 'unread', genre: '' },
     });
   });
 
@@ -104,5 +108,21 @@ describe('parseBookForm – Fehler', () => {
     const next = new Date().getFullYear() + 1;
     expect(parseBookForm(form({ title: 'X', year: String(next) })).ok).toBe(true);
     expect(parseBookForm(form({ title: 'X', year: String(next + 1) })).ok).toBe(false);
+  });
+});
+
+describe('Genre und Lesestatus', () => {
+  it('übernimmt beides beim Vorbelegen zum Bearbeiten', () => {
+    const values = toFormValues({ title: 'T', authors: [], year: null, isbns: [], publisher: '', format: '', owned: true, notes: '', readingStatus: 'read', genre: 'Roman' });
+    expect(values).toMatchObject({ readingStatus: 'read', genre: 'Roman' });
+  });
+
+  it('startet ein leeres Formular als ungelesen ohne Genre', () => {
+    expect(EMPTY_FORM).toMatchObject({ readingStatus: 'unread', genre: '' });
+  });
+
+  it('hat sechs feste Genres und deutsche Bezeichnungen für den Lesestatus', () => {
+    expect(GENRES).toHaveLength(6);
+    expect(READING_STATUS_LABELS).toEqual({ unread: 'Ungelesen', reading: 'Am Lesen', read: 'Gelesen' });
   });
 });

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createEntity, db } from './db';
-import { createBook, deleteBook, findBooksByIsbn, getBook, listBooks, setOwned, updateBook } from './books';
+import { createBook, deleteBook, findBooksByIsbn, getBook, listBooks, setOwned, setReadingStatus, updateBook } from './books';
 import type { BookInput } from '../domain/bookForm';
 import type { Edition, Series, SeriesEntry, Work } from './types';
 
@@ -37,6 +37,8 @@ describe('createBook', () => {
       notes: '',
       owned: true,
       createdAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
+      readingStatus: 'unread',
+      genre: '',
     });
   });
 
@@ -239,5 +241,31 @@ describe('deleteBook', () => {
     }
     // Die Serie selbst bleibt bestehen
     expect((await db.series.get(series.id))!.deletedAt).toBeNull();
+  });
+});
+
+describe('Lesestatus und Genre', () => {
+  it('speichert Lesestatus und Genre beim Anlegen und Ändern', async () => {
+    const id = await createBook(input({ readingStatus: 'reading', genre: 'Fantasy' }));
+    expect(await getBook(id)).toMatchObject({ readingStatus: 'reading', genre: 'Fantasy' });
+    await updateBook(id, input({ readingStatus: 'read', genre: 'Eigenes Genre' }));
+    expect(await getBook(id)).toMatchObject({ readingStatus: 'read', genre: 'Eigenes Genre' });
+  });
+
+  it('setzt ohne Angabe «ungelesen» und kein Genre', async () => {
+    const id = await createBook(input());
+    expect(await db.works.get(id)).toMatchObject({ readingStatus: 'unread', genre: '' });
+  });
+
+  it('liest ältere Daten ohne die Felder als ungelesen ohne Genre', async () => {
+    const work = createEntity<Work>({ title: 'Alt', authors: [], year: null, notes: '' });
+    await db.works.add(work);
+    expect(await getBook(work.id)).toMatchObject({ readingStatus: 'unread', genre: '' });
+  });
+
+  it('ändert mit setReadingStatus nur den Lesestatus', async () => {
+    const id = await createBook(input({ genre: 'Roman' }));
+    await setReadingStatus(id, 'read');
+    expect(await getBook(id)).toMatchObject({ readingStatus: 'read', genre: 'Roman', title: 'Kinder des Nebels', owned: true });
   });
 });
