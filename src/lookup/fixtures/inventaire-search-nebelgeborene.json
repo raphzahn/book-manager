@@ -1,0 +1,64 @@
+{
+ "results": [
+  {
+   "uri": "wd:Q268100",
+   "type": "serie",
+   "label": "Mistborn-Reihe",
+   "description": "Fantasy-Romanreihe von Brandon Sanderson"
+  },
+  {
+   "uri": "wd:Q1211876",
+   "type": "serie",
+   "label": "Die Chronik der Unsterblichen",
+   "description": "Romanreihe von Wolfgang Hohlbein"
+  },
+  {
+   "uri": "wd:Q139942815",
+   "type": "serie",
+   "label": "Die Monkey Wrench Gang",
+   "description": ""
+  },
+  {
+   "uri": "wd:Q136665150",
+   "type": "serie",
+   "label": "John Dies at the End",
+   "description": "book series by Jason Pargin"
+  },
+  {
+   "uri": "wd:Q21175585",
+   "type": "serie",
+   "label": "Le Vent des dieux",
+   "description": "French comics series"
+  },
+  {
+   "uri": "wd:Q706714",
+   "type": "serie",
+   "label": "Drops of God",
+   "description": "japanische Fernsehserie (2009)"
+  },
+  {
+   "uri": "wd:Q1216695",
+   "type": "serie",
+   "label": "Die Terranauten",
+   "description": "Heftromanserie"
+  },
+  {
+   "uri": "wd:Q130368426",
+   "type": "serie",
+   "label": "1001 Before You Die",
+   "description": "book series"
+  },
+  {
+   "uri": "wd:Q55181932",
+   "type": "serie",
+   "label": "Die Anfänge",
+   "description": "Romanreihe"
+  },
+  {
+   "uri": "wd:Q1526490",
+   "type": "serie",
+   "label": "Gipfel der Götter",
+   "description": "Manga"
+  }
+ ]
+}

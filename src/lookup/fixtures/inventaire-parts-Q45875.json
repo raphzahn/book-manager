@@ -1,0 +1,73 @@
+{
+ "parts": [
+  {
+   "uri": "wd:Q1751870",
+   "date": "1996-08-09",
+   "ordinal": "1",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q300370",
+   "date": "1998-11-16",
+   "ordinal": "2",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q431927",
+   "date": "2000-08-08",
+   "ordinal": "3",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q1764445",
+   "date": "2005-10-26",
+   "ordinal": "4",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q28306",
+   "date": "2011-07-12",
+   "ordinal": "5",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q2712708",
+   "ordinal": "6",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q10371726",
+   "ordinal": "7",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q27945849",
+   "date": "1996-07",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q5813009",
+   "date": "2005",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q17027653",
+   "date": "2013-12-03",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q18786788",
+   "date": "2014-10-28",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q55611675",
+   "date": "2018-11",
+   "type": "work"
+  },
+  {
+   "uri": "wd:Q111341122",
+   "type": "work"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "entities": {
+  "wd:Q1751870": {
+   "uri": "wd:Q1751870",
+   "labels": {
+    "de": "A Game of Thrones"
+   }
+  },
+  "wd:Q300370": {
+   "uri": "wd:Q300370",
+   "labels": {
+    "de": "A Clash of Kings"
+   }
+  },
+  "wd:Q431927": {
+   "uri": "wd:Q431927",
+   "labels": {
+    "de": "Sturm der Schwerter"
+   }
+  },
+  "wd:Q1764445": {
+   "uri": "wd:Q1764445",
+   "labels": {
+    "de": "Krähenfest"
+   }
+  },
+  "wd:Q28306": {
+   "uri": "wd:Q28306",
+   "labels": {
+    "de": "Ein Tanz mit Drachen"
+   }
+  },
+  "wd:Q2712708": {
+   "uri": "wd:Q2712708",
+   "labels": {
+    "en": "The Winds of Winter"
+   }
+  },
+  "wd:Q10371726": {
+   "uri": "wd:Q10371726",
+   "labels": {
+    "en": "A Dream of Spring"
+   }
+  },
+  "wd:Q27945849": {
+   "uri": "wd:Q27945849",
+   "labels": {
+    "mul": "Blood of the Dragon"
+   }
+  },
+  "wd:Q5813009": {
+   "uri": "wd:Q5813009",
+   "labels": {
+    "es": "Dominio de dragones"
+   }
+  },
+  "wd:Q17027653": {
+   "uri": "wd:Q17027653",
+   "labels": {
+    "de": "Die Prinzessin und die Königin oder die Schwarzen und die Grünen"
+   }
+  },
+  "wd:Q18786788": {
+   "uri": "wd:Q18786788",
+   "labels": {
+    "en": "The World of Ice & Fire"
+   }
+  },
+  "wd:Q55611675": {
+   "uri": "wd:Q55611675",
+   "labels": {
+    "en": "Fire & Blood"
+   }
+  },
+  "wd:Q111341122": {
+   "uri": "wd:Q111341122",
+   "labels": {
+    "en": "The Rise of the Dragon"
+   }
+  }
+ }
+}

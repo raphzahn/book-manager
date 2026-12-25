@@ -2,7 +2,7 @@
 
 import { createEntity, db, isActive } from './db';
 import type { Series, SeriesEntry } from './types';
-import { listBooks, type BookSummary } from './books';
+import { createBook, listBooks, type BookSummary } from './books';
 import type { SeriesInput } from '../domain/seriesForm';
 import { computeSeriesStatus, parseVolumeNumber, type SeriesStatus, type SeriesVolume } from '../domain/seriesStatus';
 
@@ -125,6 +125,23 @@ export async function findOrCreateSeries(name: string, authors: string[] = []): 
   const existing = await db.series.filter((s) => isActive(s) && key(s.name) === key(name)).first();
   if (existing) return existing.id;
   return createSeries({ name: name.normalize('NFC').trim(), authors, totalVolumes: null, status: 'unknown', notes: '' });
+}
+
+/**
+ * Legt Bände aus einer Online-Quelle als gesuchte Bücher (ohne Exemplar) an und ordnet sie der Serie zu.
+ * Alles oder nichts: Scheitert ein Band, wird keiner angelegt.
+ */
+export async function importVolumes(
+  seriesId: string,
+  authors: string[],
+  volumes: { title: string; volumeLabel: string; year: number | null }[],
+): Promise<void> {
+  await db.transaction('rw', [db.works, db.editions, db.copies, db.seriesEntries], async () => {
+    for (const v of volumes) {
+      const id = await createBook({ title: v.title, authors, year: v.year, isbn: null, publisher: '', format: '', owned: false, notes: '' }, 'inventaire');
+      await addToSeries(seriesId, id, v.volumeLabel);
+    }
+  });
 }
 
 /** Entfernt eine Zuordnung (Soft-Delete); Buch und Serie bleiben erhalten */

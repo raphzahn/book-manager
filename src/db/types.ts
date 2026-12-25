@@ -42,7 +42,7 @@ export interface SeriesEntry extends BaseEntity {
   volumeLabel: string;
 }
 
-export type EditionSource = 'manual' | 'dnb' | 'openlibrary' | 'google';
+export type EditionSource = 'manual' | 'dnb' | 'openlibrary' | 'google' | 'inventaire';
 
 /** Konkrete Ausgabe eines Werks (mit ISBN) */
 export interface Edition extends BaseEntity {

@@ -98,6 +98,7 @@ Ausführliche Beschreibung von Funktionen, Aufbau und Entwicklung. Eine Kurzfass
 
   Darüber steht «Es fehlen: 2, 3». Bei unbekannten Bänden führt **Erfassen** direkt zum Formular, mit Bandnummer und Autoren der Serie vorbelegt. Nach dem Speichern geht es zurück zur Serie.
 - **Buch zuordnen**: ein bereits erfasstes Buch mit Bandnummer der Serie hinzufügen oder ein neues Buch für die Serie erfassen.
+- **Fehlende Bände online suchen**: sucht die Serie bei Inventaire und schlägt ihre Bände mit Nummer und Titel vor (Details unter [Seriendaten online](#seriendaten-online)). Braucht eine Internetverbindung.
 - **Löschen** mit Bestätigung im Popup. Die Bücher bleiben erhalten, nur die Zuordnungen werden entfernt.
 
 ### Serien in der Buch-Detailansicht
@@ -161,6 +162,8 @@ src/
     SeriesForm.tsx      Formular für Serien
     ClearDatabase.tsx   «Datenbank leeren» mit Sicherheitsabfrage
     ConfirmDialog.tsx   Bestätigungs-Popup
+    Modal.tsx           Popup mit Titelzeile und «Schliessen» (Suchergebnisse, Seriendaten)
+    SeriesImport.tsx    Popup «Fehlende Bände online suchen»
     BarcodeScanner.tsx  Kamera-Scanner für ISBN-Barcodes
     InstallApp.tsx      Installations-Hinweis (Startseite) und -Bereich (Einstellungen)
     ChannelSection.tsx  Beta: Wechsel, Übernahme beim ersten Start, BETA-Schild
@@ -186,6 +189,7 @@ src/
     bookForm.ts         parseBookForm, toFormValues, Formate
     seriesForm.ts       parseSeriesForm, Status-Bezeichnungen
     seriesStatus.ts     computeSeriesStatus (Bände, Lücken, Fortschritt), parseVolumeNumber
+    seriesImport.ts     planImport: welche Online-Bände vorausgewählt werden
     fleaMarket.ts       Serien-Kontext zu Treffern, Abgleich mit eigenen Serien
     backup.ts           Backup-Format: erstellen, prüfen, lesen
   lookup/
@@ -196,7 +200,8 @@ src/
     openLibrary.ts      Open-Library-Abfrage
     marc.ts             Leser für MARC21-XML
     seriesSuggestions.ts  Serienvorschläge bereinigen, Verlagsreihen aussortieren
-    fixtures/           Echte Antworten von DNB und Open Library für die Tests
+    inventaire.ts       Seriensuche und Bände einer Serie (Inventaire, Bandnummern ergänzt aus Wikidata)
+    fixtures/           Echte Antworten der Quellen für die Tests
   lib/
     barcode.ts          Barcode-Erkennung (eingebaut oder zxing-wasm)
     install.ts          App-Installation: Angebot des Browsers abfangen, Installationsdialog
@@ -251,7 +256,7 @@ Series ──< SeriesEntry >── Work ──< Edition ──< Copy
 | `series` | Serie, z. B. «Die Nebelgeborenen» | `name`, `authors`, `totalVolumes`, `status` |
 | `works` | Buch, unabhängig von der Ausgabe | `title`, `authors`, `year`, `notes` |
 | `seriesEntries` | Zuordnung Buch ↔ Serie (n:m) | `seriesId`, `workId`, `volumeNumber` (auch 2.5), `volumeLabel` |
-| `editions` | Konkrete Ausgabe | `workId`, `isbn13`, `publisher`, `format`, `year`, `source` (manual, dnb, openlibrary) |
+| `editions` | Konkrete Ausgabe | `workId`, `isbn13`, `publisher`, `format`, `year`, `source` (manual, dnb, openlibrary, google, inventaire) |
 | `copies` | Eigenes Exemplar | `editionId`, `acquiredAt`, `price`, `condition` |
 
 Regeln:
@@ -346,6 +351,22 @@ Umgesetzt in [`src/lookup/googleBooks.ts`](../src/lookup/googleBooks.ts). Google
   - Kontingent: standardmässig 1000 Anfragen pro Tag; ist es aufgebraucht (HTTP 429), liefern DNB und Open Library weiter Ergebnisse, und die Suche weist auf den Ausfall hin.
 - **Serie im Titel**: Google hängt die Serie oft an («Fae and Fare (The Wandering Inn Series, Book 3)»). Sie wird abgetrennt und als Serienvorschlag angeboten.
 - **Datenschutz**: Mit Schlüssel gehen ISBN bzw. Suchbegriffe auch an Google.
+
+### Seriendaten online
+
+Umgesetzt in [`src/lookup/inventaire.ts`](../src/lookup/inventaire.ts), [`src/domain/seriesImport.ts`](../src/domain/seriesImport.ts) und [`src/components/SeriesImport.tsx`](../src/components/SeriesImport.tsx). In der Serienansicht öffnet **Fehlende Bände online suchen** ein Popup:
+
+1. **Serie suchen**: Vorbelegt ist der Name der eigenen Serie. Inventaire liefert bis zu 10 Serien mit Kurzbeschreibung (z. B. «Fantasy-Romanreihe von Brandon Sanderson»). Findet die Suche nichts, hilft oft der Originaltitel.
+2. **Serie wählen**: Die Bände erscheinen mit Nummer, Titel und Erscheinungsjahr. Titel kommen auf Deutsch, wenn vorhanden, sonst in einer anderen Sprache. Unterserien werden ausgelassen.
+3. **Prüfen und übernehmen**: Vorausgewählt sind nur erschienene, nummerierte Bände, deren Nummer in der eigenen Serie noch frei ist. Nicht vorausgewählt (aber wählbar): Bände ohne Nummer, ohne Erscheinungsdatum, mit Datum in der Zukunft oder mit einer Nummer, die schon ein anderer Online-Band hat. Bereits belegte Nummern sind gesperrt («schon erfasst»).
+
+Übernommene Bände werden als **gesuchte Bücher** (ohne Exemplar, ohne ISBN) mit den Autoren der Serie angelegt und zugeordnet; Quelle der Ausgabe ist `inventaire`. Eigene Bücher und Zuordnungen werden nie geändert. Das Speichern geschieht in einer Transaktion: Scheitert es, wird gar nichts angelegt.
+
+- **Abfragen**: Inventaire `api/search?types=series` (Suche), `api/entities?action=serie-parts` (Bände) und `action=by-uris` (Titel, alle Bände in einer Abfrage). Kennt Inventaire die Nummer eines Bands nicht, fragt die App sie bei Wikidata ab (SPARQL, Qualifikator «Reihenfolge» P1545 bei «Teil der Serie» P179). Fällt Wikidata aus, gelten die Nummern von Inventaire.
+- Beide Dienste brauchen keinen Schlüssel und erlauben Abfragen aus dem Browser. Die Daten stehen unter CC0.
+- **Zeitlimit** 10 Sekunden pro Schritt. Fehlermeldungen: keine Verbindung, Zeitüberschreitung, Dienst nicht erreichbar.
+- **Grenzen**: Die Nummern folgen der Originalausgabe; deutsche Ausgaben sind teils anders aufgeteilt (z. B. «Das Lied von Eis und Feuer»). Manche Serien gibt es nur unter dem englischen Namen, manche fehlen oder sind lückenhaft.
+- **Datenschutz**: Der Suchbegriff (Serienname) geht an Inventaire, die Kennungen der Bände an Wikidata.
 
 ---
 
@@ -473,7 +494,7 @@ Hinweise:
 
 **Grundsatz**: Jede Logik und jede Seite hat Tests für Normal-, Grenz- und Fehlerfälle. Jeder behobene Fehler bekommt einen Test, der ihn künftig erkennt. Ziel ist eine vollständige Abdeckung.
 
-**Aktueller Stand**: 775 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
+**Aktueller Stand**: 824 Tests, 100 % Abdeckung (Anweisungen, Zweige, Funktionen, Zeilen).
 
 | Datei | Prüft |
 |---|---|
@@ -498,7 +519,8 @@ Hinweise:
 | `src/db/books.test.ts` | Anlegen, Ändern, Löschen, Besitz umschalten, Duplikate per ISBN |
 | `src/domain/seriesStatus.test.ts` | Bandnummern lesen, Lücken, Zwischenbände, mehrere Ausgaben, Fortschritt |
 | `src/domain/seriesForm.test.ts` | Pflichtfeld Name, Anzahl Bände 1–999 |
-| `src/db/series.test.ts` | Serien anlegen, ändern, löschen, Zuordnungen, Buch in zwei Serien |
+| `src/db/series.test.ts` | Serien anlegen, ändern, löschen, Zuordnungen, Buch in zwei Serien, Bände übernehmen (alles oder nichts) |
+| `src/domain/seriesImport.test.ts` | Vorauswahl der Online-Bände: erfasst, ohne Nummer, ohne Datum, Zukunft, doppelte Nummer |
 | `src/components/SeriesComponents.test.tsx` | Fortschrittsbalken, Serienformular |
 | `src/lookup/dnb.test.ts` | DNB-Auswertung mit echten Datensätzen: Serien, Verlagsreihen, E-Book, Hörbuch, Umlaute |
 | `src/lookup/openLibrary.test.ts` | Open-Library-Auswertung mit echten Antworten, Formate |
@@ -506,7 +528,9 @@ Hinweise:
 | `src/lookup/search.test.ts` | Suche nach Titel/Autor mit echten Antworten (DNB «Kinder des Nebels», Open Library «Curse Breaker»), Adressen, doppelte ISBNs, Fehler |
 | `src/pages/titleSearch.pages.test.tsx` | Suche im Formular: Treffer übernehmen und speichern, eigene ISBN bleibt, Meldungen, Popup (Fokus, Schliessen) |
 | `src/lookup/googleBooks.test.ts` | Google Books mit echten Antworten («The Wandering Inn», «Curse Breaker»): Schlüssel, Serie im Titel, ISBN-10/13, Kontingent aufgebraucht |
+| `src/lookup/inventaire.test.ts` | Inventaire mit echten Antworten (Nebelgeborene, Eis und Feuer), Nummern aus Wikidata, Ausfall von Wikidata, Fehler |
 | `src/lookup/lookup.test.ts` | Zusammenführen der Quellen, offline, Zeitüberschreitung, Fehler |
+| `src/pages/seriesImport.pages.test.tsx` | Popup «Fehlende Bände online suchen»: Suche, Vorschau, Übernehmen, Fehler, Zeitlimit, offline, veraltete Antworten |
 | `src/pages/lookup.pages.test.tsx` | Nachschlagen im Formular: Ausfüllen, Serienvorschläge, Meldungen, offline |
 | `src/components/ConfirmDialog.test.tsx` | Bestätigungs-Popup: Fokus, Esc, Tippen daneben, Tab bleibt im Popup |
 | `src/components/ClearDatabase.test.tsx` | Ladezustand beim Leeren der Datenbank |

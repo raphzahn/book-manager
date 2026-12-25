@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 /**
- * Verhalten eines Popups: Fokus startet auf «initialFocus», Esc schliesst, Tab bleibt im Popup,
+ * Verhalten eines Popups: Fokus startet auf «initialFocus», Esc schliesst, Tab bleibt im Popup (auch bei Feldern),
  * danach geht der Fokus zurück.
  */
 export function useModal(
@@ -24,7 +24,7 @@ export function useModal(
         onCloseRef.current();
       }
       if (event.key === 'Tab') {
-        const buttons = [...dialog.current!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+        const buttons = [...dialog.current!.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled)')];
         const first = buttons[0]!;
         const last = buttons[buttons.length - 1]!;
         if (event.shiftKey && document.activeElement === first) {

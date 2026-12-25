@@ -207,7 +207,9 @@ Rohdaten: [spike-ergebnisse-vorlaeufig.md](spike-ergebnisse-vorlaeufig.md), List
 - ✔ Test mit 13 Serien aus dem Browser (beide Quellen ohne Schlüssel erreichbar): 11 unter dem deutschen Namen gefunden, meist mit deutschen Titeln. Die Sturmlicht-Chroniken gibt es nur unter dem englischen Namen, «Curse Breaker» gar nicht, bei «The Wandering Inn» fehlen Band 6–11.
 - **Nur als Vorschlag mit Vorschau**, nie automatisch: Die Quellen zählen nach der Originalausgabe. Deutsche Ausgaben sind teils anders aufgeteilt (z. B. «Das Lied von Eis und Feuer»), noch nicht erschienene Bände sind enthalten, und die Suche liefert teils zuerst eine falsche Serie.
 - **Goodreads und LovelyBooks werden nicht eingebaut**: Goodreads gibt seit Dezember 2020 keine neuen API-Schlüssel aus, bei LovelyBooks war keine öffentliche Schnittstelle zu finden.
-- ? Vor dem Bau zu prüfen: Nutzungsbedingungen von Inventaire.
+- ✔ Geprüft am 25.12.2026: Die Daten von Inventaire und Wikidata stehen unter CC0, beide erlauben Abfragen aus dem Browser (CORS) ohne Schlüssel. Ein Rate-Limit von Inventaire war nicht dokumentiert; Wikidata antwortete bei vielen schnellen Testabfragen mit HTTP 429. Die App fragt nur auf Knopfdruck ab, pro Serie höchstens drei Anfragen (Teile, Titel, Nummern).
+- **Bandnummern zusätzlich aus Wikidata** (25.12.2026): Inventaire liefert die Nummer nur, wenn sie direkt am Werk steht. Bei den Nebelgeborenen fehlten so Band 1–4, bei der Scheibenwelt 28 von 38 Nummern. Eine SPARQL-Abfrage bei Wikidata ergänzt sie (wenige KB statt rund 1 MB für ganze Datensätze).
+- **Übernommene Bände sind gesuchte Bücher** ohne ISBN; die Quelle der Ausgabe ist `inventaire`. Ältere App-Versionen lesen Backups damit weiterhin, weil die Backup-Prüfung die Quelle nur als Text prüft.
 
 **Umschalter Hell/Dunkel** (2.0.0, entschieden am 19.12.2026)
 - Die App folgt bisher nur der Einstellung des Geräts. In 2.0.0 kommt ein Umschalter dazu, mit dem man die Darstellung in der App selbst wählt.

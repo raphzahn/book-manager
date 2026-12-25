@@ -2,6 +2,7 @@ import { useCallback, useId, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { SeriesImportDialog } from '../components/SeriesImport';
 import { EmptyState } from '../components/PageHeader';
 import { ProgressBar } from '../components/ProgressBar';
 import { BackLink, buttonClass, inputClass } from '../components/ui';
@@ -9,6 +10,7 @@ import { listBooks } from '../db/books';
 import { addToSeries, deleteSeries, getSeries, type SeriesOverview } from '../db/series';
 import { SERIES_STATUS_LABELS } from '../domain/seriesForm';
 import type { SeriesSlot } from '../domain/seriesStatus';
+import { useOnline } from '../lib/useOnline';
 
 const STATE_STYLE: Record<SeriesSlot['state'], { icon: string; text: string; className: string }> = {
   owned: { icon: '✓', text: 'vorhanden', className: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300' },
@@ -21,6 +23,9 @@ export function SeriesDetailPage() {
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const closeDialog = useCallback(() => setConfirmDelete(false), []);
+  const [importOpen, setImportOpen] = useState(false);
+  const [imported, setImported] = useState<number | null>(null);
+  const online = useOnline();
   // null = noch am Laden, undefined = nicht gefunden
   const series = useLiveQuery(async () => (await getSeries(id)) ?? undefined, [id], null);
 
@@ -62,6 +67,28 @@ export function SeriesDetailPage() {
             <VolumeRow key={slot.key} slot={slot} seriesId={series.id} />
           ))}
         </ul>
+      )}
+
+      <div className="mb-6">
+        <button type="button" onClick={() => { setImported(null); setImportOpen(true); }} disabled={!online} className={`${buttonClass.secondary} w-full`}>
+          Fehlende Bände online suchen
+        </button>
+        <p role="status" className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+          {!online
+            ? 'Braucht eine Internetverbindung.'
+            : imported !== null && (imported === 1 ? '1 Band übernommen.' : `${imported} Bände übernommen.`)}
+        </p>
+      </div>
+
+      {importOpen && (
+        <SeriesImportDialog
+          series={series}
+          onClose={() => setImportOpen(false)}
+          onImported={(count) => {
+            setImportOpen(false);
+            setImported(count);
+          }}
+        />
       )}
 
       <AssignBookForm series={series} />

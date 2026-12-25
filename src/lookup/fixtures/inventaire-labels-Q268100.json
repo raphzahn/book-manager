@@ -1,0 +1,52 @@
+{
+ "entities": {
+  "wd:Q16387049": {
+   "uri": "wd:Q16387049",
+   "labels": {
+    "de": "Schatten über Elantel"
+   }
+  },
+  "wd:Q21707281": {
+   "uri": "wd:Q21707281",
+   "labels": {
+    "de": "Bänder der Trauer"
+   }
+  },
+  "wd:Q2778373": {
+   "uri": "wd:Q2778373",
+   "labels": {
+    "de": "Kinder des Nebels"
+   }
+  },
+  "wd:Q2062781": {
+   "uri": "wd:Q2062781",
+   "labels": {
+    "de": "Krieger des Feuers"
+   }
+  },
+  "wd:Q3859308": {
+   "uri": "wd:Q3859308",
+   "labels": {
+    "de": "Herrscher des Lichts"
+   }
+  },
+  "wd:Q6880077": {
+   "uri": "wd:Q6880077",
+   "labels": {
+    "de": "Jäger der Macht"
+   }
+  },
+  "wd:Q22911769": {
+   "uri": "wd:Q22911769",
+   "labels": {
+    "en": "Mistborn: Secret History"
+   }
+  },
+  "wd:Q111635058": {
+   "uri": "wd:Q111635058",
+   "labels": {
+    "en": "Mistborn: The Lost Metal"
+   }
+  }
+ }
+}

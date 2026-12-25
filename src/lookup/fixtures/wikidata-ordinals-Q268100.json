@@ -1,0 +1,46 @@
+{
+ "results": {
+  "bindings": [
+   {
+    "w": {
+     "value": "http://www.wikidata.org/entity/Q111635058"
+    },
+    "o": {
+     "value": "7"
+    }
+   },
+   {
+    "w": {
+     "value": "http://www.wikidata.org/entity/Q2062781"
+    },
+    "o": {
+     "value": "2"
+    }
+   },
+   {
+    "w": {
+     "value": "http://www.wikidata.org/entity/Q2778373"
+    },
+    "o": {
+     "value": "1"
+    }
+   },
+   {
+    "w": {
+     "value": "http://www.wikidata.org/entity/Q3859308"
+    },
+    "o": {
+     "value": "3"
+    }
+   },
+   {
+    "w": {
+     "value": "http://www.wikidata.org/entity/Q6880077"
+    },
+    "o": {
+     "value": "4"
+    }
+   }
+  ]
+ }
+}

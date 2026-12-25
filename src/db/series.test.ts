@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createEntity, db } from './db';
-import { createBook, deleteBook, setOwned } from './books';
+import { createBook, deleteBook, getBook, setOwned } from './books';
 import {
   addToSeries,
   createSeries,
@@ -8,6 +8,7 @@ import {
   findOrCreateSeries,
   getSeries,
   getSeriesOfBook,
+  importVolumes,
   listSeries,
   removeFromSeries,
   updateSeries,
@@ -225,5 +226,43 @@ describe('findOrCreateSeries', () => {
     expect(id).not.toBe(old);
     expect(await findOrCreateSeries('Alt', [])).toBe(id);
     expect((await getSeries(id))!.authors).toEqual([]);
+  });
+});
+
+describe('importVolumes', () => {
+  it('legt Bände als gesuchte Bücher mit Autoren, Jahr und Quelle an und ordnet sie zu', async () => {
+    const id = await createSeries(seriesInput());
+    await importVolumes(id, ['Brandon Sanderson'], [
+      { title: 'Kinder des Nebels', volumeLabel: '1', year: 2006 },
+      { title: 'Krieger des Feuers', volumeLabel: '2', year: null },
+    ]);
+    const series = (await getSeries(id))!;
+    expect(series.progress.slots.map((s) => `${s.label} ${s.state} ${s.volumes[0]?.book.title}`)).toEqual([
+      'Bd. 1 missing Kinder des Nebels',
+      'Bd. 2 missing Krieger des Feuers',
+    ]);
+    const book = (await getBook(series.progress.slots[0]!.volumes[0]!.book.id))!;
+    expect(book).toMatchObject({ authors: ['Brandon Sanderson'], year: 2006, owned: false, isbns: [] });
+    expect((await db.editions.toArray()).map((e) => e.source)).toEqual(['inventaire', 'inventaire']);
+  });
+
+  it('legt bei einem Fehler gar nichts an', async () => {
+    const id = await createSeries(seriesInput());
+    const add = db.seriesEntries.add.bind(db.seriesEntries);
+    let calls = 0;
+    db.seriesEntries.add = ((...args: Parameters<typeof add>) => (++calls === 2 ? Promise.reject(new Error('voll')) : add(...args))) as typeof add;
+    try {
+      await expect(importVolumes(id, [], [{ title: 'A', volumeLabel: '1', year: null }, { title: 'B', volumeLabel: '2', year: null }])).rejects.toThrow('voll');
+    } finally {
+      db.seriesEntries.add = add;
+    }
+    expect(await db.works.count()).toBe(0);
+    expect(await db.seriesEntries.count()).toBe(0);
+  });
+
+  it('tut nichts bei einer leeren Liste', async () => {
+    const id = await createSeries(seriesInput());
+    await importVolumes(id, [], []);
+    expect(await db.works.count()).toBe(0);
   });
 });
