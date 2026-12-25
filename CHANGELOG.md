@@ -2,6 +2,20 @@
 
 Alle wichtigen Änderungen an der App, neueste zuerst.
 
+## [1.3.0] – 2026-12-25 · Bessere Suche
+
+### Neu
+- **Bücher online nach Titel und Autor suchen** beim Erfassen: hilft bei Büchern, deren ISBN nirgends erfasst ist. Die Treffer erscheinen in einem Popup, ein Tipp übernimmt das Buch samt Serienvorschlag
+- **Google Books** als dritte Quelle neben der Deutschen Nationalbibliothek und Open Library, beim Nachschlagen per ISBN und bei der Suche; findet viele englische und Indie-Bücher (z. B. «The Wandering Inn»)
+- Bis zu 20 Treffer pro Quelle; doppelte Ausgaben erscheinen nur einmal und werden mit den Angaben der anderen Quellen ergänzt
+- Hinweis, wenn eine Quelle gerade nicht antwortet («Google Books antwortet gerade nicht. Es können Treffer fehlen.»)
+
+### Geändert
+- Die Flohmarkt-Seite prüft nur noch gescannte Barcodes; nach Titel, Autor oder eingetippter ISBN sucht man unter «Bücher»
+
+### Behoben
+- Fiel nur eine Quelle aus und die anderen fanden nichts, meldete die App fälschlich «Keine Internetverbindung»
+
 ## [1.2.1] – 2026-12-19 · Taschenlampe beim Scannen
 
 ### Behoben
